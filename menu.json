@@ -400,7 +400,7 @@
    "qr": true
   },
   "brisket": {
-   "active": true,
+   "active": false,
    "category": "Pizza",
    "name": "Pizza Brisket",
    "price": 19900,
@@ -928,6 +928,13 @@
    "active": true,
    "category": "Bodega coperia/limpieza",
    "name": "Desodorante ambiental",
+   "price": 0,
+   "qr": false
+  },
+  "detergente": {
+   "active": true,
+   "category": "Bodega coperia/limpieza",
+   "name": "Detergente",
    "price": 0,
    "qr": false
   },
@@ -2759,5 +2766,5 @@
    "qr": false
   }
  },
- "updated": "2026-11-28T03:21:08+00:00"
+ "updated": "2026-11-29T02:14:13+00:00"
 }
