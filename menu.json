@@ -652,7 +652,7 @@
    "qr": true
   },
   "cesarrustica": {
-   "active": false,
+   "active": true,
    "category": "Ensalada",
    "name": "Cesar Rustica",
    "price": 10900,
@@ -1212,14 +1212,14 @@
    "qr": false
   },
   "heladosoftchubi": {
-   "active": false,
+   "active": true,
    "category": "Postre",
    "name": "Helado soft Chubi",
    "price": 2490,
    "qr": false
   },
   "heladosoftmym": {
-   "active": false,
+   "active": true,
    "category": "Postre",
    "name": "Helado soft MyM",
    "price": 3400,
@@ -1926,7 +1926,7 @@
    "qr": true
   },
   "panuozzopollocesar": {
-   "active": true,
+   "active": false,
    "category": "Antipasto",
    "name": "Panuozzo pollo césar",
    "price": 11990,
@@ -2445,7 +2445,7 @@
   },
   "sangria": {
    "active": true,
-   "category": "FIESTAS PATRIAS",
+   "category": "Vinos y sangría",
    "name": "Sangria",
    "price": 5900,
    "qr": true
@@ -2661,7 +2661,7 @@
    "qr": false
   },
   "vasodehelado": {
-   "active": true,
+   "active": false,
    "category": "Bodega Garzoneria",
    "name": "Vaso de helado",
    "price": 0,
@@ -2780,5 +2780,5 @@
    "qr": false
   }
  },
- "updated": "2026-11-30T02:45:13+00:00"
+ "updated": "2026-11-30T23:27:39+00:00"
 }
