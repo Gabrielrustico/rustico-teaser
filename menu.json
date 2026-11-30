@@ -827,7 +827,7 @@
    "qr": false
   },
   "corona0": {
-   "active": false,
+   "active": true,
    "category": "Cerveza Sin Alcohol",
    "name": "Corona 0°",
    "price": 3900,
@@ -1166,6 +1166,13 @@
    "active": true,
    "category": "Bodega coperia/limpieza",
    "name": "Guantes talla m",
+   "price": 0,
+   "qr": false
+  },
+  "guinnessextrastout56": {
+   "active": true,
+   "category": "Cerveza Tradicional",
+   "name": "Guinness Extra Stout 5.6°",
    "price": 0,
    "qr": false
   },
@@ -2667,6 +2674,13 @@
    "price": 300,
    "qr": false
   },
+  "vasos": {
+   "active": true,
+   "category": "Bodega Barra",
+   "name": "vasos",
+   "price": 0,
+   "qr": false
+  },
   "vasosplasticos": {
    "active": true,
    "category": "Envases Cocina",
@@ -2766,5 +2780,5 @@
    "qr": false
   }
  },
- "updated": "2026-11-29T02:14:13+00:00"
+ "updated": "2026-11-30T02:45:13+00:00"
 }
