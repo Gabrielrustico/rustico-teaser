@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carta · Rusti-Co. Pizzería &amp; Bar (prototipo)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#0b0806;--ink-2:#15100c;--ink-3:#2a2019;--cream:#f4ede2;--muted:#a89a8a;--gold:#ffd700;--gold-ink:#1a1400;--wood:#5a3a22;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:"Montserrat",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink-3)}
+.top .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;font-size:.78rem;font-weight:500;color:var(--muted);padding:.45em .8em;border-radius:999px}
+.top nav a:hover{color:var(--cream);background:var(--ink-2)}
+
+/* Escenario de las pizzas */
+.stage{position:relative;max-width:1200px;margin:0 auto;padding:22px 16px 30px;display:grid;grid-template-columns:1fr;gap:6px;min-height:calc(100svh - 52px)}
+.stage::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 50% 32%,rgba(255,170,60,.13),transparent 70%),
+  radial-gradient(90% 70% at 50% 100%,rgba(255,215,0,.05),transparent 70%);pointer-events:none}
+
+.plate{position:relative;order:1;aspect-ratio:1;width:min(100%,560px);justify-self:center;margin-top:4px}
+/* Arco de horno detrás de la pizza */
+.arch{position:absolute;left:4%;right:4%;top:2%;bottom:0;border-radius:999px 999px 22px 22px;
+  background:repeating-linear-gradient(100deg,#3b2615 0 14px,#452d19 14px 30px,#36220f 30px 44px);
+  box-shadow:inset 0 0 0 1px rgba(255,215,0,.18),inset 0 -40px 80px rgba(0,0,0,.65),0 30px 80px rgba(0,0,0,.6);opacity:.9}
+.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(70% 60% at 50% 45%,transparent 40%,rgba(0,0,0,.55))}
+
+.pizza{position:absolute;inset:6% 6% 4%;display:grid;place-items:center;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;will-change:transform,opacity}
+.pizza img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 60%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 60%,transparent 71%);
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) saturate(1.08) contrast(1.04)}
+.pizza.is-in{transform:none;opacity:1;animation:spin 60s linear infinite}
+.pizza.from-right{transform:translateX(70%) rotate(120deg) scale(.7);opacity:0}
+.pizza.from-left{transform:translateX(-70%) rotate(-120deg) scale(.7);opacity:0}
+.pizza.to-left{transform:translateX(-80%) rotate(-140deg) scale(.6);opacity:0}
+.pizza.to-right{transform:translateX(80%) rotate(140deg) scale(.6);opacity:0}
+@keyframes spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.pizza{transition:opacity .3s}.pizza.is-in{animation:none}.pizza.from-right,.pizza.from-left,.pizza.to-left,.pizza.to-right{transform:none}}
+
+.badge{position:absolute;z-index:3;right:2%;top:8%;background:var(--gold);color:var(--gold-ink);font-weight:700;font-size:.72rem;letter-spacing:.04em;padding:.55em .9em;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:rotate(6deg);max-width:46%;line-height:1.25;text-align:center}
+.badge[hidden]{display:none}
+
+/* Próxima pizza asomando */
+.peek{position:absolute;z-index:1;right:-24%;bottom:-6%;width:46%;aspect-ratio:1;opacity:.35;filter:grayscale(.3) brightness(.55);pointer-events:none}
+.peek img{border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 60%,transparent 71%);mask-image:radial-gradient(circle,#000 60%,transparent 71%)}
+
+.info{order:2;position:relative;z-index:2;max-width:520px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.name{font-weight:800;font-size:clamp(2.6rem,11vw,5.2rem);line-height:.95;letter-spacing:-.03em;margin:10px 0 10px;text-wrap:balance}
+.sabor{color:#e6dccd;font-size:1rem;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.chips span{font-size:.72rem;font-weight:500;border:1px solid var(--ink-3);background:var(--ink-2);border-radius:999px;padding:.35em .8em;color:#d9cfc0}
+.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.price{font-size:2rem;font-weight:600;color:var(--gold);letter-spacing:-.01em}
+.price small{font-size:.9rem;font-weight:500;color:var(--muted);margin-right:4px}
+.pair{font-size:.8rem;color:var(--muted)}
+.pair b{color:var(--cream);font-weight:600}
+
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:22px}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink-3);display:grid;place-items:center;background:var(--ink-2);transition:background .2s,border-color .2s}
+.ctrl button:hover{border-color:var(--gold)}
+.ctrl svg{width:18px;height:18px}
+.count{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted);letter-spacing:.08em}
+.count b{color:var(--cream);font-weight:600}
+.dots{display:flex;gap:5px;margin-left:auto}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);transition:background .3s,width .3s}
+.dots i.on{background:var(--gold);width:18px;border-radius:99px}
+.hint{font-size:.72rem;color:var(--muted);margin-top:12px}
+@media (max-width:899px){.plate{width:min(100%,52svh)}.dots{display:none}.name{margin-top:6px}.stage{min-height:auto}}
+
+@media (min-width:900px){
+  .stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:30px;padding:30px 24px}
+  .info{order:1}
+  .plate{order:2;width:100%}
+  .peek{right:-30%;bottom:-10%}
+  .hint{display:none}
+}
+
+/* Resto de la carta */
+.rest{max-width:1000px;margin:0 auto;padding:20px 16px 80px}
+.rest h2{font-size:1.5rem;font-weight:300;margin:42px 0 12px;display:flex;align-items:baseline;gap:12px}
+.rest h2::after{content:"";flex:1;height:1px;background:var(--ink-3)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ink-3)}
+.it.noimg{grid-template-columns:1fr}
+.it img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.row{display:flex;align-items:baseline;gap:10px}
+.row h3{font-size:.98rem;font-weight:600}
+.row .lead{flex:1;border-bottom:1px dotted var(--ink-3);transform:translateY(-4px)}
+.row .p{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.it p{font-size:.84rem;color:var(--muted);margin-top:2px}
+.foot{color:var(--muted);font-size:.78rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="../"><img src="../img/logo-color.png" alt="Rusti-Co. Pizzería &amp; Bar" width="152" height="34"></a>
+  <nav id="nav"><a href="#pizzas">Pizzas</a></nav>
+</div></header>
+
+<main>
+<section class="stage" id="pizzas" aria-roledescription="carrusel" aria-label="Pizzas">
+  <div class="info" aria-live="polite">
+    <p class="eyebrow">Pizza napolitana · horno a la vista</p>
+    <h1 class="name" id="pName"></h1>
+    <p class="sabor" id="pSabor"></p>
+    <div class="chips" id="pChips"></div>
+    <div class="buy">
+      <p class="price" id="pPrice"></p>
+      <p class="pair" id="pPair"></p>
+    </div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Pizza anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <span class="count"><b id="pIdx">01</b> / <span id="pTot">16</span></span>
+      <button id="next" aria-label="Pizza siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <p class="hint">Desliza la pizza para ver la siguiente →</p>
+  </div>
+  <div class="plate" id="plate">
+    <div class="arch"></div>
+    <div class="peek"><img id="peekImg" alt=""></div>
+    <p class="badge" id="pBadge" hidden></p>
+  </div>
+</section>
+<div class="rest" id="rest"></div>
+</main>
+
+<script src="../carta.js"></script>
+<script>
+const clp = n => "$" + Math.round(n).toLocaleString("es-CL");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PREMIO = {"Brisket":"🏆 1° del Biobío · 5° de Chile<br>The Top Chile 2026"};
+
+// Orden: la premiada primero, luego favoritas y el resto
+const orden = ["Brisket","Burrata","Camarón","Salmón","Margarita","Pepperoni","Pesto","Capricciosa","Rúcula","4 Quesos","Napolitana","Hawaiana","Vegetariana","Mexicana","Burger","Árabe"];
+let pizzas = [];
+function armar(){
+  const items = MENU["Pizzas"].items;
+  pizzas = orden.map(n => items.find(i => i[0] === n)).filter(Boolean)
+    .concat(items.filter(i => !orden.includes(i[0])))
+    .filter(i => i[3]);
+}
+const chipsDe = d => String(d).replace(/\.$/,"").split(/,\s*| y (?=[^,]+$)/).map(s => s.trim()).filter(Boolean);
+
+const plate = document.getElementById("plate");
+let idx = 0, actual = null, ocupado = false;
+
+function pintarInfo(p){
+  const [n, precio, desc, img, tags] = p;
+  document.getElementById("pName").textContent = n;
+  document.getElementById("pSabor").textContent = SABOR[n] || desc;
+  document.getElementById("pChips").innerHTML = chipsDe(desc).map(c => `<span>${esc(c.charAt(0).toUpperCase()+c.slice(1))}</span>`).join("");
+  document.getElementById("pPrice").innerHTML = clp(precio);
+  document.getElementById("pPair").innerHTML = n === "Brisket" ? "<b>Nuestra pizza premiada</b>" : (tags ? `<b>${esc(tags.split(",")[0])}</b>` : "");
+  const b = document.getElementById("pBadge");
+  if (PREMIO[n]) { b.innerHTML = PREMIO[n]; b.hidden = false; } else b.hidden = true;
+  document.getElementById("pIdx").textContent = String(idx+1).padStart(2,"0");
+  document.querySelectorAll("#dots i").forEach((d,i) => d.classList.toggle("on", i === idx));
+  const sig = pizzas[(idx+1) % pizzas.length];
+  document.getElementById("peekImg").src = `../img/${sig[3]}.jpg`;
+}
+
+function mostrar(nuevo, dir){
+  if (ocupado) return;
+  ocupado = true;
+  idx = (nuevo + pizzas.length) % pizzas.length;
+  const p = pizzas[idx];
+  const el = document.createElement("div");
+  el.className = "pizza " + (dir < 0 ? "from-left" : "from-right");
+  el.innerHTML = `<img src="../img/${p[3]}.jpg" alt="Pizza ${esc(p[0])}" width="640" height="640">`;
+  plate.appendChild(el);
+  const viejo = actual; actual = el;
+  const entrar = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.classList.remove("from-left","from-right"); el.classList.add("is-in");
+    if (viejo) { viejo.classList.remove("is-in"); viejo.classList.add(dir < 0 ? "to-right" : "to-left"); setTimeout(() => viejo.remove(), 900); }
+    pintarInfo(p);
+    setTimeout(() => ocupado = false, 650);
+  }));
+  const im = el.querySelector("img");
+  im.complete ? entrar() : (im.onload = im.onerror = entrar);
+  // precarga la siguiente
+  const s = pizzas[(idx+1) % pizzas.length]; new Image().src = `../img/${s[3]}.jpg`;
+}
+
+function resto(){
+  const cats = Object.keys(MENU).filter(c => c !== "Pizzas");
+  document.getElementById("nav").innerHTML = `<a href="#pizzas">Pizzas</a>` + cats.map(c => `<a href="#${normName(c)}">${esc(c)}</a>`).join("");
+  document.getElementById("rest").innerHTML = cats.map(c => `<h2 id="${normName(c)}">${esc(c)}</h2>` +
+    MENU[c].items.map(([n,p,d,img]) => `<div class="it${img ? "" : " noimg"}">${img ? `<img src="../img/${img}.jpg" alt="${esc(n)}" loading="lazy" width="64" height="64">` : ""}<div><div class="row"><h3>${esc(n)}</h3><span class="lead"></span><span class="p">${clp(p)}</span></div>${d ? `<p>${esc(d)}</p>` : ""}</div></div>`).join("")).join("") +
+    `<p class="foot">Precios en pesos chilenos, actualizados desde nuestro sistema de ventas.</p>`;
+}
+
+function iniciar(){
+  armar();
+  document.getElementById("pTot").textContent = String(pizzas.length).padStart(2,"0");
+  document.getElementById("dots").innerHTML = pizzas.map(() => "<i></i>").join("");
+  mostrar(0, 1);
+  resto();
+  document.getElementById("next").onclick = () => mostrar(idx+1, 1);
+  document.getElementById("prev").onclick = () => mostrar(idx-1, -1);
+  addEventListener("keydown", e => { if (e.key === "ArrowRight") mostrar(idx+1,1); if (e.key === "ArrowLeft") mostrar(idx-1,-1); });
+  let x0 = null;
+  plate.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+  plate.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mostrar(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); x0 = null; });
+}
+
+fetch("../menu.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(d => { if (d) aplicarPreciosFudo(d); }).catch(() => {}).finally(iniciar);
+</script>
+</body>
+</html>
