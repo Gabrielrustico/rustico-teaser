@@ -18,7 +18,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza 4 Quesos",
-   "price": 15990,
+   "price": 16490,
    "qr": false
   },
   "4quesosuber": {
@@ -137,7 +137,7 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Agua tónica Schweppes",
-   "price": 3900,
+   "price": 3500,
    "qr": false
   },
   "aguatonicaschweppeszero": {
@@ -207,7 +207,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Árabe",
-   "price": 13990,
+   "price": 14990,
    "qr": false
   },
   "arabeuber": {
@@ -319,7 +319,7 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Bilz",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "bilzzero": {
@@ -403,7 +403,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Brisket",
-   "price": 19900,
+   "price": 20900,
    "qr": false
   },
   "brisketuber": {
@@ -417,21 +417,21 @@
    "active": true,
    "category": "Cerveza Tradicional",
    "name": "Budweiser",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "budweiser0": {
    "active": true,
    "category": "Cerveza Sin Alcohol",
    "name": "Budweiser 0°",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "burger": {
    "active": true,
    "category": "Pizza",
    "name": "Pizza Burger",
-   "price": 13990,
+   "price": 14990,
    "qr": false
   },
   "burgeruber": {
@@ -445,7 +445,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Burrata",
-   "price": 18990,
+   "price": 19990,
    "qr": false
   },
   "burrataalhorno": {
@@ -550,7 +550,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza de Camaron",
-   "price": 18500,
+   "price": 19500,
    "qr": false
   },
   "camaronuber": {
@@ -585,28 +585,28 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Canada Dry",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "canadadrymini": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Canada dry mini",
-   "price": 2000,
+   "price": 2500,
    "qr": false
   },
   "canadadryzero": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Canada Dry Zero",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "capricciosa": {
    "active": true,
    "category": "Pizza",
    "name": "Pizza Capricciosa",
-   "price": 16990,
+   "price": 17990,
    "qr": false
   },
   "capuchino": {
@@ -704,28 +704,28 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Coca Cola",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "cocacolamini": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Coca cola mini",
-   "price": 2000,
+   "price": 2500,
    "qr": false
   },
   "cocacolazero": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Coca Cola Zero",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "cocacolazeromini": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Coca Cola zero mini",
-   "price": 2000,
+   "price": 2500,
    "qr": false
   },
   "cochalguecalafate": {
@@ -823,14 +823,14 @@
    "active": true,
    "category": "Cerveza Tradicional",
    "name": "Corona",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "corona0": {
    "active": true,
    "category": "Cerveza Sin Alcohol",
    "name": "Corona 0°",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "cosmopolitan": {
@@ -893,14 +893,14 @@
    "active": true,
    "category": "Cerveza Tradicional",
    "name": "Delirium Red",
-   "price": 6900,
+   "price": 7900,
    "qr": false
   },
   "deliriumtremens": {
    "active": true,
    "category": "Cerveza Tradicional",
    "name": "Delirium Tremens",
-   "price": 6900,
+   "price": 7900,
    "qr": false
   },
   "deliriumtremens750cc": {
@@ -1068,21 +1068,21 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Fanta",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "fantamini": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Fanta mini",
-   "price": 0,
+   "price": 2500,
    "qr": false
   },
   "fantazero": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Fanta Zero",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "fernet": {
@@ -1096,7 +1096,7 @@
    "active": true,
    "category": "Cocteles Sin alcohol",
    "name": "Frambuesa Colada (sin alcohol)",
-   "price": 6500,
+   "price": 6900,
    "qr": false
   },
   "frozensourcatedralsabores": {
@@ -1187,7 +1187,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Hawaiana",
-   "price": 13500,
+   "price": 14900,
    "qr": false
   },
   "hawaianauber": {
@@ -1201,7 +1201,7 @@
    "active": true,
    "category": "Cerveza Sin Alcohol",
    "name": "Heineken 0°",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "heladoconosoft": {
@@ -1341,21 +1341,21 @@
    "active": true,
    "category": "Jugo",
    "name": "Jugo de arándano",
-   "price": 4500,
+   "price": 4900,
    "qr": false
   },
   "jugoframbuesa": {
    "active": true,
    "category": "Jugo",
    "name": "Jugo Frambuesa",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "jugofrutilla": {
    "active": true,
    "category": "Jugo",
    "name": "Jugo Frutilla",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "jugomango": {
@@ -1376,7 +1376,7 @@
    "active": true,
    "category": "Jugo",
    "name": "Jugo Piña",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "kirroyal": {
@@ -1418,21 +1418,21 @@
    "active": true,
    "category": "Cerveza Sin Alcohol",
    "name": "Kunstmann lager 0",
-   "price": 4500,
+   "price": 4900,
    "qr": false
   },
   "kunstmannsinfiltrar": {
    "active": true,
    "category": "Cerveza Tradicional",
    "name": "Kunstmann Sin Filtrar",
-   "price": 4500,
+   "price": 4900,
    "qr": false
   },
   "kunstmanntorobayo": {
    "active": true,
    "category": "Cerveza Tradicional",
    "name": "Kunstmann Torobayo",
-   "price": 4500,
+   "price": 4900,
    "qr": false
   },
   "kunstmannvaldivia": {
@@ -1460,21 +1460,21 @@
    "active": true,
    "category": "Jugo",
    "name": "Limonada",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "limonadamentajengibre": {
    "active": true,
    "category": "Jugo",
    "name": "Limonada Menta Jengibre",
-   "price": 4500,
+   "price": 4900,
    "qr": false
   },
   "limonadasabores": {
    "active": true,
    "category": "Jugo",
    "name": "Limonada sabores",
-   "price": 4900,
+   "price": 5500,
    "qr": false
   },
   "limpiapiso": {
@@ -1530,7 +1530,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Margarita",
-   "price": 9900,
+   "price": 10900,
    "qr": false
   },
   "margaritabebida": {
@@ -1548,7 +1548,7 @@
    "qr": false
   },
   "marinara": {
-   "active": true,
+   "active": false,
    "category": "Pizza",
    "name": "Pizza Marinara",
    "price": 8500,
@@ -1572,7 +1572,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Mexicana",
-   "price": 13990,
+   "price": 14990,
    "qr": false
   },
   "mexicanauber": {
@@ -1635,7 +1635,7 @@
    "active": true,
    "category": "Mojito sin alcohol",
    "name": "Mojito 1 litro sin alcohol",
-   "price": 12900,
+   "price": 13900,
    "qr": false
   },
   "mojitoarandano": {
@@ -1775,7 +1775,7 @@
    "active": true,
    "category": "Cocteles Sin alcohol",
    "name": "Mojito Ramazzoti (sin alcohol)",
-   "price": 7500,
+   "price": 7900,
    "qr": false
   },
   "mojitotradicional": {
@@ -1789,7 +1789,7 @@
    "active": true,
    "category": "Mojito sin alcohol",
    "name": "Mojito tradicional (sin alcohol)",
-   "price": 4900,
+   "price": 5500,
    "qr": false
   },
   "morrons": {
@@ -1817,7 +1817,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Napolitana",
-   "price": 12990,
+   "price": 13990,
    "qr": true
   },
   "napolitanauber": {
@@ -1838,7 +1838,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Nutella",
-   "price": 10900,
+   "price": 11900,
    "qr": false
   },
   "nutellauber": {
@@ -1866,7 +1866,7 @@
    "active": true,
    "category": "Antipasto",
    "name": "Palitos de queso",
-   "price": 6990,
+   "price": 7990,
    "qr": false
   },
   "paltaburrata": {
@@ -1926,7 +1926,7 @@
    "qr": true
   },
   "panuozzopollocesar": {
-   "active": false,
+   "active": true,
    "category": "Antipasto",
    "name": "Panuozzo pollo césar",
    "price": 11990,
@@ -1936,7 +1936,7 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Pap",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "papas": {
@@ -1968,10 +1968,10 @@
    "qr": false
   },
   "pepperoni": {
-   "active": true,
+   "active": false,
    "category": "Pizza",
    "name": "Pizza Pepperoni",
-   "price": 13990,
+   "price": 14990,
    "qr": false
   },
   "pepperoniuber": {
@@ -1985,21 +1985,21 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Pepsi",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "pepsizero": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Pepsi zero",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "pesto": {
    "active": true,
    "category": "Pizza",
    "name": "Pizza Pesto",
-   "price": 16990,
+   "price": 17990,
    "qr": false
   },
   "pestouber": {
@@ -2020,7 +2020,7 @@
    "active": true,
    "category": "Cocteles Sin alcohol",
    "name": "Piña Colada 0°",
-   "price": 6500,
+   "price": 6900,
    "qr": false
   },
   "piscosour12litroparallevar": {
@@ -2237,7 +2237,7 @@
    "active": true,
    "category": "Cocteles Sin alcohol",
    "name": "Ramazzoti Spritz (sin alcohol)",
-   "price": 6500,
+   "price": 6900,
    "qr": false
   },
   "ramazzottirossatospritz": {
@@ -2335,7 +2335,7 @@
    "active": true,
    "category": "Cerveza Sin Alcohol",
    "name": "Royal Guard 0°",
-   "price": 3900,
+   "price": 4500,
    "qr": false
   },
   "rucula": {
@@ -2447,14 +2447,14 @@
    "active": true,
    "category": "Vinos y sangría",
    "name": "Sangria",
-   "price": 5900,
+   "price": 6900,
    "qr": true
   },
   "schweppesgingerale": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Schweppes Ginger Ale",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "servilletasdemesa": {
@@ -2489,28 +2489,28 @@
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Sprite",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "spritemini": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Sprite mini",
-   "price": 2000,
+   "price": 2500,
    "qr": false
   },
   "spritezero": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Sprite Zero",
-   "price": 2500,
+   "price": 2900,
    "qr": false
   },
   "spritezeromini": {
    "active": true,
    "category": "Bebidas Gaseosas",
    "name": "Sprite zero mini",
-   "price": 2000,
+   "price": 2500,
    "qr": false
   },
   "tallarines": {
@@ -2594,7 +2594,7 @@
    "active": true,
    "category": "Vinos y sangría",
    "name": "Tinto de verano",
-   "price": 5900,
+   "price": 6900,
    "qr": true
   },
   "tiraditodesalmon": {
@@ -2692,7 +2692,7 @@
    "active": true,
    "category": "Pizza",
    "name": "Pizza Vegetariana",
-   "price": 13990,
+   "price": 14990,
    "qr": false
   },
   "vegetarianaindividual": {
@@ -2713,21 +2713,21 @@
    "active": true,
    "category": "Vinos y sangría",
    "name": "Vino Cabernet Souvignon",
-   "price": 10900,
+   "price": 12900,
    "qr": false
   },
   "vinocarmenere": {
    "active": true,
    "category": "Vinos y sangría",
    "name": "Vino CARMENERE",
-   "price": 10900,
+   "price": 12900,
    "qr": true
   },
   "vinokortachardonay": {
    "active": true,
    "category": "Vinos y sangría",
    "name": "Vino KORTA CHARDONAY",
-   "price": 10900,
+   "price": 12900,
    "qr": false
   },
   "vinomerlot": {
@@ -2780,5 +2780,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-02T15:10:20+00:00"
+ "updated": "2026-12-03T17:21:11+00:00"
 }
