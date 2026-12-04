@@ -618,7 +618,7 @@
   },
   "carajillo": {
    "active": true,
-   "category": "Coctel",
+   "category": "Cócteles de verano",
    "name": "Carajillo",
    "price": 6900,
    "qr": false
@@ -761,6 +761,13 @@
    "category": "Bodega Barra",
    "name": "Coctelera",
    "price": 0,
+   "qr": false
+  },
+  "colademonosolodiciembre": {
+   "active": true,
+   "category": "Cócteles de verano",
+   "name": "Cola de mono (solo diciembre)",
+   "price": 6500,
    "qr": false
   },
   "colador": {
@@ -945,10 +952,10 @@
    "price": 16990,
    "qr": false
   },
-  "disaronnosprits": {
+  "disaronnospritz": {
    "active": true,
-   "category": "Coctel",
-   "name": "Disaronno Sprits",
+   "category": "Cócteles de verano",
+   "name": "Disaronno Spritz",
    "price": 6900,
    "qr": false
   },
@@ -1059,8 +1066,15 @@
   },
   "espressomartini": {
    "active": true,
-   "category": "Coctel",
+   "category": "Cócteles de verano",
    "name": "Espresso Martini",
+   "price": 6900,
+   "qr": false
+  },
+  "espressotonicnaranja": {
+   "active": true,
+   "category": "Mocktails de café",
+   "name": "Espresso Tonic Naranja",
    "price": 6900,
    "qr": false
   },
@@ -1244,6 +1258,27 @@
    "category": "Gin",
    "name": "Hendrick’s",
    "price": 9490,
+   "qr": false
+  },
+  "icedchocolatecoffee": {
+   "active": true,
+   "category": "Mocktails de café",
+   "name": "Iced Chocolate Coffee",
+   "price": 6900,
+   "qr": false
+  },
+  "icedoreocoffee": {
+   "active": true,
+   "category": "Mocktails de café",
+   "name": "Iced Oreo Coffee",
+   "price": 6900,
+   "qr": false
+  },
+  "icedtearamazzotti": {
+   "active": true,
+   "category": "Cócteles de verano",
+   "name": "Iced Tea Ramazzotti",
+   "price": 7900,
    "qr": false
   },
   "individualesdepapel": {
@@ -1968,7 +2003,7 @@
    "qr": false
   },
   "pepperoni": {
-   "active": false,
+   "active": true,
    "category": "Pizza",
    "name": "Pizza Pepperoni",
    "price": 14990,
@@ -2373,6 +2408,13 @@
    "price": 9900,
    "qr": false
   },
+  "rustimule": {
+   "active": true,
+   "category": "Cócteles de verano",
+   "name": "Rusti Mule",
+   "price": 11900,
+   "qr": false
+  },
   "saborchocolate": {
    "active": true,
    "category": "Sabores salsa y helados",
@@ -2445,8 +2487,8 @@
   },
   "sangria": {
    "active": true,
-   "category": "Vinos y sangría",
-   "name": "Sangria",
+   "category": "Cócteles de verano",
+   "name": "Sangría",
    "price": 6900,
    "qr": true
   },
@@ -2511,6 +2553,13 @@
    "category": "Bebidas Gaseosas",
    "name": "Sprite zero mini",
    "price": 2500,
+   "qr": false
+  },
+  "spritzamericano": {
+   "active": true,
+   "category": "Mocktails de café",
+   "name": "Spritz Americano",
+   "price": 5900,
    "qr": false
   },
   "tallarines": {
@@ -2592,7 +2641,7 @@
   },
   "tintodeverano": {
    "active": true,
-   "category": "Vinos y sangría",
+   "category": "Cócteles de verano",
    "name": "Tinto de verano",
    "price": 6900,
    "qr": true
@@ -2780,5 +2829,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-03T17:21:11+00:00"
+ "updated": "2026-12-04T09:44:22+00:00"
 }
