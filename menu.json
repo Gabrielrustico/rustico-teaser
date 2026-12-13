@@ -644,6 +644,13 @@
    "price": 17990,
    "qr": false
   },
+  "capricciosauber": {
+   "active": true,
+   "category": "PIZZAS UBER ",
+   "name": "Pizza capricciosa uber",
+   "price": 18990,
+   "qr": false
+  },
   "capuchino": {
    "active": true,
    "category": "Café y té",
@@ -1897,6 +1904,13 @@
    "price": 7500,
    "qr": false
   },
+  "mojitopromo2": {
+   "active": true,
+   "category": "Mojitos",
+   "name": "Mojito (Promo 2)",
+   "price": 6500,
+   "qr": false
+  },
   "mojitoramazzottisinalcohol": {
    "active": true,
    "category": "Cocteles Sin alcohol",
@@ -2282,6 +2296,13 @@
    "price": 6900,
    "qr": false
   },
+  "piscosourpromo2": {
+   "active": true,
+   "category": "Pisco Sour",
+   "name": "Pisco Sour (Promo 2)",
+   "price": 6490,
+   "qr": false
+  },
   "portenafloranativa": {
    "active": true,
    "category": "Schop artesanal 470 cc",
@@ -2315,6 +2336,13 @@
    "category": "Promo Cumpleaños",
    "name": "Promo cumple",
    "price": 7990,
+   "qr": false
+  },
+  "promopara2": {
+   "active": true,
+   "category": "Promoción",
+   "name": "Promo para 2",
+   "price": 39900,
    "qr": false
   },
   "prosciuttosmangoycrema": {
@@ -2527,6 +2555,13 @@
    "price": 19900,
    "qr": false
   },
+  "salsacaramelo": {
+   "active": true,
+   "category": "Bodega Garzoneria",
+   "name": "Salsa Caramelo",
+   "price": 0,
+   "qr": false
+  },
   "salsachocolate": {
    "active": true,
    "category": "Bodega Garzoneria",
@@ -2541,15 +2576,22 @@
    "price": 0,
    "qr": false
   },
-  "salsafrutilla": {
+  "salsaframbuesa": {
    "active": true,
+   "category": "Bodega Garzoneria",
+   "name": "Salsa Frambuesa",
+   "price": 0,
+   "qr": false
+  },
+  "salsafrutilla": {
+   "active": false,
    "category": "Bodega Garzoneria",
    "name": "Salsa Frutilla",
    "price": 0,
    "qr": true
   },
   "salsamanjar": {
-   "active": true,
+   "active": false,
    "category": "Bodega Garzoneria",
    "name": "Salsa Manjar",
    "price": 0,
@@ -2941,5 +2983,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-11T03:35:58+00:00"
+ "updated": "2026-12-13T02:04:32+00:00"
 }
