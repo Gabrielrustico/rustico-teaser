@@ -1,6 +1,7 @@
 """Lee los productos y precios desde la API de Fudo y escribe menu.json.
 
-La web (index.html) lee menu.json al cargar y actualiza los precios de su carta.
+La web lee menu.json: la portada actualiza sus precios y la carta (carta/) se arma completa
+con los productos activos de Fudo (ver carta.js).
 Necesita las variables de entorno FUDO_API_KEY y FUDO_API_SECRET
 (guardadas como secretos del repositorio en GitHub, nunca en el código).
 """
@@ -54,7 +55,11 @@ def main():
         print("Faltan FUDO_API_KEY y FUDO_API_SECRET en los secretos del repositorio. No se actualizó nada.")
         return 0
     token = http_json(AUTH_URL, {"apiKey": key, "apiSecret": secret})["token"]
-    cats = {c["id"]: c.get("attributes", {}).get("name", "") for c in fetch_all("/product-categories", token)}
+    cats, cat_pos = {}, {}
+    for c in fetch_all("/product-categories", token):
+        ca = c.get("attributes", {})
+        cats[c["id"]] = ca.get("name", "")
+        cat_pos[c["id"]] = ca.get("position")
     products = {}
     for p in fetch_all("/products", token):
         a = p.get("attributes", {})
@@ -62,13 +67,23 @@ def main():
         if not name or price is None:
             continue
         cat = ((p.get("relationships", {}).get("productCategory") or {}).get("data") or {}).get("id")
-        products[norm(name)] = {
+        item = {
             "name": name,
             "price": round(float(price)),
             "active": bool(a.get("active", True)),
             "qr": bool(a.get("enableQrMenu", True)),
             "category": cats.get(cat, ""),
         }
+        # Datos para armar la carta completa de la web desde Fudo
+        if a.get("imageUrl"):
+            item["image"] = a["imageUrl"]
+        if (a.get("description") or "").strip():
+            item["desc"] = a["description"].strip()
+        if a.get("position") is not None:
+            item["pos"] = a["position"]
+        if cat_pos.get(cat) is not None:
+            item["catPos"] = cat_pos[cat]
+        products[norm(name)] = item
     if not products:
         print("Fudo no devolvió productos; se mantiene el menu.json anterior.")
         return 1
