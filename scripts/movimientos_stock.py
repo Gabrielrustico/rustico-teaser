@@ -100,13 +100,19 @@ def main():
         x = ings.get(i) or {}
         c = float(x.get("cost") or 0)
         if not c and prof < 5:
-            c = sum(costo(r["subingredientId"], prof + 1) * float(r["amount"]) for r in x.get("ingredientProportions") or [])
+            c = sum(costo(r["subingredientId"], prof + 1) * bruto(r["subingredientId"], r["amount"]) for r in x.get("ingredientProportions") or [])
         memo[i] = c
         return c
 
+    def bruto(i, neto):
+        """Fudo guarda la cantidad neta; con merma del ingrediente (shrinkage %) descuenta la bruta."""
+        m = float((ings.get(i) or {}).get("shrinkage") or 0)
+        return float(neto) / (1 - m / 100) if 0 < m < 100 else float(neto)
+
     def receta(lista, id_key):
         return [{"id": r[id_key], "nombre": (ings.get(r[id_key]) or {}).get("name", "?").strip(),
-                 "cantidad": r["amount"], "unidad": UNIDADES.get((ings.get(r[id_key]) or {}).get("unitId"), "unid")}
+                 "cantidad": round(bruto(r[id_key], r["amount"]), 6), "neto": r["amount"],
+                 "unidad": UNIDADES.get((ings.get(r[id_key]) or {}).get("unitId"), "unid")}
                 for r in lista or []]
 
     filas = []
