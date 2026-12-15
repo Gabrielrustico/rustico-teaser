@@ -2,43 +2,60 @@
  "products": {
   "14defebrero": {
    "active": false,
+   "catPos": 3700000,
    "category": "Tragos de autor",
+   "desc": "Un cóctel que celebra el amor en cada sorbo. Dulce, fresco y ligeramente burbujeante. \nRon malibú, licor de cassis, pulpa de frutilla, zumo de limón, jugo de marrasquino y espumante.",
    "name": "14 de Febrero",
+   "pos": 32100000,
    "price": 8900,
    "qr": false
   },
   "2dotrago990": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "oferta hasta 26-02. El 2do trago a $990 (se paga el de mayor valor)",
    "name": "2do trago $990",
+   "pos": 29800000,
    "price": 990,
    "qr": false
   },
   "4quesos": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Mascarpone, queso azul, fior di latte, ricotta, albahaca.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/14",
    "name": "Pizza 4 Quesos",
+   "pos": 14100000,
    "price": 16490,
    "qr": false
   },
   "4quesosuber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza 4 quesos uber",
+   "pos": 37600000,
    "price": 17990,
    "qr": false
   },
   "abridormultiple": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Abridor multiple",
+   "pos": 34200000,
    "price": 0,
    "qr": false
   },
   "absolut": {
    "active": true,
+   "catPos": 2200000,
    "category": "Vodka",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Absolut",
+   "pos": 400000,
    "price": 6900,
    "qr": false
   },
@@ -46,6 +63,7 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Absolut (2do trago)",
+   "pos": 50500000,
    "price": 0,
    "qr": false
   },
@@ -53,111 +71,152 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Aceituna sevillana (agregado)",
+   "pos": 43300000,
    "price": 0,
    "qr": false
   },
   "adicionalpulpamojitolitro": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Adicional Pulpa mojito litro",
+   "pos": 29000000,
    "price": 2500,
    "qr": false
   },
   "agregadobrisket": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado brisket",
+   "pos": 19300000,
    "price": 6900,
    "qr": true
   },
   "agregadoburrata": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado burrata",
+   "pos": 18500000,
    "price": 4900,
    "qr": false
   },
   "agregadomayo": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado mayo",
+   "pos": 31300000,
    "price": 1500,
    "qr": false
   },
   "agregadopalta": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
+   "desc": "Panuozzo",
    "name": "Agregado palta",
+   "pos": 38300000,
    "price": 3000,
    "qr": false
   },
   "agregadoproteina": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado proteina",
+   "pos": 18600000,
    "price": 3000,
    "qr": false
   },
   "agregadopulpa": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "agregado pulpa",
+   "pos": 32400000,
    "price": 1500,
    "qr": false
   },
   "agregadoquesofundido": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
+   "desc": "Agregado queso fundido a panuozzo.",
    "name": "Agregado queso fundido",
+   "pos": 31100000,
    "price": 3000,
    "qr": false
   },
   "agregadoquesoparmesano": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado queso parmesano",
+   "pos": 31500000,
    "price": 1000,
    "qr": false
   },
   "agregadosalsaalioli": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado salsa Ali Oli",
+   "pos": 31200000,
    "price": 1500,
    "qr": false
   },
   "agregadovegetal": {
    "active": true,
+   "catPos": 500000,
    "category": "Agregados",
    "name": "Agregado vegetal",
+   "pos": 300000,
    "price": 2500,
    "qr": false
   },
   "aguamineralcongas": {
    "active": true,
+   "catPos": 2800000,
    "category": "Agua mineral",
+   "desc": "330cc con gas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/123",
    "name": "Agua mineral con gas",
+   "pos": 500000,
    "price": 2900,
    "qr": false
   },
   "aguamineralsingas": {
    "active": true,
+   "catPos": 2800000,
    "category": "Agua mineral",
+   "desc": "330 cc sin gas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/124",
    "name": "Agua mineral sin gas",
+   "pos": 600000,
    "price": 2900,
    "qr": false
   },
   "aguatonicaschweppes": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350cc.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/446?updatedAt=1796953457",
    "name": "Agua tónica Schweppes",
+   "pos": 39300000,
    "price": 3500,
    "qr": false
   },
   "aguatonicaschweppeszero": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "310 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/51",
    "name": "Agua Tonica Schweppes zero",
+   "pos": 700000,
    "price": 3900,
    "qr": false
   },
@@ -165,34 +224,44 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Ají verde (agregado)",
+   "pos": 43400000,
    "price": 0,
    "qr": false
   },
   "albahaca": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Albahaca",
+   "pos": 40900000,
    "price": 0,
    "qr": true
   },
   "albahacacatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Albahaca (Catedral)",
+   "pos": 41300000,
    "price": 0,
    "qr": true
   },
   "album": {
    "active": false,
+   "catPos": 4600000,
    "category": "PROMO MUNDIAL 2026",
    "name": "ALBUM",
+   "pos": 34700000,
    "price": 4500,
    "qr": false
   },
   "albummundial2026": {
    "active": false,
+   "catPos": 4600000,
    "category": "PROMO MUNDIAL 2026",
+   "desc": "por la compra de cualquiera de nuestras pizzas, lleva un album del mundial por $3490",
    "name": "ALBUM MUNDIAL 2026",
+   "pos": 32700000,
    "price": 3490,
    "qr": true
   },
@@ -200,6 +269,7 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Alcachofa (agregado)",
+   "pos": 43500000,
    "price": 0,
    "qr": false
   },
@@ -207,13 +277,17 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Alcaparras (agregado)",
+   "pos": 43600000,
    "price": 0,
    "qr": false
   },
   "altodelcarmen35": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Alto del carmen 35°",
+   "pos": 800000,
    "price": 5500,
    "qr": false
   },
@@ -221,13 +295,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Alto del carmen 35° (2do trago)",
+   "pos": 50600000,
    "price": 0,
    "qr": false
   },
   "altodelcarmenetiquetablanca": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Alto del Carmen Etiqueta Blanca",
+   "pos": 900000,
    "price": 6500,
    "qr": false
   },
@@ -235,13 +313,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Alto del Carmen Etiqueta Blanca (2do trago)",
+   "pos": 50700000,
    "price": 0,
    "qr": false
   },
   "altodelcarmenetiquetanegra": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Alto del Carmen Etiqueta Negra",
+   "pos": 1000000,
    "price": 8790,
    "qr": false
   },
@@ -249,13 +331,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Alto del Carmen Etiqueta Negra (2do trago)",
+   "pos": 50800000,
    "price": 0,
    "qr": false
   },
   "amarettosour": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Amaretto, zumo de limón, goma y albumina",
    "name": "Amaretto Sour",
+   "pos": 1100000,
    "price": 7900,
    "qr": false
   },
@@ -263,20 +349,26 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Amaretto Sour (2do trago)",
+   "pos": 45300000,
    "price": 0,
    "qr": false
   },
   "amonio": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Amonio",
+   "pos": 24900000,
    "price": 0,
    "qr": false
   },
   "aperolspritz": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Aperol, espumante y soda",
    "name": "Aperol Spritz",
+   "pos": 1200000,
    "price": 6900,
    "qr": false
   },
@@ -284,62 +376,82 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Aperol Spritz (2do trago)",
+   "pos": 45400000,
    "price": 0,
    "qr": false
   },
   "arabe": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, carne molida cocida y macerada en jugo de limón, cebolla morada y salsa labán.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/185",
    "name": "Pizza Árabe",
+   "pos": 14200000,
    "price": 14990,
    "qr": false
   },
   "arabeuber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza arabe uber",
+   "pos": 36800000,
    "price": 15990,
    "qr": false
   },
   "arandano": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Arándano",
+   "pos": 21200000,
    "price": 0,
    "qr": true
   },
   "arandanocatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Arándano (Catedral)",
+   "pos": 41400000,
    "price": 0,
    "qr": true
   },
   "arandanojugo": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Arándano (jugo)",
+   "pos": 8800000,
    "price": 0,
    "qr": true
   },
   "arroz": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Arroz",
+   "pos": 26700000,
    "price": 0,
    "qr": false
   },
   "australcalafate": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Austral Calafate",
+   "pos": 1400000,
    "price": 4900,
    "qr": false
   },
   "ballantinesfinest40": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Ballantine’s finest 40°",
+   "pos": 1500000,
    "price": 5900,
    "qr": false
   },
@@ -347,76 +459,101 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ballantine’s finest 40° (2do trago)",
+   "pos": 50900000,
    "price": 0,
    "qr": false
   },
   "basedechelada": {
    "active": true,
+   "catPos": 1700000,
    "category": "Para tu cerveza",
+   "desc": "Sal y shot de jugo de limón",
    "name": "Base de chelada",
+   "pos": 1600000,
    "price": 1500,
    "qr": false
   },
   "basemichelada": {
    "active": true,
+   "catPos": 1700000,
    "category": "Para tu cerveza",
+   "desc": "Base de sal y merquen con shot de limon",
    "name": "Base michelada",
+   "pos": 28600000,
    "price": 1500,
    "qr": true
   },
   "basemicheladafull": {
    "active": true,
+   "catPos": 1700000,
    "category": "Para tu cerveza",
+   "desc": "Base de sal - merken, shot de limón, salsa inglesa y tabasco.",
    "name": "Base michelada full",
+   "pos": 32200000,
    "price": 2000,
    "qr": false
   },
   "bebidacocanormal": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "bebida coca normal",
+   "pos": 20500000,
    "price": 0,
    "qr": false
   },
   "bebidacocazero": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "bebida coca zero",
+   "pos": 20600000,
    "price": 0,
    "qr": false
   },
   "bebidafanta": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "bebida fanta",
+   "pos": 20900000,
    "price": 0,
    "qr": false
   },
   "bebidafantazero": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "Bebida fanta zero",
+   "pos": 21000000,
    "price": 0,
    "qr": false
   },
   "bebidasprite": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "bebida sprite",
+   "pos": 20700000,
    "price": 0,
    "qr": false
   },
   "bebidaspritezero": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "Bebida sprite zero",
+   "pos": 20800000,
    "price": 0,
    "qr": false
   },
   "beefeaterlondondry": {
    "active": true,
+   "catPos": 1900000,
    "category": "Gin",
+   "desc": "3 oz + bebida 350 cc",
    "name": "Beefeater london dry",
+   "pos": 2000000,
    "price": 8900,
    "qr": false
   },
@@ -424,13 +561,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Beefeater london dry (2do trago)",
+   "pos": 51000000,
    "price": 0,
    "qr": false
   },
   "beefeaterpink": {
    "active": true,
+   "catPos": 1900000,
    "category": "Gin",
+   "desc": "3 oz + bebida 350 cc",
    "name": "Beefeater pink",
+   "pos": 2200000,
    "price": 8900,
    "qr": false
   },
@@ -438,27 +579,38 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Beefeater pink (2do trago)",
+   "pos": 51100000,
    "price": 0,
    "qr": false
   },
   "bilz": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/50",
    "name": "Bilz",
+   "pos": 2400000,
    "price": 2900,
    "qr": false
   },
   "bilzzero": {
    "active": false,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
    "name": "Bilz zero",
+   "pos": 38700000,
    "price": 2500,
    "qr": false
   },
   "blackjack": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Whiskey jack Daniels N°7 y Licor de Cafe",
    "name": "Black Jack",
+   "pos": 3300000,
    "price": 8900,
    "qr": false
   },
@@ -466,174 +618,238 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Black Jack (2do trago)",
+   "pos": 45500000,
    "price": 0,
    "qr": false
   },
   "bodegabasura50x70": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Bodega Basura 50x70",
+   "pos": 24400000,
    "price": 0,
    "qr": false
   },
   "bolsacamiseta40x50": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Bolsa camiseta  40x50",
+   "pos": 35400000,
    "price": 0,
    "qr": false
   },
   "bolsadebasura50x70": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Bolsa de basura 50x70",
+   "pos": 27600000,
    "price": 0,
    "qr": false
   },
   "bolsadebasura80x110": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Bolsa de Basura 80x110",
+   "pos": 24300000,
    "price": 0,
    "qr": false
   },
   "bolsasalvacio": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Bolsas al vacio",
+   "pos": 22600000,
    "price": 0,
    "qr": false
   },
   "bolsaspapelcraft": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Bolsas Papel Craft",
+   "pos": 21900000,
    "price": 0,
    "qr": false
   },
   "bolsastaco": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Bolsas Taco",
+   "pos": 22000000,
    "price": 0,
    "qr": false
   },
   "bombillas": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Bombillas",
+   "pos": 24200000,
    "price": 0,
    "qr": false
   },
   "borgona": {
    "active": false,
+   "catPos": 3600000,
    "category": "FIESTAS PATRIAS",
+   "desc": "El exquisito borgoña de siempre, al estilo Rusti-Co",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/433",
    "name": "Borgoña",
+   "pos": 38100000,
    "price": 5900,
    "qr": true
   },
   "brisket": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, brisket, pimentón asado, mermelada de brisket, ají verde, cebolla caramelizada y albahaca.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/160",
    "name": "Pizza Brisket",
+   "pos": 14300000,
    "price": 20900,
    "qr": false
   },
   "brisketuber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza brisket uber",
+   "pos": 36500000,
    "price": 22900,
    "qr": false
   },
   "budweiser": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
+   "desc": "Con alcohol",
    "name": "Budweiser",
+   "pos": 2500000,
    "price": 4500,
    "qr": false
   },
   "budweiser0": {
    "active": true,
+   "catPos": 1600000,
    "category": "Cervezas 0°",
+   "desc": "Sin alcohol",
    "name": "Budweiser 0°",
+   "pos": 2600000,
    "price": 4500,
    "qr": false
   },
   "burger": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, queso cheddar, carne molida, pepinillo, cebolla morada, tocino.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/19",
    "name": "Pizza Burger",
+   "pos": 14400000,
    "price": 14990,
    "qr": false
   },
   "burgeruber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza burger uber",
+   "pos": 37700000,
    "price": 15990,
    "qr": false
   },
   "burrata": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, mortadela de pistacho, burrata, pesto, pistacho.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/15",
    "name": "Pizza Burrata",
+   "pos": 14500000,
    "price": 19990,
    "qr": false
   },
   "burrataalhorno": {
    "active": true,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "Panes baguette horneados con burrata, cherrys deshidratados, miel y albahaca",
    "name": "Burrata al Horno",
+   "pos": 2700000,
    "price": 11500,
    "qr": false
   },
   "burratauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza burrata uber",
+   "pos": 37200000,
    "price": 19900,
    "qr": false
   },
   "caballa": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Caballa",
+   "pos": 26900000,
    "price": 0,
    "qr": false
   },
   "cafeamericano": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
+   "desc": "Preparado con café Italiano",
    "name": "Cafe americano",
+   "pos": 2800000,
    "price": 2500,
    "qr": false
   },
   "cafecortado": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
+   "desc": "variedades",
    "name": "Cafe cortado",
+   "pos": 2900000,
    "price": 2900,
    "qr": false
   },
   "cafeexpresso": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
+   "desc": "café italiano",
    "name": "Cafe expresso",
+   "pos": 3100000,
    "price": 2000,
    "qr": false
   },
   "cafelatte": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
    "name": "Café latte",
+   "pos": 28300000,
    "price": 4200,
    "qr": false
   },
   "caipirina": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Cachaza, goma y gajos de limón. Tradicional o con sabor: arándano, frambuesa, frutilla, mango o maracuyá.",
    "name": "Caipiriña",
+   "pos": 3400000,
    "price": 6500,
    "qr": false
   },
@@ -641,20 +857,27 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Caipiriña (2do trago)",
+   "pos": 45600000,
    "price": 0,
    "qr": false
   },
   "caipirinasabores": {
    "active": false,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "cachaza, goma, gajos de limon, pulpa sabores",
    "name": "Caipirina sabores",
+   "pos": 3200000,
    "price": 7900,
    "qr": false
   },
   "caipiroska": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Vodka, gajos de limón, zumo de limón y goma.",
    "name": "Caipiroska",
+   "pos": 4300000,
    "price": 7900,
    "qr": false
   },
@@ -662,41 +885,55 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Caipiroska (2do trago)",
+   "pos": 45700000,
    "price": 0,
    "qr": false
   },
   "cajadepizzachica": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Caja de pizza chica",
+   "pos": 24100000,
    "price": 0,
    "qr": false
   },
   "cajadepizzagrande": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "caja de pizza grande",
+   "pos": 24000000,
    "price": 0,
    "qr": false
   },
   "calafate2x1": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Calafate 2x1",
+   "pos": 35800000,
    "price": 0,
    "qr": false
   },
   "calafaterustico": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "470 cc",
    "name": "Calafate Rusti-co",
+   "pos": 39900000,
    "price": 6500,
    "qr": true
   },
   "camaron": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Base de biske de camarón y bechamel, fior di latte, camarones, cebolla morada, perejil, jugo de limón, tomate cherry.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/187",
    "name": "Pizza de Camaron",
+   "pos": 14600000,
    "price": 19500,
    "qr": false
   },
@@ -704,27 +941,37 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Camarones (agregado)",
+   "pos": 43700000,
    "price": 0,
    "qr": false
   },
   "camaronuber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza camaron uber",
+   "pos": 37000000,
    "price": 20900,
    "qr": false
   },
   "camembertalsarten": {
    "active": true,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "Camembert fundido en sartén de hierro, mermelada de pimentón, pan baguette horneado con aceite de oliva, orégano y romero",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/109",
    "name": "Camembert al Sarten",
+   "pos": 3500000,
    "price": 9900,
    "qr": false
   },
   "campari": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "3 onza de campari, hielo y agua tónica",
    "name": "Campari",
+   "pos": 3600000,
    "price": 6900,
    "qr": false
   },
@@ -732,13 +979,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Campari (2do trago)",
+   "pos": 45800000,
    "price": 0,
    "qr": false
   },
   "camparispritz": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Campari, espumante y soda.",
    "name": "Campari Spritz",
+   "pos": 3800000,
    "price": 6900,
    "qr": false
   },
@@ -746,55 +997,78 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Campari Spritz (2do trago)",
+   "pos": 45900000,
    "price": 0,
    "qr": false
   },
   "canadadry": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/48",
    "name": "Canada Dry",
+   "pos": 3700000,
    "price": 2900,
    "qr": false
   },
   "canadadrymini": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
    "name": "Canada dry mini",
+   "pos": 39200000,
    "price": 2500,
    "qr": false
   },
   "canadadryzero": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/49",
    "name": "Canada Dry Zero",
+   "pos": 3900000,
    "price": 2900,
    "qr": false
   },
   "capricciosa": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, queso fior di latte, jamon, aceitunas sevillanas,  champiñones, alcachofa y queso parmesano",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/412",
    "name": "Pizza Capricciosa",
+   "pos": 36000000,
    "price": 17990,
    "qr": false
   },
   "capricciosauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza capricciosa uber",
+   "pos": 43200000,
    "price": 18990,
    "qr": false
   },
   "capuchino": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
+   "desc": "normal",
    "name": "Capuchino",
+   "pos": 4000000,
    "price": 3500,
    "qr": false
   },
   "carajillo": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Pisco vainilla, Kahlúa, amaretto y Baileys.",
    "name": "Carajillo",
+   "pos": 4100000,
    "price": 6900,
    "qr": false
   },
@@ -802,6 +1076,7 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Carajillo (2do trago)",
+   "pos": 46000000,
    "price": 0,
    "qr": false
   },
@@ -809,6 +1084,7 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Carne molida (agregado)",
+   "pos": 43800000,
    "price": 0,
    "qr": false
   },
@@ -816,6 +1092,7 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Cebolla caramelizada (agregado)",
+   "pos": 43900000,
    "price": 0,
    "qr": false
   },
@@ -823,41 +1100,55 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Cebolla morada (agregado)",
+   "pos": 44000000,
    "price": 0,
    "qr": false
   },
   "cervezamurelagringa": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "cerveza american lager artesanal, 4,6% alcohol",
    "name": "Cerveza Mure la gringa",
+   "pos": 4200000,
    "price": 5900,
    "qr": false
   },
   "cervezaportenalacostera": {
    "active": false,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Cerveza Portena La costera",
+   "pos": 4400000,
    "price": 4900,
    "qr": false
   },
   "cervezaportenastrongale": {
    "active": false,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Cerveza Portena Strong Ale",
+   "pos": 4600000,
    "price": 4900,
    "qr": false
   },
   "cervezascottishambarchiflondeldiablo": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "5.8 IBU: 20. Cerveza Ale centrada en la malta. Ambar oscuro, baja en amargor.",
    "name": "Cerveza Scottish Ambar Chiflón del diablo",
+   "pos": 29900000,
    "price": 6500,
    "qr": true
   },
   "cesarrustica": {
    "active": true,
+   "catPos": 300000,
    "category": "Ensaladas",
+   "desc": "Lechuga, cherrys, crutones,aceitunas, salsa césar, queso rallado y Pollo.",
    "name": "Cesar Rustica",
+   "pos": 100000,
    "price": 10900,
    "qr": true
   },
@@ -865,13 +1156,17 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Champiñones (agregado)",
+   "pos": 44100000,
    "price": 0,
    "qr": false
   },
   "chivasregal12y": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Chivas Regal 12Y",
+   "pos": 4700000,
    "price": 8490,
    "qr": false
   },
@@ -879,34 +1174,44 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Chivas Regal 12Y (2do trago)",
+   "pos": 51200000,
    "price": 0,
    "qr": false
   },
   "chocolatemym": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Chocolate mym",
+   "pos": 23300000,
    "price": 0,
    "qr": false
   },
   "chocolatesanenuz": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Chocolate sanenuz",
+   "pos": 23400000,
    "price": 0,
    "qr": false
   },
   "cifcrema": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Cif crema",
+   "pos": 25400000,
    "price": 0,
    "qr": false
   },
   "clavooxidado": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Mezcla Whisky Red Label\n y Drambuie",
    "name": "Clavo oxidado",
+   "pos": 4800000,
    "price": 6500,
    "qr": false
   },
@@ -914,76 +1219,105 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Clavo oxidado (2do trago)",
+   "pos": 46100000,
    "price": 0,
    "qr": false
   },
   "cloro": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Cloro",
+   "pos": 25000000,
    "price": 0,
    "qr": false
   },
   "cocacola": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/42",
    "name": "Coca Cola",
+   "pos": 1300000,
    "price": 2900,
    "qr": false
   },
   "cocacolamini": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
    "name": "Coca cola mini",
+   "pos": 38800000,
    "price": 2500,
    "qr": false
   },
   "cocacolazero": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/43",
    "name": "Coca Cola Zero",
+   "pos": 1700000,
    "price": 2900,
    "qr": false
   },
   "cocacolazeromini": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
    "name": "Coca Cola zero mini",
+   "pos": 38900000,
    "price": 2500,
    "qr": false
   },
   "cochalguecalafate": {
    "active": false,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "Calafate 470cc",
    "name": "Cochalgue calafate",
+   "pos": 27400000,
    "price": 5900,
    "qr": false
   },
   "cocholgueambar": {
    "active": false,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "470 cc de cerveza artesanal Cocholgue ambar",
    "name": "Cocholgue Ambar",
+   "pos": 30100000,
    "price": 6500,
    "qr": false
   },
   "cocholguecalafate": {
    "active": false,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "Calafate 470cc",
    "name": "Cocholgue Calafate",
+   "pos": 4900000,
    "price": 6500,
    "qr": false
   },
   "cocholguepaleale": {
    "active": false,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "India Pale Ale 470cc 6,2° 45IBU",
    "name": "Cocholgue Pale Ale",
+   "pos": 5000000,
    "price": 5900,
    "qr": false
   },
   "coctelera": {
    "active": false,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Coctelera",
+   "pos": 34500000,
    "price": 0,
    "qr": false
   },
@@ -991,90 +1325,120 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Cola de mono (2do trago)",
+   "pos": 46200000,
    "price": 0,
    "qr": false
   },
   "colademonosolodiciembre": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "El clásico navideño: leche, café, pisco, vainilla y especias",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/458?updatedAt=1796911653",
    "name": "Cola de mono (solo diciembre)",
+   "pos": 40400000,
    "price": 6500,
    "qr": false
   },
   "colador": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Colador",
+   "pos": 39700000,
    "price": 0,
    "qr": false
   },
   "confort": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Confort",
+   "pos": 25600000,
    "price": 0,
    "qr": false
   },
   "conodehelado": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Cono de helado",
+   "pos": 23000000,
    "price": 0,
    "qr": false
   },
   "contenedorgastronomico": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Contenedor gastronomico",
+   "pos": 34300000,
    "price": 0,
    "qr": false
   },
   "copadeespumante": {
    "active": false,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Copa de espumante",
    "name": "Copa de espumante",
+   "pos": 5100000,
    "price": 3900,
    "qr": false
   },
   "copaespumante": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "copa de espumante, 230 cc.",
    "name": "Copa espumante",
+   "pos": 30300000,
    "price": 4500,
    "qr": false
   },
   "copasdevino": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Copas de vino",
+   "pos": 34100000,
    "price": 0,
    "qr": false
   },
   "cordillerano": {
    "active": false,
+   "catPos": 2800000,
    "category": "Agua mineral",
    "name": "Cordillerano",
+   "pos": 31800000,
    "price": 0,
    "qr": false
   },
   "corona": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Corona",
+   "pos": 5200000,
    "price": 4500,
    "qr": false
   },
   "corona0": {
    "active": true,
+   "catPos": 1600000,
    "category": "Cervezas 0°",
    "name": "Corona 0°",
+   "pos": 27800000,
    "price": 4500,
    "qr": false
   },
   "cosmopolitan": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Vodka Absolut, Triple Sec, zumo de limon y jugo de berries",
    "name": "Cosmopolitan",
+   "pos": 4500000,
    "price": 6900,
    "qr": false
   },
@@ -1082,41 +1446,57 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Cosmopolitan (2do trago)",
+   "pos": 46300000,
    "price": 0,
    "qr": false
   },
   "crudo": {
    "active": true,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "200 grs. de Carne de res acompañada de toppings: cebolla morada, pepinillos, ají verde, alcaparras y mayonesa, acompañado de tostadas.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/384",
    "name": "Crudo",
+   "pos": 33200000,
    "price": 15900,
    "qr": true
   },
   "crudos": {
    "active": false,
+   "catPos": 200000,
    "category": "Para compartir",
    "name": "crudos",
+   "pos": 33900000,
    "price": 15990,
    "qr": true
   },
   "cuatroquesos": {
    "active": false,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Fior di latte, mascarpone, queso azul, ricotta.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/350",
    "name": "Pizza cuatro quesos",
+   "pos": 30900000,
    "price": 15900,
    "qr": true
   },
   "cuchillo": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Cuchillo",
+   "pos": 34600000,
    "price": 0,
    "qr": false
   },
   "daiquiri": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "ron blanco, zumo de limon, Licor triple sec, Pulpa de diferentes sabores a eleccion",
    "name": "Daiquiri",
+   "pos": 6000000,
    "price": 6900,
    "qr": false
   },
@@ -1124,13 +1504,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Daiquiri (2do trago)",
+   "pos": 46400000,
    "price": 0,
    "qr": false
   },
   "damablanca": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin beefeater london dry,  triple sec, jugo de limón y albumina.",
    "name": "Dama Blanca",
+   "pos": 29400000,
    "price": 6900,
    "qr": false
   },
@@ -1138,76 +1522,102 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Dama Blanca (2do trago)",
+   "pos": 46500000,
    "price": 0,
    "qr": false
   },
   "deldiapepperoni": {
    "active": false,
+   "catPos": 100000,
    "category": "Promoción",
    "name": "Pizza del día Pepperoni",
+   "pos": 33000000,
    "price": 9990,
    "qr": false
   },
   "deliriumred": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Delirium Red",
+   "pos": 5300000,
    "price": 7900,
    "qr": false
   },
   "deliriumtremens": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Delirium Tremens",
+   "pos": 5400000,
    "price": 7900,
    "qr": false
   },
   "deliriumtremens750cc": {
    "active": false,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Delirium Tremens 750cc",
+   "pos": 5600000,
    "price": 13900,
    "qr": false
   },
   "delivery": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Delivery Lomas",
    "name": "Delivery",
+   "pos": 19500000,
    "price": 3000,
    "qr": false
   },
   "desengrasante": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Desengrasante",
+   "pos": 24800000,
    "price": 0,
    "qr": false
   },
   "desodoranteambiental": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Desodorante ambiental",
+   "pos": 26200000,
    "price": 0,
    "qr": false
   },
   "detergente": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Detergente",
+   "pos": 40100000,
    "price": 0,
    "qr": false
   },
   "dieciochera": {
    "active": false,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pastel de choclo en una pizza? Pastelera de choclo, exquisito pino de carne y cebolla, queso fior de latte, huevo duro y aceitunas negras.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/437",
    "name": "Pizza dieciochera",
+   "pos": 38400000,
    "price": 16990,
    "qr": false
   },
   "disaronnospritz": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Amaretto, jugo de limón, jugo de naranja, goma y soda",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/77?updatedAt=1796911909",
    "name": "Disaronno Spritz",
+   "pos": 5700000,
    "price": 6900,
    "qr": false
   },
@@ -1215,13 +1625,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Disaronno Spritz (2do trago)",
+   "pos": 46600000,
    "price": 0,
    "qr": false
   },
   "disaronnovelvetalasrocas": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "3 oz disaronno velvet + hielo",
    "name": "Disaronno Velvet a las rocas",
+   "pos": 38500000,
    "price": 6500,
    "qr": false
   },
@@ -1229,83 +1643,109 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Disaronno Velvet a las rocas (2do trago)",
+   "pos": 46700000,
    "price": 0,
    "qr": false
   },
   "dolbekmaqui": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Dolbek Maqui",
+   "pos": 5800000,
    "price": 4900,
    "qr": false
   },
   "dosificadormetalico": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Dosificador metalico",
+   "pos": 34400000,
    "price": 0,
    "qr": false
   },
   "empanadaconmasadepizza": {
    "active": false,
+   "catPos": 3600000,
    "category": "FIESTAS PATRIAS",
+   "desc": "Exquisita empanada hecha con masa de pizza.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/430",
    "name": "Empanada con masa de pizza",
+   "pos": 37800000,
    "price": 6990,
    "qr": true
   },
   "encendedorcocina": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Encendedor cocina",
+   "pos": 34000000,
    "price": 0,
    "qr": false
   },
   "endulzantestevia": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Endulzante Stevia",
+   "pos": 23600000,
    "price": 0,
    "qr": false
   },
   "envaserucula": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Envase rucula",
+   "pos": 22400000,
    "price": 0,
    "qr": false
   },
   "envasesalsaalioli": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Envase Salsa Alioli",
+   "pos": 22500000,
    "price": 0,
    "qr": false
   },
   "envasetartar": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Envase Tartar",
+   "pos": 22100000,
    "price": 0,
    "qr": false
   },
   "envasetiramisu": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Envase Tiramisu",
+   "pos": 22300000,
    "price": 0,
    "qr": false
   },
   "escobillon": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Escobillon",
+   "pos": 25900000,
    "price": 0,
    "qr": false
   },
   "espiritudelosandes": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Espíritu de los Andes",
+   "pos": 5900000,
    "price": 6900,
    "qr": false
   },
@@ -1313,34 +1753,45 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Espíritu de los Andes (2do trago)",
+   "pos": 51300000,
    "price": 0,
    "qr": false
   },
   "esponja": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Esponja",
+   "pos": 25200000,
    "price": 0,
    "qr": false
   },
   "esponjaacero": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Esponja acero",
+   "pos": 25500000,
    "price": 0,
    "qr": false
   },
   "espressodoble": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
    "name": "Espresso doble",
+   "pos": 6200000,
    "price": 3500,
    "qr": false
   },
   "espressomartini": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Café espresso, Kahlúa y vodka",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/130?updatedAt=1796911786",
    "name": "Espresso Martini",
+   "pos": 6300000,
    "price": 6900,
    "qr": false
   },
@@ -1348,41 +1799,59 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Espresso Martini (2do trago)",
+   "pos": 46800000,
    "price": 0,
    "qr": false
   },
   "espressotonicnaranja": {
    "active": true,
+   "catPos": 3400000,
    "category": "Mocktails de café",
+   "desc": "Espresso sobre tónica y jugo de naranja, con hielo frappé",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/461?updatedAt=1796912033",
    "name": "Espresso Tonic Naranja",
+   "pos": 40500000,
    "price": 6900,
    "qr": false
   },
   "fanta": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/46",
    "name": "Fanta",
+   "pos": 1800000,
    "price": 2900,
    "qr": false
   },
   "fantamini": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
    "name": "Fanta mini",
+   "pos": 39600000,
    "price": 2500,
    "qr": false
   },
   "fantazero": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/47",
    "name": "Fanta Zero",
+   "pos": 1900000,
    "price": 2900,
    "qr": false
   },
   "fernet": {
    "active": true,
+   "catPos": 2300000,
    "category": "Otros",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Fernet",
+   "pos": 6400000,
    "price": 6900,
    "qr": false
   },
@@ -1390,83 +1859,110 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Fernet (2do trago)",
+   "pos": 51400000,
    "price": 0,
    "qr": false
   },
   "frambuesa": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Frambuesa",
+   "pos": 21300000,
    "price": 0,
    "qr": true
   },
   "frambuesacatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Frambuesa (Catedral)",
+   "pos": 41500000,
    "price": 0,
    "qr": true
   },
   "frambuesacoladasinalcohol": {
    "active": true,
+   "catPos": 3100000,
    "category": "Cocteles Sin alcohol",
    "name": "Frambuesa Colada (sin alcohol)",
+   "pos": 30200000,
    "price": 6900,
    "qr": false
   },
   "frambuesajugo": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Frambuesa (jugo)",
+   "pos": 9000000,
    "price": 0,
    "qr": true
   },
   "frozensourcatedralsabores": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pulpa a elección: Frambuesa, Frutilla, Mango, Maracuyá (consultar por disponibilidad)",
    "name": "Frozen Sour Catedral Sabores",
+   "pos": 6600000,
    "price": 7900,
    "qr": false
   },
   "frutilla": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Frutilla",
+   "pos": 21400000,
    "price": 0,
    "qr": true
   },
   "frutillacatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Frutilla (Catedral)",
+   "pos": 41600000,
    "price": 0,
    "qr": true
   },
   "frutillajugo": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Frutilla (jugo)",
+   "pos": 9100000,
    "price": 0,
    "qr": true
   },
   "fuzzdistorsion": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "Hazy IPA 6° 470cc medio amargor",
    "name": "Fuzz Distorsion",
+   "pos": 6500000,
    "price": 6500,
    "qr": false
   },
   "fuzzwhiterabbit": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "Light Ale 470cc 4° bajo amargor",
    "name": "Fuzz White Rabbit",
+   "pos": 6700000,
    "price": 6500,
    "qr": false
   },
   "ginfrutosrojos": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Gin Beefeater london dry, frutos rojos, agua tónica.",
    "name": "Gin Frutos Rojos",
+   "pos": 6800000,
    "price": 7900,
    "qr": false
   },
@@ -1474,20 +1970,26 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Gin Frutos Rojos (2do trago)",
+   "pos": 46900000,
    "price": 0,
    "qr": false
   },
   "gingerbeer": {
    "active": true,
+   "catPos": 2300000,
    "category": "Otros",
    "name": "Ginger beer",
+   "pos": 38200000,
    "price": 4900,
    "qr": false
   },
   "gintonicpepino": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin Beefeater london dry, pepino,",
    "name": "Gin Tonic Pepino",
+   "pos": 6900000,
    "price": 6900,
    "qr": false
   },
@@ -1495,13 +1997,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Gin Tonic Pepino (2do trago)",
+   "pos": 47000000,
    "price": 0,
    "qr": false
   },
   "gintonictradicional": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin Beefeater london dry, jugo de limón, agua tónica.",
    "name": "Gin Tonic Tradicional",
+   "pos": 7000000,
    "price": 6900,
    "qr": false
   },
@@ -1509,104 +2015,143 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Gin Tonic Tradicional (2do trago)",
+   "pos": 47100000,
    "price": 0,
    "qr": false
   },
   "guantedegoma": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Guante de goma",
+   "pos": 35500000,
    "price": 0,
    "qr": false
   },
   "guantestallal": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Guantes talla L",
+   "pos": 26400000,
    "price": 0,
    "qr": false
   },
   "guantestallam": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Guantes talla m",
+   "pos": 25700000,
    "price": 0,
    "qr": false
   },
   "guinnessextrastout56": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Guinness Extra Stout 5.6°",
+   "pos": 40300000,
    "price": 0,
    "qr": false
   },
   "guinnessstout42": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
+   "desc": "440cc",
    "name": "Guinness Stout 4.2°",
+   "pos": 7100000,
    "price": 5900,
    "qr": false
   },
   "hawaiana": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, jamón, piña asada.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/22",
    "name": "Pizza Hawaiana",
+   "pos": 14800000,
    "price": 14900,
    "qr": false
   },
   "hawaianauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza hawaiana uber",
+   "pos": 36200000,
    "price": 15500,
    "qr": false
   },
   "heineken0": {
    "active": true,
+   "catPos": 1600000,
    "category": "Cervezas 0°",
+   "desc": "sin alcohol",
    "name": "Heineken 0°",
+   "pos": 7200000,
    "price": 4500,
    "qr": false
   },
   "heladoconosoft": {
    "active": true,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "Vainilla, Chocolate o Mixto",
    "name": "Helado cono Soft",
+   "pos": 7400000,
    "price": 2000,
    "qr": false
   },
   "heladosoft": {
    "active": true,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "Helado soft en vaso. Elige sabor (vainilla, chocolate o mixto), topping (Chubi, Oreo, MyM o Sahne Nuss) y salsa (chocolate, caramelo o frambuesa).",
    "name": "Helado soft",
+   "pos": 7300000,
    "price": 2490,
    "qr": false
   },
   "heladosoftmym": {
    "active": false,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "Salsa Helados - Salsa Chocolate - Salsa Frutilla - Salsa de manjar | Sabor Helados: - Chocolate - Vainilla - Mixto",
    "name": "Helado soft MyM",
+   "pos": 7500000,
    "price": 3400,
    "qr": false
   },
   "heladosoftoreo": {
    "active": false,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "Salsa Helados - Salsa Chocolate - Salsa Frutilla - Salsa de manjar | Sabor Helados: - Chocolate - Vainilla - Mixto",
    "name": "Helado soft Oreo",
+   "pos": 7600000,
    "price": 2900,
    "qr": false
   },
   "heladosoftsahnenuss": {
    "active": false,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "\"Salsa Helados - Salsa Chocolate - Salsa Frutilla - Salsa de manjar | Sabor Helados: - Chocolate - Vainilla - Mixto\"",
    "name": "Helado soft Sahne nuss",
+   "pos": 9200000,
    "price": 3590,
    "qr": false
   },
   "hendricks": {
    "active": true,
+   "catPos": 1900000,
    "category": "Gin",
+   "desc": "3 oz + bebida 350 cc",
    "name": "Hendrick’s",
+   "pos": 7700000,
    "price": 9490,
    "qr": false
   },
@@ -1614,27 +2159,40 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Hendrick’s (2do trago)",
+   "pos": 51500000,
    "price": 0,
    "qr": false
   },
   "icedchocolatecoffee": {
    "active": true,
+   "catPos": 3400000,
    "category": "Mocktails de café",
+   "desc": "Espresso, leche, leche condensada y salsa de chocolate, con hielo",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/464?updatedAt=1796912103",
    "name": "Iced Chocolate Coffee",
+   "pos": 40600000,
    "price": 6900,
    "qr": false
   },
   "icedoreocoffee": {
    "active": true,
+   "catPos": 3400000,
    "category": "Mocktails de café",
+   "desc": "Espresso doble, leche, leche condensada y galleta Oreo molida, con hielo",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/463?updatedAt=1796912148",
    "name": "Iced Oreo Coffee",
+   "pos": 40700000,
    "price": 6900,
    "qr": false
   },
   "icedtearamazzotti": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Ramazzotti, vodka, té helado y limón.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/460?updatedAt=1796911548",
    "name": "Iced Tea Ramazzotti.",
+   "pos": 40800000,
    "price": 7900,
    "qr": false
   },
@@ -1642,27 +2200,35 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Iced Tea Ramazzotti (2do trago)",
+   "pos": 47200000,
    "price": 0,
    "qr": false
   },
   "individualesdepapel": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Individuales de papel",
+   "pos": 23900000,
    "price": 0,
    "qr": false
   },
   "jabonliquido": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Jabon liquido",
+   "pos": 24700000,
    "price": 0,
    "qr": false
   },
   "jackdanielsapple": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Jack Daniel’s Apple",
+   "pos": 7800000,
    "price": 8490,
    "qr": false
   },
@@ -1670,13 +2236,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Jack Daniel’s Apple (2do trago)",
+   "pos": 51600000,
    "price": 0,
    "qr": false
   },
   "jackdanielsgentleman": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Jack Daniel’s Gentleman",
+   "pos": 7900000,
    "price": 12490,
    "qr": false
   },
@@ -1684,13 +2254,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Jack Daniel’s Gentleman (2do trago)",
+   "pos": 51700000,
    "price": 0,
    "qr": false
   },
   "jackdanielshoney": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Jack Daniel’s Honey",
+   "pos": 8000000,
    "price": 8490,
    "qr": false
   },
@@ -1698,13 +2272,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Jack Daniel’s Honey (2do trago)",
+   "pos": 51800000,
    "price": 0,
    "qr": false
   },
   "jackdanielsoldno7": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Jack Daniel’s Old No.7",
+   "pos": 8100000,
    "price": 8990,
    "qr": false
   },
@@ -1712,13 +2290,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Jack Daniel’s Old No.7 (2do trago)",
+   "pos": 51900000,
    "price": 0,
    "qr": false
   },
   "jagerbebida": {
    "active": true,
+   "catPos": 2300000,
    "category": "Otros",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Jäger + bebida",
+   "pos": 8300000,
    "price": 6900,
    "qr": false
   },
@@ -1726,13 +2308,16 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Jäger + bebida (2do trago)",
+   "pos": 52000000,
    "price": 0,
    "qr": false
   },
   "jagermeistershot": {
    "active": true,
+   "catPos": 2300000,
    "category": "Otros",
    "name": "Jägermeister (shot)",
+   "pos": 27900000,
    "price": 4500,
    "qr": false
   },
@@ -1740,13 +2325,16 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Jamón (agregado)",
+   "pos": 44200000,
    "price": 0,
    "qr": false
   },
   "jerezsour": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
    "name": "Jerez Sour",
+   "pos": 34800000,
    "price": 8500,
    "qr": false
   },
@@ -1754,13 +2342,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Jerez Sour (2do trago)",
+   "pos": 47300000,
    "price": 0,
    "qr": false
   },
   "johncollins": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Whisky johnnie red label, goma, zumo de limón y soda.",
    "name": "John Collins",
+   "pos": 35100000,
    "price": 7500,
    "qr": false
   },
@@ -1768,13 +2360,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "John Collins (2do trago)",
+   "pos": 47400000,
    "price": 0,
    "qr": false
   },
   "johnniewalkerblacklabel": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Johnnie Walker Black Label",
+   "pos": 8400000,
    "price": 8990,
    "qr": false
   },
@@ -1782,13 +2378,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Johnnie Walker Black Label (2do trago)",
+   "pos": 52100000,
    "price": 0,
    "qr": false
   },
   "johnniewalkerdoubleblack": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Johnnie Walker Double Black",
+   "pos": 8500000,
    "price": 12990,
    "qr": false
   },
@@ -1796,13 +2396,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Johnnie Walker Double Black (2do trago)",
+   "pos": 52200000,
    "price": 0,
    "qr": false
   },
   "johnniewalkerredlabel": {
    "active": true,
+   "catPos": 2250000,
    "category": "Whisky",
+   "desc": "3 onzas de whisky + hielo",
    "name": "Johnnie Walker Red Label",
+   "pos": 8700000,
    "price": 5900,
    "qr": false
   },
@@ -1810,20 +2414,28 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Johnnie Walker Red Label (2do trago)",
+   "pos": 52300000,
    "price": 0,
    "qr": false
   },
   "jugonatural": {
    "active": true,
+   "catPos": 2700000,
    "category": "Jugo",
+   "desc": "Jugo de fruta natural. Elige tu sabor: frambuesa, frutilla, piña, arándano, mango o maracuyá",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/476?updatedAt=1796951991",
    "name": "Jugo natural",
+   "pos": 42200000,
    "price": 4500,
    "qr": false
   },
   "kirroyal": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "licor de cassis y espumante",
    "name": "Kir Royal",
+   "pos": 32300000,
    "price": 5900,
    "qr": false
   },
@@ -1831,118 +2443,159 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Kir Royal (2do trago)",
+   "pos": 47500000,
    "price": 0,
    "qr": false
   },
   "kross": {
    "active": false,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Kross",
+   "pos": 9600000,
    "price": 4900,
    "qr": false
   },
   "kross5": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Kross 5",
+   "pos": 9800000,
    "price": 4900,
    "qr": false
   },
   "krossgolden": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Kross Golden",
+   "pos": 9900000,
    "price": 4900,
    "qr": false
   },
   "krossstout": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "kross stout",
+   "pos": 29700000,
    "price": 4900,
    "qr": true
   },
   "kunstmannlager0": {
    "active": true,
+   "catPos": 1600000,
    "category": "Cervezas 0°",
+   "desc": "cerveza sin alcohol",
    "name": "Kunstmann lager 0",
+   "pos": 10300000,
    "price": 4900,
    "qr": false
   },
   "kunstmannsinfiltrar": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Kunstmann Sin Filtrar",
+   "pos": 10000000,
    "price": 4900,
    "qr": false
   },
   "kunstmanntorobayo": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Kunstmann Torobayo",
+   "pos": 10100000,
    "price": 4900,
    "qr": false
   },
   "kunstmannvaldivia": {
    "active": true,
+   "catPos": 1500000,
    "category": "Botella y lata",
    "name": "Kunstmann Valdivia",
+   "pos": 10200000,
    "price": 4000,
    "qr": false
   },
   "lavaloza": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Lava Loza",
+   "pos": 24500000,
    "price": 0,
    "qr": false
   },
   "limon": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "Limon",
+   "pos": 27500000,
    "price": 0,
    "qr": false
   },
   "limonada": {
    "active": true,
+   "catPos": 2700000,
    "category": "Jugo",
+   "desc": "Hielo, jugo de limón, goma y agua.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/56?updatedAt=1796951486",
    "name": "Limonada",
+   "pos": 10400000,
    "price": 4500,
    "qr": false
   },
   "limonadamentajengibre": {
    "active": true,
+   "catPos": 2700000,
    "category": "Jugo",
+   "desc": "Puede elegir tambien solo menta o solo jengibre.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/57?updatedAt=1796951823",
    "name": "Limonada Menta Jengibre",
+   "pos": 10600000,
    "price": 4900,
    "qr": false
   },
   "limonadasabores": {
    "active": true,
+   "catPos": 2700000,
    "category": "Jugo",
+   "desc": "Limón, goma, sabor pulpa a elección: arandano, frambuesa, frutilla, mango y maracuyá",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/179?updatedAt=1796951937",
    "name": "Limonada sabores",
+   "pos": 10700000,
    "price": 5500,
    "qr": false
   },
   "limpiapiso": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Limpia piso",
+   "pos": 24600000,
    "price": 0,
    "qr": false
   },
   "limpiavidrio": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Limpia vidrio",
+   "pos": 26000000,
    "price": 0,
    "qr": false
   },
   "londonmule": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin beefeater london dry, zumo de limón, hojas de menta, fentimans ginger beer.",
    "name": "London Mule",
+   "pos": 35300000,
    "price": 9900,
    "qr": false
   },
@@ -1950,13 +2603,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "London Mule (2do trago)",
+   "pos": 47600000,
    "price": 0,
    "qr": false
   },
   "longisland": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "1 oz de ron blanco, Tequila Jose cuervo, Vodka Absolut, ginebra, 1.5 oz de licor triple sec + bebida Coca Cola 220 cc",
    "name": "Long Island",
+   "pos": 8900000,
    "price": 8900,
    "qr": false
   },
@@ -1964,41 +2621,53 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Long Island (2do trago)",
+   "pos": 47700000,
    "price": 0,
    "qr": false
   },
   "manantial": {
    "active": true,
+   "catPos": 2800000,
    "category": "Agua mineral",
    "name": "Manantial",
+   "pos": 31900000,
    "price": 0,
    "qr": false
   },
   "mango": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Mango",
+   "pos": 21500000,
    "price": 0,
    "qr": true
   },
   "mangocatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Mango (Catedral)",
+   "pos": 41700000,
    "price": 0,
    "qr": true
   },
   "mangojugo": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Mango (jugo)",
+   "pos": 9300000,
    "price": 0,
    "qr": true
   },
   "manhattan": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Licor Angostura, Whisky y Martini",
    "name": "Manhattan",
+   "pos": 28500000,
    "price": 5990,
    "qr": false
   },
@@ -2006,69 +2675,95 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Manhattan (2do trago)",
+   "pos": 47800000,
    "price": 0,
    "qr": false
   },
   "manjarate": {
    "active": true,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "el de siempre al estilo Rusti-Co.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/174",
    "name": "Manjarate",
+   "pos": 10800000,
    "price": 4900,
    "qr": false
   },
   "maracuya": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Maracuyá",
+   "pos": 21600000,
    "price": 0,
    "qr": true
   },
   "maracuyacatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Maracuyá (Catedral)",
+   "pos": 41800000,
    "price": 0,
    "qr": true
   },
   "maracuyajugo": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Maracuyá (jugo)",
+   "pos": 9400000,
    "price": 0,
    "qr": true
   },
   "margarita": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, albahaca, fior di latte, aceite de oliva.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/11",
    "name": "Pizza Margarita",
+   "pos": 14900000,
    "price": 10900,
    "qr": false
   },
   "margaritabebida": {
    "active": false,
+   "catPos": 100000,
    "category": "Promoción",
+   "desc": "lun. a mie. de 12:30 a 16:00 Hrs.",
    "name": "Pizza Margarita + Bebida",
+   "pos": 15000000,
    "price": 12000,
    "qr": false
   },
   "margaritauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza margarita uber",
+   "pos": 36400000,
    "price": 11500,
    "qr": false
   },
   "marinara": {
    "active": false,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Doble porción de pomodoro, ajo laminado, orégano, aceite de oliva.",
    "name": "Pizza Marinara",
+   "pos": 15100000,
    "price": 8500,
    "qr": false
   },
   "martinidry": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin beefeater london dry y martini.",
    "name": "Martini Dry",
+   "pos": 35000000,
    "price": 5900,
    "qr": false
   },
@@ -2076,48 +2771,66 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Martini Dry (2do trago)",
+   "pos": 47900000,
    "price": 0,
    "qr": false
   },
   "menuejecutivo": {
    "active": true,
+   "catPos": 100000,
    "category": "Promoción",
+   "desc": "Lunes a viernes, de 13:00 a 15:30. Pizza individual (Margarita, pepperoni o napolitana) + bebida de 220cc + ensalada.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/342",
    "name": "Menú ejecutivo",
+   "pos": 30000000,
    "price": 9990,
    "qr": true
   },
   "mexicana": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, carne molida, cebolla frita, ají verde.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/18",
    "name": "Pizza Mexicana",
+   "pos": 15200000,
    "price": 14990,
    "qr": false
   },
   "mexicanauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza mexicana uber",
+   "pos": 37300000,
    "price": 15900,
    "qr": false
   },
   "mezclaheladodechocolate": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Mezcla helado de chocolate",
+   "pos": 23200000,
    "price": 0,
    "qr": false
   },
   "mezclaheladodevainilla": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Mezcla helado de vainilla",
+   "pos": 23100000,
    "price": 0,
    "qr": false
   },
   "mistral35": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Mistral 35°",
+   "pos": 11100000,
    "price": 5500,
    "qr": false
   },
@@ -2125,13 +2838,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mistral 35° (2do trago)",
+   "pos": 52400000,
    "price": 0,
    "qr": false
   },
   "mistralapple": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Mistral Apple",
+   "pos": 11300000,
    "price": 6500,
    "qr": false
   },
@@ -2139,13 +2856,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mistral Apple (2do trago)",
+   "pos": 52500000,
    "price": 0,
    "qr": false
   },
   "mistralgrannobel": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Mistral Gran Nobel",
+   "pos": 12000000,
    "price": 10900,
    "qr": false
   },
@@ -2153,13 +2874,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mistral Gran Nobel (2do trago)",
+   "pos": 52600000,
    "price": 0,
    "qr": false
   },
   "mistralnobel40": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Mistral Nobel 40°",
+   "pos": 12100000,
    "price": 6990,
    "qr": false
   },
@@ -2167,27 +2892,37 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mistral Nobel 40° (2do trago)",
+   "pos": 52700000,
    "price": 0,
    "qr": false
   },
   "mojito": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, ron y soda. Elige tradicional o con sabor: arándano, frambuesa, frutilla, mango, piña o maracuyá.",
    "name": "Mojito",
+   "pos": 5500000,
    "price": 6500,
    "qr": false
   },
   "mojito1litro": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "tradicional 1 litro",
    "name": "Mojito 1 litro",
+   "pos": 12200000,
    "price": 14900,
    "qr": false
   },
   "mojito1litrosinalcohol": {
    "active": true,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "tradicional 1 litro sin alcohol",
    "name": "Mojito 1 litro sin alcohol",
+   "pos": 12900000,
    "price": 13900,
    "qr": false
   },
@@ -2195,34 +2930,47 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mojito (2do trago)",
+   "pos": 48000000,
    "price": 0,
    "qr": false
   },
   "mojitoarandano": {
    "active": false,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limon, hojas de menta, ron, pulpa de arandano y soda",
    "name": "Mojito arandano",
+   "pos": 8200000,
    "price": 7500,
    "qr": false
   },
   "mojitoarandanossinalcohol": {
    "active": false,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "goma, zumo de limon, hojas de menta, pulpa de arandanos y soda",
    "name": "Mojito arandanos (sin alcohol)",
+   "pos": 12300000,
    "price": 5900,
    "qr": false
   },
   "mojitobeer0": {
    "active": true,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "Mojito Tradicional sin alcohol acompañado con una cerveza 0°",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/319?updatedAt=1796952253",
    "name": "Mojito Beer 0°",
+   "pos": 28000000,
    "price": 9990,
    "qr": false
   },
   "mojitocorona": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
    "name": "Mojito Corona",
+   "pos": 11800000,
    "price": 9500,
    "qr": false
   },
@@ -2230,13 +2978,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mojito Corona (2do trago)",
+   "pos": 48100000,
    "price": 0,
    "qr": false
   },
   "mojitocoronasabores": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Sabores: Frutilla, Frambuesa, Arandano, Mango, Maracuyá",
    "name": "Mojito Corona (sabores)",
+   "pos": 11900000,
    "price": 10490,
    "qr": false
   },
@@ -2244,13 +2996,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mojito Corona (sabores) (2do trago)",
+   "pos": 48200000,
    "price": 0,
    "qr": false
   },
   "mojitoenergizante": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Mojito tradicional + Redbull.",
    "name": "Mojito Energizante",
+   "pos": 11700000,
    "price": 8900,
    "qr": false
   },
@@ -2258,13 +3014,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mojito Energizante (2do trago)",
+   "pos": 48300000,
    "price": 0,
    "qr": false
   },
   "mojitoespumante": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limon, hojas de menta y espumante",
    "name": "Mojito espumante",
+   "pos": 11600000,
    "price": 6900,
    "qr": false
   },
@@ -2272,48 +3032,68 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mojito espumante (2do trago)",
+   "pos": 48400000,
    "price": 0,
    "qr": false
   },
   "mojitoespumantesinalcohol": {
    "active": true,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "Mojito sin alcohol, con un shot de espumante zero.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/357?updatedAt=1796953143",
    "name": "Mojito Espumante Sin Alcohol",
+   "pos": 31600000,
    "price": 6990,
    "qr": false
   },
   "mojitoframbuesa": {
    "active": false,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, ron, pulpa de frambuesa y soda",
    "name": "Mojito frambuesa",
+   "pos": 9700000,
    "price": 7500,
    "qr": false
   },
   "mojitoframbuesasinalcohol": {
    "active": false,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "goma, zumo de limon, hojas de menta, pulpa de frambuesa y soda",
    "name": "Mojito frambuesa (sin alcohol)",
+   "pos": 12500000,
    "price": 5900,
    "qr": false
   },
   "mojitofrutilla": {
    "active": false,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, ron, pulpa de frutilla y soda",
    "name": "Mojito Frutilla",
+   "pos": 10500000,
    "price": 7500,
    "qr": false
   },
   "mojitofrutillasinalcohol": {
    "active": false,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "goma, zumo de limon, hojas de menta, pulpa de frutilla y soda",
    "name": "Mojito frutilla (sin alcohol)",
+   "pos": 12600000,
    "price": 5900,
    "qr": false
   },
   "mojitojager": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, Jägermeister y soda",
    "name": "Mojito Jäger",
+   "pos": 11500000,
    "price": 7900,
    "qr": false
   },
@@ -2321,76 +3101,105 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Mojito Jäger (2do trago)",
+   "pos": 48500000,
    "price": 0,
    "qr": false
   },
   "mojitomango": {
    "active": false,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, ron, pulpa de mango y soda",
    "name": "Mojito Mango",
+   "pos": 10900000,
    "price": 7500,
    "qr": false
   },
   "mojitomangosinalcohol": {
    "active": false,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "goma, zumo de limon, hojas de menta, pulpa de mango y soda",
    "name": "Mojito Mango (sin alcohol)",
+   "pos": 12700000,
    "price": 5900,
    "qr": false
   },
   "mojitomaracuya": {
    "active": false,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, ron, pulpa de maracuyá y soda",
    "name": "Mojito Maracuya",
+   "pos": 11200000,
    "price": 7900,
    "qr": false
   },
   "mojitomaracuyasinalcohol": {
    "active": false,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "goma, zumo de limon, hojas de menta, pulpa de maracuyá y soda",
    "name": "Mojito maracuya (sin alcohol)",
+   "pos": 12800000,
    "price": 6500,
    "qr": false
   },
   "mojiton7numerodelasuerte": {
    "active": false,
+   "catPos": 3700000,
    "category": "Tragos de autor",
+   "desc": "Cóctel herbal, cítrico y vibrante. Whisky Jack Daniels, zumo de limón, syrup de romero, jugo de naranja, jugo de pomelo, hojas de albahaca fresca y soda.",
    "name": "Mojito N°7 – Número de la Suerte",
+   "pos": 32000000,
    "price": 9900,
    "qr": false
   },
   "mojitopina": {
    "active": false,
+   "catPos": 1100000,
    "category": "Mojitos",
+   "desc": "Goma, zumo de limón, hojas de menta, ron, pulpa de piña y soda",
    "name": "Mojito piña",
+   "pos": 11400000,
    "price": 7500,
    "qr": false
   },
   "mojitopromo2": {
    "active": true,
+   "catPos": 1100000,
    "category": "Mojitos",
    "name": "Mojito (Promo 2)",
+   "pos": 42800000,
    "price": 6500,
    "qr": false
   },
   "mojitoramazzottisinalcohol": {
    "active": true,
+   "catPos": 3100000,
    "category": "Cocteles Sin alcohol",
    "name": "Mojito Ramazzotti (sin alcohol)",
+   "pos": 31700000,
    "price": 7900,
    "qr": false
   },
   "mojitosinalcohol": {
    "active": true,
+   "catPos": 3000000,
    "category": "Mojito sin alcohol",
+   "desc": "Goma, zumo de limón, hojas de menta y soda. Elige tradicional o con sabor: arándano, frambuesa, frutilla, mango o maracuyá",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/127?updatedAt=1796952320",
    "name": "Mojito sin alcohol",
+   "pos": 6100000,
    "price": 5500,
    "qr": false
   },
   "morrons": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Morrons",
+   "pos": 26600000,
    "price": 0,
    "qr": false
   },
@@ -2398,13 +3207,17 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Mortadela de pistacho (agregado)",
+   "pos": 44300000,
    "price": 0,
    "qr": false
   },
   "moscowmule": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Vodka, zumo de limón, hojas de menta, fentimans ginger beer.",
    "name": "Moscow Mule",
+   "pos": 33400000,
    "price": 9900,
    "qr": false
   },
@@ -2412,34 +3225,48 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Moscow Mule (2do trago)",
+   "pos": 48600000,
    "price": 0,
    "qr": false
   },
   "moteconhuesillo": {
    "active": false,
+   "catPos": 3600000,
    "category": "FIESTAS PATRIAS",
+   "desc": "Frío y exquisito mote con huesillo de  500 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/431",
    "name": "Mote con huesillo",
+   "pos": 37900000,
    "price": 4990,
    "qr": false
   },
   "napolitana": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, cherrys horneados, jamón.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/21",
    "name": "Pizza Napolitana",
+   "pos": 15400000,
    "price": 13990,
    "qr": true
   },
   "napolitanauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza napolitana uber",
+   "pos": 36600000,
    "price": 14990,
    "qr": false
   },
   "negroni": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin, vermouth y campari",
    "name": "Negroni",
+   "pos": 13000000,
    "price": 6500,
    "qr": false
   },
@@ -2447,27 +3274,37 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Negroni (2do trago)",
+   "pos": 48700000,
    "price": 0,
    "qr": false
   },
   "nutella": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Nutella, plátano, frutilla (puede variar según disponibilidad) y galleta oreo.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/113",
    "name": "Pizza Nutella",
+   "pos": 15500000,
    "price": 11900,
    "qr": false
   },
   "nutellauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza nutella uber",
+   "pos": 37500000,
    "price": 12900,
    "qr": false
   },
   "orgasmo": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Baileys, amaretto y licor de café",
    "name": "Orgasmo",
+   "pos": 13100000,
    "price": 7900,
    "qr": false
   },
@@ -2475,13 +3312,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Orgasmo (2do trago)",
+   "pos": 48800000,
    "price": 0,
    "qr": false
   },
   "padrino": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Whisky johnnie red label y disaronno.",
    "name": "Padrino",
+   "pos": 35200000,
    "price": 6500,
    "qr": false
   },
@@ -2489,111 +3330,158 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Padrino (2do trago)",
+   "pos": 48900000,
    "price": 0,
    "qr": false
   },
   "palitosdequeso": {
    "active": true,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "7 palitos con salsa de ajo",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/141",
    "name": "Palitos de queso",
+   "pos": 13200000,
    "price": 7990,
    "qr": false
   },
   "paltaburrata": {
    "active": true,
+   "catPos": 300000,
    "category": "Ensaladas",
+   "desc": "palta, tomate cherry, pesto, queso burrata, ralladura de limón",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/198",
    "name": "Palta Burrata",
+   "pos": 200000,
    "price": 12490,
    "qr": true
   },
   "panitas": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Panitas",
+   "pos": 27100000,
    "price": 0,
    "qr": false
   },
   "pannacotta": {
    "active": true,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "con salsa y tierra de galleta",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/114",
    "name": "Panna Cotta",
+   "pos": 13300000,
    "price": 4900,
    "qr": false
   },
   "panobambino": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Paño bambino",
+   "pos": 39800000,
    "price": 0,
    "qr": false
   },
   "panodelimpieza": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Paño de limpieza",
+   "pos": 23800000,
    "price": 0,
    "qr": false
   },
   "panuozzobarrosluco": {
    "active": true,
+   "catPos": 600000,
    "category": "Panuozzos",
+   "desc": "Masa de pizza, carne y queso mantecoso.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/200",
    "name": "Panuozzo Barros Luco",
+   "pos": 18400000,
    "price": 11990,
    "qr": false
   },
   "panuozzobrisket": {
    "active": true,
+   "catPos": 600000,
    "category": "Panuozzos",
+   "desc": "Sandwich en masa dd pizza de brisket, queso fior de latte y coleslaw.",
    "name": "Panuozzo Brisket",
+   "pos": 39500000,
    "price": 19990,
    "qr": false
   },
   "panuozzoitaliano": {
    "active": true,
+   "catPos": 600000,
    "category": "Panuozzos",
+   "desc": "Masa de pizza, carne, tomate, palta y mayonesa casera.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/214",
    "name": "Panuozzo Italiano",
+   "pos": 19400000,
    "price": 11990,
    "qr": true
   },
   "panuozzopollocesar": {
    "active": true,
+   "catPos": 600000,
    "category": "Panuozzos",
+   "desc": "La ensalada césar de siempre, convertida en panuozzo: Pollo, lechuga, salsa césar, queso parmesano rallado y  tomate cherry.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/413",
    "name": "Panuozzo Pollo César",
+   "pos": 36100000,
    "price": 11990,
    "qr": true
   },
   "pap": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/249",
    "name": "Pap",
+   "pos": 3000000,
    "price": 2900,
    "qr": false
   },
   "papas": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Papas",
+   "pos": 26500000,
    "price": 0,
    "qr": false
   },
   "papelaluminio": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Papel aluminio",
+   "pos": 35600000,
    "price": 0,
    "qr": false
   },
   "pastilladebano": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Pastilla de baño",
+   "pos": 26100000,
    "price": 0,
    "qr": false
   },
   "peperonibebida": {
    "active": false,
+   "catPos": 100000,
    "category": "Promoción",
+   "desc": "lun. a mie. de 12:30 a 16:00 Hrs.",
    "name": "Pizza Peperoni + Bebida",
+   "pos": 15600000,
    "price": 14490,
    "qr": false
   },
@@ -2601,13 +3489,18 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Pepinillo (agregado)",
+   "pos": 44400000,
    "price": 0,
    "qr": false
   },
   "pepperoni": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, pepperoni.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/16",
    "name": "Pizza Pepperoni",
+   "pos": 15700000,
    "price": 14990,
    "qr": false
   },
@@ -2615,41 +3508,58 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Pepperoni (agregado)",
+   "pos": 44500000,
    "price": 0,
    "qr": false
   },
   "pepperoniuber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza pepperoni uber",
+   "pos": 36900000,
    "price": 15900,
    "qr": false
   },
   "pepsi": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350cc.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/345?updatedAt=1796953392",
    "name": "Pepsi",
+   "pos": 30400000,
    "price": 2900,
    "qr": false
   },
   "pepsizero": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350cc.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/346?updatedAt=1796953427",
    "name": "Pepsi zero",
+   "pos": 30500000,
    "price": 2900,
    "qr": false
   },
   "pesto": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Base de pesto, fior di latte, cherrys horneados, prosciutto, grana padano.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/13",
    "name": "Pizza Pesto",
+   "pos": 15800000,
    "price": 17990,
    "qr": false
   },
   "pestouber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza pesto uber",
+   "pos": 36700000,
    "price": 18900,
    "qr": false
   },
@@ -2657,13 +3567,16 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Pimentón asado (agregado)",
+   "pos": 44600000,
    "price": 0,
    "qr": false
   },
   "pina": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Piña",
+   "pos": 41000000,
    "price": 0,
    "qr": true
   },
@@ -2671,27 +3584,35 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Piña asada (agregado)",
+   "pos": 44700000,
    "price": 0,
    "qr": false
   },
   "pinacatedral": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Piña (Catedral)",
+   "pos": 41900000,
    "price": 0,
    "qr": true
   },
   "pinacolada": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Pulpa de piña, ron, goma, crema de leche y crema de coco",
    "name": "Piña colada",
+   "pos": 13400000,
    "price": 7900,
    "qr": false
   },
   "pinacolada0": {
    "active": true,
+   "catPos": 3100000,
    "category": "Cocteles Sin alcohol",
    "name": "Piña Colada 0°",
+   "pos": 28400000,
    "price": 6900,
    "qr": false
   },
@@ -2699,27 +3620,36 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Piña colada (2do trago)",
+   "pos": 49000000,
    "price": 0,
    "qr": false
   },
   "pinajugo": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Piña (jugo)",
+   "pos": 9500000,
    "price": 0,
    "qr": true
   },
   "piscosour": {
    "active": true,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon y albumina.",
    "name": "Pisco Sour",
+   "pos": 12400000,
    "price": 6490,
    "qr": false
   },
   "piscosour12litroparallevar": {
    "active": true,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Nuestro pisco sour de siempre en botella de 500 cc (solo para llevar)",
    "name": "Pisco sour 1/2 litro (para llevar)",
+   "pos": 38600000,
    "price": 9000,
    "qr": true
   },
@@ -2727,27 +3657,37 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Pisco Sour (2do trago)",
+   "pos": 49100000,
    "price": 0,
    "qr": false
   },
   "piscosouralbahaca": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon, albumina y hojas de albahaca",
    "name": "Pisco Sour Albahaca",
+   "pos": 13500000,
    "price": 6900,
    "qr": false
   },
   "piscosourarandanos": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon, albumina y pulpa de arandanos",
    "name": "Pisco sour Arandanos",
+   "pos": 13600000,
    "price": 6900,
    "qr": false
   },
   "piscosourcatedral": {
    "active": true,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limon, goma y albumina.",
    "name": "Pisco Sour Catedral",
+   "pos": 22200000,
    "price": 7500,
    "qr": false
   },
@@ -2755,139 +3695,195 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Pisco Sour Catedral (2do trago)",
+   "pos": 49200000,
    "price": 0,
    "qr": false
   },
   "piscosourcatedralalbahaca": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limón, goma, albumina y albahaca.",
    "name": "Pisco Sour Catedral Albahaca",
+   "pos": 28900000,
    "price": 8500,
    "qr": false
   },
   "piscosourcatedralarandano": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limon, goma, albumina y pulpa de arandanos.",
    "name": "Pisco Sour Catedral Arandano",
+   "pos": 29200000,
    "price": 8500,
    "qr": false
   },
   "piscosourcatedralframbuesa": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limon, goma,  albumina y pulpa de frambuesa.",
    "name": "Pisco Sour Catedral Frambuesa",
+   "pos": 29100000,
    "price": 8500,
    "qr": true
   },
   "piscosourcatedralfrutilla": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limon, goma, albumina y pulpa de frutilla.",
    "name": "Pisco Sour Catedral Frutilla",
+   "pos": 29300000,
    "price": 8500,
    "qr": false
   },
   "piscosourcatedralmango": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limon, goma, albumina y pulpa de mango.",
    "name": "Pisco Sour Catedral Mango",
+   "pos": 29500000,
    "price": 8500,
    "qr": false
   },
   "piscosourcatedralmaracuya": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco, jugo de limon, goma, albumina y pulpa de maracuya.",
    "name": "Pisco Sour Catedral Maracuya",
+   "pos": 29600000,
    "price": 8900,
    "qr": false
   },
   "piscosourcortesiadiamama": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
    "name": "Pisco Sour cortesia dia mama",
+   "pos": 32500000,
    "price": 0,
    "qr": false
   },
   "piscosourframbuesa": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon, albumina y pulpa de frambuesa",
    "name": "Pisco sour Frambuesa",
+   "pos": 13700000,
    "price": 6900,
    "qr": false
   },
   "piscosourlitrosolollevar": {
    "active": true,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "tradicional o sabores",
    "name": "Pisco sour litro (solo llevar)",
+   "pos": 15300000,
    "price": 17500,
    "qr": false
   },
   "piscosourmango": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon, albumina y pulpa de mango",
    "name": "Pisco Sour Mango",
+   "pos": 13800000,
    "price": 6900,
    "qr": false
   },
   "piscosourmaracuya": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon, albumina y pulpa de maracuyá",
    "name": "Pisco Sour Maracuyá",
+   "pos": 13900000,
    "price": 6900,
    "qr": false
   },
   "piscosourpina": {
    "active": false,
+   "catPos": 1000000,
    "category": "Pisco Sour",
+   "desc": "Pisco alto del carmen reservado transparente, goma, zumo de limon, albumina y pulpa de piña.",
    "name": "Pisco Sour Piña",
+   "pos": 14000000,
    "price": 6900,
    "qr": false
   },
   "piscosourpromo2": {
    "active": true,
+   "catPos": 1000000,
    "category": "Pisco Sour",
    "name": "Pisco Sour (Promo 2)",
+   "pos": 42700000,
    "price": 6490,
    "qr": false
   },
   "portenafloranativa": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "Sabor Calafate 470cc 5,5° bajo amargor",
    "name": "Porteña Flora Nativa",
+   "pos": 16100000,
    "price": 6500,
    "qr": false
   },
   "postrecortesia": {
    "active": false,
+   "catPos": 700000,
    "category": "Postres",
    "name": "Postre cortesia",
+   "pos": 32600000,
    "price": 0,
    "qr": false
   },
   "procerkm7": {
    "active": false,
+   "catPos": 900000,
    "category": "Coctelería",
+   "desc": "Ambar Ale",
    "name": "Procer KM7",
+   "pos": 19700000,
    "price": 6500,
    "qr": false
   },
   "procernotjuice": {
    "active": true,
+   "catPos": 1400000,
    "category": "Schop artesanal 470 cc",
+   "desc": "Hazy Ipa",
    "name": "Procer Not Juice",
+   "pos": 19800000,
    "price": 7500,
    "qr": false
   },
   "promocumple": {
    "active": true,
+   "catPos": 4900000,
    "category": "Promo Cumpleaños",
+   "desc": "mitad de pizza + bebida 355",
    "name": "Promo cumple",
+   "pos": 39400000,
    "price": 7990,
    "qr": false
   },
   "promopara2": {
    "active": true,
+   "catPos": 100000,
    "category": "Promoción",
+   "desc": "Entrada para compartir + pizza + 2 tragos + postre + 2 cafés. Pizzas premium +$5.000. No acumulable con otras promociones ni descuentos bancarios",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/483?updatedAt=1797108661",
    "name": "Promo para 2",
+   "pos": 42900000,
    "price": 39900,
    "qr": false
   },
@@ -2895,34 +3891,48 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Prosciutto (agregado)",
+   "pos": 44800000,
    "price": 0,
    "qr": false
   },
   "prosciuttosmangoycrema": {
    "active": false,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "Jamón serrano o prosciutto, queso crema, rúcula, mango, miel y aceto balsámico reducido",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/112",
    "name": "Prosciuttos Mango y Crema",
+   "pos": 16200000,
    "price": 10900,
    "qr": false
   },
   "provoletarustica": {
    "active": true,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "Provoleta a las finas hierbas, con tomates cherry horneados y pan baguette al horno con aceite de oliva, orégano y romero",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/110",
    "name": "Provoleta Rústica",
+   "pos": 16300000,
    "price": 9900,
    "qr": false
   },
   "raid": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "raid",
+   "pos": 26300000,
    "price": 0,
    "qr": false
   },
   "ramazzottirossatospritz": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Ramazzotti Rossatto, soda y espumante",
    "name": "Ramazzotti Rossato Spritz",
+   "pos": 16400000,
    "price": 6900,
    "qr": false
   },
@@ -2930,20 +3940,27 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ramazzotti Rossato Spritz (2do trago)",
+   "pos": 49300000,
    "price": 0,
    "qr": false
   },
   "ramazzottispritzsinalcohol": {
    "active": true,
+   "catPos": 3100000,
    "category": "Cocteles Sin alcohol",
+   "desc": "ramazzoti zero y espumante",
    "name": "Ramazzotti Spritz (sin alcohol)",
+   "pos": 31400000,
    "price": 6900,
    "qr": false
   },
   "ramazzottiviolettospritz": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Ramazzotti violetto, soda y espumante",
    "name": "Ramazzotti Violetto Spritz",
+   "pos": 16500000,
    "price": 6900,
    "qr": false
   },
@@ -2951,69 +3968,95 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ramazzotti Violetto Spritz (2do trago)",
+   "pos": 49400000,
    "price": 0,
    "qr": false
   },
   "redbullamarilla": {
    "active": true,
+   "catPos": 3300000,
    "category": "Energéticas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/60",
    "name": "Red Bull Amarilla",
+   "pos": 16600000,
    "price": 4500,
    "qr": false
   },
   "redbullmorada": {
    "active": true,
+   "catPos": 3300000,
    "category": "Energéticas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/62",
    "name": "Red Bull Morada",
+   "pos": 16700000,
    "price": 4500,
    "qr": false
   },
   "redbullroja": {
    "active": true,
+   "catPos": 3300000,
    "category": "Energéticas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/61",
    "name": "Red Bull Roja",
+   "pos": 16800000,
    "price": 4500,
    "qr": false
   },
   "redbullsinazucar": {
    "active": true,
+   "catPos": 3300000,
    "category": "Energéticas",
    "name": "Red Bull sin azucar",
+   "pos": 35700000,
    "price": 4500,
    "qr": false
   },
   "redbulltradicional": {
    "active": false,
+   "catPos": 3900000,
    "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
    "name": "Redbull tradicional",
+   "pos": 21100000,
    "price": 0,
    "qr": false
   },
   "redbullverde": {
    "active": true,
+   "catPos": 3300000,
    "category": "Energéticas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/63",
    "name": "Red Bull Verde",
+   "pos": 16900000,
    "price": 4500,
    "qr": false
   },
   "redbullzero": {
    "active": false,
+   "catPos": 3300000,
    "category": "Energéticas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/59",
    "name": "Red Bull Zero",
+   "pos": 17000000,
    "price": 3500,
    "qr": false
   },
   "ronbacardicartablanca": {
    "active": false,
+   "catPos": 2100000,
    "category": "Ron",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Ron Bacardí Carta Blanca",
+   "pos": 17100000,
    "price": 5490,
    "qr": false
   },
   "ronflordecana12anos": {
    "active": true,
+   "catPos": 2100000,
    "category": "Ron",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Ron Flor de Caña 12 años",
+   "pos": 17300000,
    "price": 10500,
    "qr": false
   },
@@ -3021,13 +4064,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ron Flor de Caña 12 años (2do trago)",
+   "pos": 52800000,
    "price": 0,
    "qr": false
   },
   "ronflordecana18anos": {
    "active": true,
+   "catPos": 2100000,
    "category": "Ron",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Ron Flor de Caña 18 años",
+   "pos": 17400000,
    "price": 12900,
    "qr": false
   },
@@ -3035,27 +4082,38 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ron Flor de Caña 18 años (2do trago)",
+   "pos": 52900000,
    "price": 0,
    "qr": false
   },
   "royalguard": {
    "active": false,
+   "catPos": 1500000,
    "category": "Botella y lata",
+   "desc": "Con alcohol",
    "name": "Royal Guard",
+   "pos": 17500000,
    "price": 3900,
    "qr": false
   },
   "royalguard0": {
    "active": true,
+   "catPos": 1600000,
    "category": "Cervezas 0°",
+   "desc": "Sin alcohol",
    "name": "Royal Guard 0°",
+   "pos": 17600000,
    "price": 4500,
    "qr": false
   },
   "rucula": {
    "active": false,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, rúcula, prosciutto, reducción de aceto balsámico y grana padano.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/348",
    "name": "Pizza Rúcula",
+   "pos": 30700000,
    "price": 14900,
    "qr": false
   },
@@ -3063,20 +4121,26 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Rúcula (agregado)",
+   "pos": 44900000,
    "price": 0,
    "qr": false
   },
   "ruculauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza rucula uber",
+   "pos": 37100000,
    "price": 17900,
    "qr": false
   },
   "rusoblanco": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Vodka, Kahlua y crema de leche",
    "name": "Ruso blanco",
+   "pos": 17200000,
    "price": 6900,
    "qr": false
   },
@@ -3084,13 +4148,17 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ruso blanco (2do trago)",
+   "pos": 49500000,
    "price": 0,
    "qr": false
   },
   "rusonegro": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Vodka y Kahlua",
    "name": "Ruso negro",
+   "pos": 22900000,
    "price": 6900,
    "qr": false
   },
@@ -3098,20 +4166,28 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Ruso negro (2do trago)",
+   "pos": 49600000,
    "price": 0,
    "qr": false
   },
   "rusticostout": {
    "active": false,
+   "catPos": 3700000,
    "category": "Tragos de autor",
+   "desc": "Base ron de coco Malibú y Triple sec se equilibran con la acidez del zumo de limón y el dulzor del jugo de  maracuyá. Coronado con cerveza Kross Stout que aporta cuerpo tostado y amargor notable que equilibra lo dulce.",
    "name": "Rusti-co Stout",
+   "pos": 35900000,
    "price": 9900,
    "qr": false
   },
   "rustimule": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Jack Daniel's Apple, maracuyá, limón y ginger beer",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/459?updatedAt=1796911595",
    "name": "Rusti Mule",
+   "pos": 41100000,
    "price": 11900,
    "qr": false
   },
@@ -3119,41 +4195,54 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Rusti Mule (2do trago)",
+   "pos": 49700000,
    "price": 0,
    "qr": false
   },
   "saborchocolate": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Sabor Chocolate",
+   "pos": 20000000,
    "price": 0,
    "qr": true
   },
   "sabormixto": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Sabor mixto",
+   "pos": 20100000,
    "price": 0,
    "qr": true
   },
   "saborvainilla": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Sabor vainilla",
+   "pos": 19900000,
    "price": 0,
    "qr": true
   },
   "salchichas": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Salchichas",
+   "pos": 27200000,
    "price": 0,
    "qr": false
   },
   "salmon": {
    "active": false,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Fior di latte, mascarpone, salmón ahumado, alcaparras, cebolla morada y jugo de limón.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/349",
    "name": "Pizza Salmón",
+   "pos": 30800000,
    "price": 17900,
    "qr": true
   },
@@ -3161,62 +4250,81 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Salmón ahumado (agregado)",
+   "pos": 45000000,
    "price": 0,
    "qr": false
   },
   "salmonuber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza salmon uber",
+   "pos": 37400000,
    "price": 19900,
    "qr": false
   },
   "salsacaramelo": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Salsa Caramelo",
+   "pos": 43000000,
    "price": 0,
    "qr": false
   },
   "salsachocolate": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Salsa Chocolate",
+   "pos": 20200000,
    "price": 0,
    "qr": true
   },
   "salsadetomatees": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Salsa de tomatees",
+   "pos": 27000000,
    "price": 0,
    "qr": false
   },
   "salsaframbuesa": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Salsa Frambuesa",
+   "pos": 43100000,
    "price": 0,
    "qr": false
   },
   "salsafrutilla": {
    "active": false,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Salsa Frutilla",
+   "pos": 20300000,
    "price": 0,
    "qr": true
   },
   "salsamanjar": {
    "active": false,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Salsa Manjar",
+   "pos": 20400000,
    "price": 0,
    "qr": true
   },
   "sangria": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Vino tinto, jugo de naranja, goma, trozos de manzana y naranja",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/204?updatedAt=1796911970",
    "name": "Sangría",
+   "pos": 18700000,
    "price": 6900,
    "qr": true
   },
@@ -3224,90 +4332,126 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Sangría (2do trago)",
+   "pos": 49800000,
    "price": 0,
    "qr": false
   },
   "schweppesgingerale": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/250",
    "name": "Schweppes Ginger Ale",
+   "pos": 21700000,
    "price": 2900,
    "qr": false
   },
   "servilletasdemesa": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Servilletas de mesa",
+   "pos": 23500000,
    "price": 0,
    "qr": false
   },
   "shotdelimon": {
    "active": true,
+   "catPos": 2600000,
    "category": "Sin alcohol",
+   "desc": "2 onzas extra a tu bebestible.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/219?updatedAt=1796954336",
    "name": "Shot de limón",
+   "pos": 19600000,
    "price": 1000,
    "qr": false
   },
   "sobresmundial": {
    "active": false,
+   "catPos": 4600000,
    "category": "PROMO MUNDIAL 2026",
    "name": "Sobres  mundial",
+   "pos": 33300000,
    "price": 1500,
    "qr": false
   },
   "sobresmundial2026": {
    "active": false,
+   "catPos": 4600000,
    "category": "PROMO MUNDIAL 2026",
+   "desc": "por la compra de cualquiera de nuestras pizzas, lleva 1 sobre por $490.",
    "name": "Sobres mundial 2026",
+   "pos": 32900000,
    "price": 490,
    "qr": true
   },
   "sprite": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/44",
    "name": "Sprite",
+   "pos": 2100000,
    "price": 2900,
    "qr": false
   },
   "spritemini": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
    "name": "Sprite mini",
+   "pos": 39000000,
    "price": 2500,
    "qr": false
   },
   "spritezero": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
+   "desc": "350 cc",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/45",
    "name": "Sprite Zero",
+   "pos": 2300000,
    "price": 2900,
    "qr": false
   },
   "spritezeromini": {
    "active": true,
+   "catPos": 3200000,
    "category": "Bebidas",
    "name": "Sprite zero mini",
+   "pos": 39100000,
    "price": 2500,
    "qr": false
   },
   "spritzamericano": {
    "active": true,
+   "catPos": 3400000,
    "category": "Mocktails de café",
+   "desc": "Espresso, soda, goma y jugo de naranja, con hielo frappé.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/462?updatedAt=1796912190",
    "name": "Spritz Americano",
+   "pos": 41200000,
    "price": 5900,
    "qr": false
   },
   "tallarines": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Tallarines",
+   "pos": 26800000,
    "price": 0,
    "qr": false
   },
   "tanqueray": {
    "active": true,
+   "catPos": 1900000,
    "category": "Gin",
+   "desc": "3 oz + bebida 350 cc",
    "name": "Tanqueray",
+   "pos": 17800000,
    "price": 8900,
    "qr": false
   },
@@ -3315,27 +4459,37 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Tanqueray (2do trago)",
+   "pos": 53000000,
    "price": 0,
    "qr": false
   },
   "tartardesalmon": {
    "active": false,
+   "catPos": 200000,
    "category": "Para compartir",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/347",
    "name": "Tartar de salmón",
+   "pos": 30600000,
    "price": 11900,
    "qr": false
   },
   "tedilmah": {
    "active": true,
+   "catPos": 3500000,
    "category": "Café y té",
+   "desc": "variedades",
    "name": "Te Dilmah",
+   "pos": 18000000,
    "price": 2900,
    "qr": false
   },
   "tequilamargarita": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Tequila Jose Cuervo, jugo de limon y licor triple sec",
    "name": "Tequila Margarita",
+   "pos": 11000000,
    "price": 6900,
    "qr": false
   },
@@ -3343,55 +4497,80 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Tequila Margarita (2do trago)",
+   "pos": 49900000,
    "price": 0,
    "qr": false
   },
   "terremoto": {
    "active": false,
+   "catPos": 3600000,
    "category": "FIESTAS PATRIAS",
+   "desc": "500 cc de Pipeño, granadina y helado de piña.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/432",
    "name": "Terremoto",
+   "pos": 38000000,
    "price": 5900,
    "qr": true
   },
   "tevariedades": {
    "active": true,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Te variedades",
+   "pos": 23700000,
    "price": 0,
    "qr": false
   },
   "thetopantipasto6990": {
    "active": false,
+   "catPos": 4700000,
    "category": "THE TOP CHILE",
+   "desc": "Nuestro mango prosciutto de siempre, en formato y precio especial.",
    "name": "The top Antipasto $6990",
+   "pos": 33700000,
    "price": 6990,
    "qr": false
   },
   "thetopantipastocmr5990": {
    "active": false,
+   "catPos": 4700000,
    "category": "THE TOP CHILE",
+   "desc": "Nuestro mango prosciutto de siempre, en formato y precio especial.",
    "name": "The top antipasto CMR $5990",
+   "pos": 33800000,
    "price": 5990,
    "qr": false
   },
   "thetoppizza6990": {
    "active": false,
+   "catPos": 4700000,
    "category": "THE TOP CHILE",
+   "desc": "Nuestra pizza brisket en un formato especial a precio especial. desde el 27 de mayo al 7 de junio.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/387",
    "name": "The top pizza 6990",
+   "pos": 33500000,
    "price": 6990,
    "qr": false
   },
   "thetoppizzacmr5990": {
    "active": false,
+   "catPos": 4700000,
    "category": "THE TOP CHILE",
+   "desc": "Nuestra pizza brisket en un formato especial a precio especial. desde el 27 de mayo al 7 de junio",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/388",
    "name": "The top pizza CMR $5990",
+   "pos": 33600000,
    "price": 5990,
    "qr": false
   },
   "tintodeverano": {
    "active": true,
+   "catPos": 800000,
    "category": "Cócteles de verano",
+   "desc": "Vino tinto, jugo de limon, goma y Sprite.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/209",
    "name": "Tinto de verano",
+   "pos": 18800000,
    "price": 6900,
    "qr": true
   },
@@ -3399,34 +4578,45 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Tinto de verano (2do trago)",
+   "pos": 50000000,
    "price": 0,
    "qr": false
   },
   "tiraditodesalmon": {
    "active": false,
+   "catPos": 200000,
    "category": "Para compartir",
+   "desc": "Tiradito de salmon con leche de tigre de betarraga, cebolla morada, alcaparra, crema de palta y caviar falso de naranja. Una explosion de sabor",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/336",
    "name": "Tiradito de Salmón",
+   "pos": 28800000,
    "price": 13900,
    "qr": false
   },
   "tiramisu": {
    "active": false,
+   "catPos": 700000,
    "category": "Postres",
    "name": "Tiramisú",
+   "pos": 31000000,
    "price": 5500,
    "qr": true
   },
   "toallainterfoliadabano": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Toalla interfoliada Baño",
+   "pos": 34900000,
    "price": 0,
    "qr": false
   },
   "toallanova": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Toalla nova",
+   "pos": 25100000,
    "price": 0,
    "qr": false
   },
@@ -3434,6 +4624,7 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Tocino (agregado)",
+   "pos": 45100000,
    "price": 0,
    "qr": false
   },
@@ -3441,13 +4632,17 @@
    "active": true,
    "category": "Opciones agregados",
    "name": "Tomate cherry (agregado)",
+   "pos": 45200000,
    "price": 0,
    "qr": false
   },
   "tomcollins": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Ginebra, goma, zumo de limon y agua soda",
    "name": "Tom collins",
+   "pos": 17700000,
    "price": 7500,
    "qr": false
   },
@@ -3455,62 +4650,80 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Tom collins (2do trago)",
+   "pos": 50100000,
    "price": 0,
    "qr": false
   },
   "toppingchubi": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Topping Chubi",
+   "pos": 42300000,
    "price": 0,
    "qr": true
   },
   "toppingmym": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Topping MyM",
+   "pos": 42400000,
    "price": 0,
    "qr": true
   },
   "toppingoreo": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Topping Oreo",
+   "pos": 42500000,
    "price": 0,
    "qr": true
   },
   "toppingsahnenuss": {
    "active": true,
+   "catPos": 3800000,
    "category": "Sabores salsa y helados",
    "name": "Topping Sahne Nuss",
+   "pos": 42600000,
    "price": 0,
    "qr": true
   },
   "tradicional": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Tradicional",
+   "pos": 42000000,
    "price": 0,
    "qr": true
   },
   "tradicionalsinalcohol": {
    "active": true,
+   "catPos": 4000000,
    "category": "Pulpa sabores",
    "name": "Tradicional (sin alcohol)",
+   "pos": 42100000,
    "price": 0,
    "qr": true
   },
   "traperos": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Traperos",
+   "pos": 25800000,
    "price": 0,
    "qr": false
   },
   "tropicalgin": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Gin + Red Bull (variedades)",
    "name": "Tropical Gin",
+   "pos": 18200000,
    "price": 6990,
    "qr": false
   },
@@ -3518,20 +4731,27 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Tropical Gin (2do trago)",
+   "pos": 50200000,
    "price": 0,
    "qr": false
   },
   "turrondevinotintofrutillayhelio": {
    "active": false,
+   "catPos": 700000,
    "category": "Postres",
+   "desc": "Exquisitas frutillas maceradas y cocidas en vino tinto junto a un rico Merengue. EL globo con helio aseguro un momento divertido para compartir",
    "name": "Turron de vino tinto, frutilla y helio",
+   "pos": 28700000,
    "price": 7900,
    "qr": false
   },
   "vaina": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Vino centenario, licor de cacao, coñac, goma y una cucharada de albumina",
    "name": "Vaina",
+   "pos": 28100000,
    "price": 5900,
    "qr": false
   },
@@ -3539,104 +4759,141 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Vaina (2do trago)",
+   "pos": 50300000,
    "price": 0,
    "qr": false
   },
   "vasodehelado": {
    "active": false,
+   "catPos": 4200000,
    "category": "Bodega Garzoneria",
    "name": "Vaso de helado",
+   "pos": 22800000,
    "price": 0,
    "qr": false
   },
   "vasoheladosoft": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Vaso helado soft",
+   "pos": 40000000,
    "price": 300,
    "qr": true
   },
   "vasos": {
    "active": true,
+   "catPos": 4500000,
    "category": "Bodega Barra",
    "name": "vasos",
+   "pos": 40200000,
    "price": 0,
    "qr": false
   },
   "vasosplasticos": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Vasos Plasticos",
+   "pos": 22700000,
    "price": 0,
    "qr": false
   },
   "vegetariana": {
    "active": true,
+   "catPos": 400000,
    "category": "Pizzas",
+   "desc": "Pomodoro, fior di latte, champiñones marinados, cherrys horneados, aceto reducido, albahaca.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/20",
    "name": "Pizza Vegetariana",
+   "pos": 16000000,
    "price": 14990,
    "qr": false
   },
   "vegetarianaindividual": {
    "active": true,
+   "catPos": 100000,
    "category": "Promoción",
    "name": "Pizza vegetariana individual",
+   "pos": 33100000,
    "price": 6990,
    "qr": false
   },
   "vegetarianauber": {
    "active": true,
+   "catPos": 4800000,
    "category": "PIZZAS UBER ",
    "name": "Pizza vegetariana uber",
+   "pos": 36300000,
    "price": 15900,
    "qr": false
   },
   "vinocabernetsauvignon": {
    "active": true,
+   "catPos": 2500000,
    "category": "Vinos",
+   "desc": "gran reserva 375cc (Consultar Marca)",
    "name": "Vino Cabernet Sauvignon",
+   "pos": 19000000,
    "price": 12900,
    "qr": false
   },
   "vinocarmenere": {
    "active": true,
+   "catPos": 2500000,
    "category": "Vinos",
+   "desc": "Reserva 375 cc (consultar marca)",
    "name": "Vino CARMENERE",
+   "pos": 19100000,
    "price": 12900,
    "qr": true
   },
   "vinokortachardonnay": {
    "active": true,
+   "catPos": 2500000,
    "category": "Vinos",
+   "desc": "Reserva 375 cc (consultar marca)",
    "name": "Vino Korta Chardonnay",
+   "pos": 27700000,
    "price": 12900,
    "qr": false
   },
   "vinomerlot": {
    "active": true,
+   "catPos": 2500000,
    "category": "Vinos",
+   "desc": "Reserva 375 cc (consultar marca)",
    "name": "Vino MERLOT",
+   "pos": 18900000,
    "price": 10900,
    "qr": false
   },
   "vinosyrah": {
    "active": true,
+   "catPos": 2500000,
    "category": "Vinos",
+   "desc": "blend 375cc (consultar marca)",
    "name": "Vino SYRAH",
+   "pos": 19200000,
    "price": 13900,
    "qr": true
   },
   "virutillacrema": {
    "active": true,
+   "catPos": 4300000,
    "category": "Bodega coperia/limpieza",
    "name": "Virutilla crema",
+   "pos": 25300000,
    "price": 0,
    "qr": false
   },
   "waqar": {
    "active": true,
+   "catPos": 2000000,
    "category": "Pisco",
+   "desc": "3 oz + bebida 220 cc",
    "name": "Waqar",
+   "pos": 18300000,
    "price": 10490,
    "qr": false
   },
@@ -3644,20 +4901,26 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Waqar (2do trago)",
+   "pos": 53100000,
    "price": 0,
    "qr": false
   },
   "waxquax": {
    "active": true,
+   "catPos": 4100000,
    "category": "Envases Cocina",
    "name": "Wax (quax)",
+   "pos": 21800000,
    "price": 0,
    "qr": false
   },
   "whiskysour": {
    "active": true,
+   "catPos": 1200000,
    "category": "Clásicos",
+   "desc": "Whisky red label, jugo de limon, goma y albumina",
    "name": "Whisky sour",
+   "pos": 28200000,
    "price": 6500,
    "qr": false
   },
@@ -3665,16 +4928,19 @@
    "active": true,
    "category": "Opciones 2do trago",
    "name": "Whisky sour (2do trago)",
+   "pos": 50400000,
    "price": 0,
    "qr": false
   },
   "zapalllo": {
    "active": true,
+   "catPos": 4400000,
    "category": "Insumo Almuerzo",
    "name": "Zapalllo",
+   "pos": 27300000,
    "price": 0,
    "qr": false
   }
  },
- "updated": "2026-12-15T07:44:48+00:00"
+ "updated": "2026-12-15T19:44:14+00:00"
 }
