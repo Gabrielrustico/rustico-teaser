@@ -42,6 +42,20 @@
    "price": 6900,
    "qr": false
   },
+  "absolut2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Absolut (2do trago)",
+   "price": 0,
+   "qr": false
+  },
+  "aceitunasevillanaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Aceituna sevillana (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "adicionalpulpamojitolitro": {
    "active": true,
    "category": "Pulpa sabores",
@@ -147,6 +161,13 @@
    "price": 3900,
    "qr": false
   },
+  "ajiverdeagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Ají verde (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "albahaca": {
    "active": true,
    "category": "Pulpa sabores",
@@ -162,7 +183,7 @@
    "qr": true
   },
   "album": {
-   "active": true,
+   "active": false,
    "category": "PROMO MUNDIAL 2026",
    "name": "ALBUM",
    "price": 4500,
@@ -175,11 +196,32 @@
    "price": 3490,
    "qr": true
   },
+  "alcachofaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Alcachofa (agregado)",
+   "price": 0,
+   "qr": false
+  },
+  "alcaparrasagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Alcaparras (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "altodelcarmen35": {
    "active": true,
    "category": "Pisco",
    "name": "Alto del carmen 35°",
    "price": 5500,
+   "qr": false
+  },
+  "altodelcarmen352dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Alto del carmen 35° (2do trago)",
+   "price": 0,
    "qr": false
   },
   "altodelcarmenetiquetablanca": {
@@ -189,6 +231,13 @@
    "price": 6500,
    "qr": false
   },
+  "altodelcarmenetiquetablanca2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Alto del Carmen Etiqueta Blanca (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "altodelcarmenetiquetanegra": {
    "active": true,
    "category": "Pisco",
@@ -196,11 +245,25 @@
    "price": 8790,
    "qr": false
   },
+  "altodelcarmenetiquetanegra2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Alto del Carmen Etiqueta Negra (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "amarettosour": {
    "active": true,
    "category": "Clásicos",
    "name": "Amaretto Sour",
    "price": 7900,
+   "qr": false
+  },
+  "amarettosour2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Amaretto Sour (2do trago)",
+   "price": 0,
    "qr": false
   },
   "amonio": {
@@ -215,6 +278,13 @@
    "category": "Cócteles de verano",
    "name": "Aperol Spritz",
    "price": 6900,
+   "qr": false
+  },
+  "aperolspritz2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Aperol Spritz (2do trago)",
+   "price": 0,
    "qr": false
   },
   "arabe": {
@@ -271,6 +341,13 @@
    "category": "Whisky",
    "name": "Ballantine’s finest 40°",
    "price": 5900,
+   "qr": false
+  },
+  "ballantinesfinest402dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ballantine’s finest 40° (2do trago)",
+   "price": 0,
    "qr": false
   },
   "basedechelada": {
@@ -343,11 +420,25 @@
    "price": 8900,
    "qr": false
   },
+  "beefeaterlondondry2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Beefeater london dry (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "beefeaterpink": {
    "active": true,
    "category": "Gin",
    "name": "Beefeater pink",
    "price": 8900,
+   "qr": false
+  },
+  "beefeaterpink2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Beefeater pink (2do trago)",
+   "price": 0,
    "qr": false
   },
   "bilz": {
@@ -368,7 +459,14 @@
    "active": true,
    "category": "Clásicos",
    "name": "Black Jack",
-   "price": 6900,
+   "price": 8900,
+   "qr": false
+  },
+  "blackjack2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Black Jack (2do trago)",
+   "price": 0,
    "qr": false
   },
   "bodegabasura50x70": {
@@ -539,6 +637,13 @@
    "price": 6500,
    "qr": false
   },
+  "caipirina2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Caipiriña (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "caipirinasabores": {
    "active": false,
    "category": "Clásicos",
@@ -551,6 +656,13 @@
    "category": "Clásicos",
    "name": "Caipiroska",
    "price": 7900,
+   "qr": false
+  },
+  "caipiroska2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Caipiroska (2do trago)",
+   "price": 0,
    "qr": false
   },
   "cajadepizzachica": {
@@ -588,6 +700,13 @@
    "price": 19500,
    "qr": false
   },
+  "camaronesagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Camarones (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "camaronuber": {
    "active": true,
    "category": "PIZZAS UBER ",
@@ -609,11 +728,25 @@
    "price": 6900,
    "qr": false
   },
+  "campari2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Campari (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "camparispritz": {
    "active": true,
    "category": "Clásicos",
    "name": "Campari Spritz",
    "price": 6900,
+   "qr": false
+  },
+  "camparispritz2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Campari Spritz (2do trago)",
+   "price": 0,
    "qr": false
   },
   "canadadry": {
@@ -665,6 +798,34 @@
    "price": 6900,
    "qr": false
   },
+  "carajillo2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Carajillo (2do trago)",
+   "price": 0,
+   "qr": false
+  },
+  "carnemolidaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Carne molida (agregado)",
+   "price": 0,
+   "qr": false
+  },
+  "cebollacaramelizadaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Cebolla caramelizada (agregado)",
+   "price": 0,
+   "qr": false
+  },
+  "cebollamoradaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Cebolla morada (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "cervezamurelagringa": {
    "active": true,
    "category": "Schop artesanal 470 cc",
@@ -700,11 +861,25 @@
    "price": 10900,
    "qr": true
   },
+  "champinonesagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Champiñones (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "chivasregal12y": {
    "active": true,
    "category": "Whisky",
    "name": "Chivas Regal 12Y",
    "price": 8490,
+   "qr": false
+  },
+  "chivasregal12y2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Chivas Regal 12Y (2do trago)",
+   "price": 0,
    "qr": false
   },
   "chocolatemym": {
@@ -733,6 +908,13 @@
    "category": "Clásicos",
    "name": "Clavo oxidado",
    "price": 6500,
+   "qr": false
+  },
+  "clavooxidado2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Clavo oxidado (2do trago)",
+   "price": 0,
    "qr": false
   },
   "cloro": {
@@ -802,6 +984,13 @@
    "active": false,
    "category": "Bodega Barra",
    "name": "Coctelera",
+   "price": 0,
+   "qr": false
+  },
+  "colademono2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Cola de mono (2do trago)",
    "price": 0,
    "qr": false
   },
@@ -889,6 +1078,13 @@
    "price": 6900,
    "qr": false
   },
+  "cosmopolitan2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Cosmopolitan (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "crudo": {
    "active": true,
    "category": "Para compartir",
@@ -924,11 +1120,25 @@
    "price": 6900,
    "qr": false
   },
+  "daiquiri2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Daiquiri (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "damablanca": {
    "active": true,
    "category": "Clásicos",
    "name": "Dama Blanca",
    "price": 6900,
+   "qr": false
+  },
+  "damablanca2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Dama Blanca (2do trago)",
+   "price": 0,
    "qr": false
   },
   "deldiapepperoni": {
@@ -1001,11 +1211,25 @@
    "price": 6900,
    "qr": false
   },
+  "disaronnospritz2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Disaronno Spritz (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "disaronnovelvetalasrocas": {
    "active": true,
    "category": "Clásicos",
    "name": "Disaronno Velvet a las rocas",
    "price": 6500,
+   "qr": false
+  },
+  "disaronnovelvetalasrocas2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Disaronno Velvet a las rocas (2do trago)",
+   "price": 0,
    "qr": false
   },
   "dolbekmaqui": {
@@ -1085,6 +1309,13 @@
    "price": 6900,
    "qr": false
   },
+  "espiritudelosandes2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Espíritu de los Andes (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "esponja": {
    "active": true,
    "category": "Bodega coperia/limpieza",
@@ -1111,6 +1342,13 @@
    "category": "Cócteles de verano",
    "name": "Espresso Martini",
    "price": 6900,
+   "qr": false
+  },
+  "espressomartini2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Espresso Martini (2do trago)",
+   "price": 0,
    "qr": false
   },
   "espressotonicnaranja": {
@@ -1146,6 +1384,13 @@
    "category": "Otros",
    "name": "Fernet",
    "price": 6900,
+   "qr": false
+  },
+  "fernet2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Fernet (2do trago)",
+   "price": 0,
    "qr": false
   },
   "frambuesa": {
@@ -1225,6 +1470,13 @@
    "price": 7900,
    "qr": false
   },
+  "ginfrutosrojos2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Gin Frutos Rojos (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "gingerbeer": {
    "active": true,
    "category": "Otros",
@@ -1239,11 +1491,25 @@
    "price": 6900,
    "qr": false
   },
+  "gintonicpepino2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Gin Tonic Pepino (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "gintonictradicional": {
    "active": true,
    "category": "Clásicos",
    "name": "Gin Tonic Tradicional",
    "price": 6900,
+   "qr": false
+  },
+  "gintonictradicional2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Gin Tonic Tradicional (2do trago)",
+   "price": 0,
    "qr": false
   },
   "guantedegoma": {
@@ -1344,6 +1610,13 @@
    "price": 9490,
    "qr": false
   },
+  "hendricks2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Hendrick’s (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "icedchocolatecoffee": {
    "active": true,
    "category": "Mocktails de café",
@@ -1363,6 +1636,13 @@
    "category": "Cócteles de verano",
    "name": "Iced Tea Ramazzotti.",
    "price": 7900,
+   "qr": false
+  },
+  "icedtearamazzotti2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Iced Tea Ramazzotti (2do trago)",
+   "price": 0,
    "qr": false
   },
   "individualesdepapel": {
@@ -1386,11 +1666,25 @@
    "price": 8490,
    "qr": false
   },
+  "jackdanielsapple2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Jack Daniel’s Apple (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "jackdanielsgentleman": {
    "active": true,
    "category": "Whisky",
    "name": "Jack Daniel’s Gentleman",
    "price": 12490,
+   "qr": false
+  },
+  "jackdanielsgentleman2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Jack Daniel’s Gentleman (2do trago)",
+   "price": 0,
    "qr": false
   },
   "jackdanielshoney": {
@@ -1400,11 +1694,25 @@
    "price": 8490,
    "qr": false
   },
+  "jackdanielshoney2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Jack Daniel’s Honey (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "jackdanielsoldno7": {
    "active": true,
    "category": "Whisky",
    "name": "Jack Daniel’s Old No.7",
    "price": 8990,
+   "qr": false
+  },
+  "jackdanielsoldno72dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Jack Daniel’s Old No.7 (2do trago)",
+   "price": 0,
    "qr": false
   },
   "jagerbebida": {
@@ -1414,11 +1722,25 @@
    "price": 6900,
    "qr": false
   },
+  "jagerbebida2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Jäger + bebida (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "jagermeistershot": {
    "active": true,
    "category": "Otros",
    "name": "Jägermeister (shot)",
    "price": 4500,
+   "qr": false
+  },
+  "jamonagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Jamón (agregado)",
+   "price": 0,
    "qr": false
   },
   "jerezsour": {
@@ -1428,11 +1750,25 @@
    "price": 8500,
    "qr": false
   },
+  "jerezsour2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Jerez Sour (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "johncollins": {
    "active": true,
    "category": "Clásicos",
    "name": "John Collins",
    "price": 7500,
+   "qr": false
+  },
+  "johncollins2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "John Collins (2do trago)",
+   "price": 0,
    "qr": false
   },
   "johnniewalkerblacklabel": {
@@ -1442,6 +1778,13 @@
    "price": 8990,
    "qr": false
   },
+  "johnniewalkerblacklabel2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Johnnie Walker Black Label (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "johnniewalkerdoubleblack": {
    "active": true,
    "category": "Whisky",
@@ -1449,11 +1792,25 @@
    "price": 12990,
    "qr": false
   },
+  "johnniewalkerdoubleblack2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Johnnie Walker Double Black (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "johnniewalkerredlabel": {
    "active": true,
    "category": "Whisky",
    "name": "Johnnie Walker Red Label",
    "price": 5900,
+   "qr": false
+  },
+  "johnniewalkerredlabel2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Johnnie Walker Red Label (2do trago)",
+   "price": 0,
    "qr": false
   },
   "jugonatural": {
@@ -1468,6 +1825,13 @@
    "category": "Clásicos",
    "name": "Kir Royal",
    "price": 5900,
+   "qr": false
+  },
+  "kirroyal2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Kir Royal (2do trago)",
+   "price": 0,
    "qr": false
   },
   "kross": {
@@ -1582,11 +1946,25 @@
    "price": 9900,
    "qr": false
   },
+  "londonmule2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "London Mule (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "longisland": {
    "active": true,
    "category": "Clásicos",
    "name": "Long Island",
    "price": 8900,
+   "qr": false
+  },
+  "longisland2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Long Island (2do trago)",
+   "price": 0,
    "qr": false
   },
   "manantial": {
@@ -1622,6 +2000,13 @@
    "category": "Clásicos",
    "name": "Manhattan",
    "price": 5990,
+   "qr": false
+  },
+  "manhattan2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Manhattan (2do trago)",
+   "price": 0,
    "qr": false
   },
   "manjarate": {
@@ -1687,6 +2072,13 @@
    "price": 5900,
    "qr": false
   },
+  "martinidry2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Martini Dry (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "menuejecutivo": {
    "active": true,
    "category": "Promoción",
@@ -1729,11 +2121,25 @@
    "price": 5500,
    "qr": false
   },
+  "mistral352dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mistral 35° (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "mistralapple": {
    "active": true,
    "category": "Pisco",
    "name": "Mistral Apple",
    "price": 6500,
+   "qr": false
+  },
+  "mistralapple2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mistral Apple (2do trago)",
+   "price": 0,
    "qr": false
   },
   "mistralgrannobel": {
@@ -1743,11 +2149,25 @@
    "price": 10900,
    "qr": false
   },
+  "mistralgrannobel2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mistral Gran Nobel (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "mistralnobel40": {
    "active": true,
    "category": "Pisco",
    "name": "Mistral Nobel 40°",
    "price": 6990,
+   "qr": false
+  },
+  "mistralnobel402dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mistral Nobel 40° (2do trago)",
+   "price": 0,
    "qr": false
   },
   "mojito": {
@@ -1769,6 +2189,13 @@
    "category": "Mojito sin alcohol",
    "name": "Mojito 1 litro sin alcohol",
    "price": 13900,
+   "qr": false
+  },
+  "mojito2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mojito (2do trago)",
+   "price": 0,
    "qr": false
   },
   "mojitoarandano": {
@@ -1799,11 +2226,25 @@
    "price": 9500,
    "qr": false
   },
+  "mojitocorona2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mojito Corona (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "mojitocoronasabores": {
    "active": true,
    "category": "Mojitos",
    "name": "Mojito Corona (sabores)",
    "price": 10490,
+   "qr": false
+  },
+  "mojitocoronasabores2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mojito Corona (sabores) (2do trago)",
+   "price": 0,
    "qr": false
   },
   "mojitoenergizante": {
@@ -1813,11 +2254,25 @@
    "price": 8900,
    "qr": false
   },
+  "mojitoenergizante2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mojito Energizante (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "mojitoespumante": {
    "active": true,
    "category": "Mojitos",
    "name": "Mojito espumante",
    "price": 6900,
+   "qr": false
+  },
+  "mojitoespumante2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mojito espumante (2do trago)",
+   "price": 0,
    "qr": false
   },
   "mojitoespumantesinalcohol": {
@@ -1860,6 +2315,13 @@
    "category": "Mojitos",
    "name": "Mojito Jäger",
    "price": 7900,
+   "qr": false
+  },
+  "mojitojager2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Mojito Jäger (2do trago)",
+   "price": 0,
    "qr": false
   },
   "mojitomango": {
@@ -1932,11 +2394,25 @@
    "price": 0,
    "qr": false
   },
+  "mortadeladepistachoagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Mortadela de pistacho (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "moscowmule": {
    "active": true,
    "category": "Clásicos",
    "name": "Moscow Mule",
    "price": 9900,
+   "qr": false
+  },
+  "moscowmule2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Moscow Mule (2do trago)",
+   "price": 0,
    "qr": false
   },
   "moteconhuesillo": {
@@ -1967,6 +2443,13 @@
    "price": 6500,
    "qr": false
   },
+  "negroni2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Negroni (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "nutella": {
    "active": true,
    "category": "Pizzas",
@@ -1988,11 +2471,25 @@
    "price": 7900,
    "qr": false
   },
+  "orgasmo2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Orgasmo (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "padrino": {
    "active": true,
    "category": "Clásicos",
    "name": "Padrino",
    "price": 6500,
+   "qr": false
+  },
+  "padrino2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Padrino (2do trago)",
+   "price": 0,
    "qr": false
   },
   "palitosdequeso": {
@@ -2100,11 +2597,25 @@
    "price": 14490,
    "qr": false
   },
+  "pepinilloagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Pepinillo (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "pepperoni": {
    "active": true,
    "category": "Pizzas",
    "name": "Pizza Pepperoni",
    "price": 14990,
+   "qr": false
+  },
+  "pepperoniagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Pepperoni (agregado)",
+   "price": 0,
    "qr": false
   },
   "pepperoniuber": {
@@ -2142,12 +2653,26 @@
    "price": 18900,
    "qr": false
   },
+  "pimentonasadoagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Pimentón asado (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "pina": {
    "active": true,
    "category": "Pulpa sabores",
    "name": "Piña",
    "price": 0,
    "qr": true
+  },
+  "pinaasadaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Piña asada (agregado)",
+   "price": 0,
+   "qr": false
   },
   "pinacatedral": {
    "active": true,
@@ -2168,6 +2693,13 @@
    "category": "Cocteles Sin alcohol",
    "name": "Piña Colada 0°",
    "price": 6900,
+   "qr": false
+  },
+  "pinacolada2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Piña colada (2do trago)",
+   "price": 0,
    "qr": false
   },
   "pinajugo": {
@@ -2191,6 +2723,13 @@
    "price": 9000,
    "qr": true
   },
+  "piscosour2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Pisco Sour (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "piscosouralbahaca": {
    "active": false,
    "category": "Pisco Sour",
@@ -2210,6 +2749,13 @@
    "category": "Pisco Sour",
    "name": "Pisco Sour Catedral",
    "price": 7500,
+   "qr": false
+  },
+  "piscosourcatedral2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Pisco Sour Catedral (2do trago)",
+   "price": 0,
    "qr": false
   },
   "piscosourcatedralalbahaca": {
@@ -2345,6 +2891,13 @@
    "price": 39900,
    "qr": false
   },
+  "prosciuttoagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Prosciutto (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "prosciuttosmangoycrema": {
    "active": false,
    "category": "Para compartir",
@@ -2373,6 +2926,13 @@
    "price": 6900,
    "qr": false
   },
+  "ramazzottirossatospritz2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ramazzotti Rossato Spritz (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "ramazzottispritzsinalcohol": {
    "active": true,
    "category": "Cocteles Sin alcohol",
@@ -2387,32 +2947,39 @@
    "price": 6900,
    "qr": false
   },
+  "ramazzottiviolettospritz2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ramazzotti Violetto Spritz (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "redbullamarilla": {
    "active": true,
    "category": "Energéticas",
    "name": "Red Bull Amarilla",
-   "price": 3500,
+   "price": 4500,
    "qr": false
   },
   "redbullmorada": {
    "active": true,
    "category": "Energéticas",
    "name": "Red Bull Morada",
-   "price": 3500,
+   "price": 4500,
    "qr": false
   },
   "redbullroja": {
    "active": true,
    "category": "Energéticas",
    "name": "Red Bull Roja",
-   "price": 3500,
+   "price": 4500,
    "qr": false
   },
   "redbullsinazucar": {
    "active": true,
    "category": "Energéticas",
    "name": "Red Bull sin azucar",
-   "price": 3500,
+   "price": 4500,
    "qr": false
   },
   "redbulltradicional": {
@@ -2426,7 +2993,7 @@
    "active": true,
    "category": "Energéticas",
    "name": "Red Bull Verde",
-   "price": 3500,
+   "price": 4500,
    "qr": false
   },
   "redbullzero": {
@@ -2450,11 +3017,25 @@
    "price": 10500,
    "qr": false
   },
+  "ronflordecana12anos2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ron Flor de Caña 12 años (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "ronflordecana18anos": {
    "active": true,
    "category": "Ron",
    "name": "Ron Flor de Caña 18 años",
    "price": 12900,
+   "qr": false
+  },
+  "ronflordecana18anos2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ron Flor de Caña 18 años (2do trago)",
+   "price": 0,
    "qr": false
   },
   "royalguard": {
@@ -2478,6 +3059,13 @@
    "price": 14900,
    "qr": false
   },
+  "ruculaagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Rúcula (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "ruculauber": {
    "active": true,
    "category": "PIZZAS UBER ",
@@ -2492,11 +3080,25 @@
    "price": 6900,
    "qr": false
   },
+  "rusoblanco2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ruso blanco (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "rusonegro": {
    "active": true,
    "category": "Clásicos",
    "name": "Ruso negro",
    "price": 6900,
+   "qr": false
+  },
+  "rusonegro2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Ruso negro (2do trago)",
+   "price": 0,
    "qr": false
   },
   "rusticostout": {
@@ -2511,6 +3113,13 @@
    "category": "Cócteles de verano",
    "name": "Rusti Mule",
    "price": 11900,
+   "qr": false
+  },
+  "rustimule2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Rusti Mule (2do trago)",
+   "price": 0,
    "qr": false
   },
   "saborchocolate": {
@@ -2547,6 +3156,13 @@
    "name": "Pizza Salmón",
    "price": 17900,
    "qr": true
+  },
+  "salmonahumadoagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Salmón ahumado (agregado)",
+   "price": 0,
+   "qr": false
   },
   "salmonuber": {
    "active": true,
@@ -2603,6 +3219,13 @@
    "name": "Sangría",
    "price": 6900,
    "qr": true
+  },
+  "sangria2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Sangría (2do trago)",
+   "price": 0,
+   "qr": false
   },
   "schweppesgingerale": {
    "active": true,
@@ -2688,6 +3311,13 @@
    "price": 8900,
    "qr": false
   },
+  "tanqueray2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Tanqueray (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "tartardesalmon": {
    "active": false,
    "category": "Para compartir",
@@ -2707,6 +3337,13 @@
    "category": "Clásicos",
    "name": "Tequila Margarita",
    "price": 6900,
+   "qr": false
+  },
+  "tequilamargarita2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Tequila Margarita (2do trago)",
+   "price": 0,
    "qr": false
   },
   "terremoto": {
@@ -2758,6 +3395,13 @@
    "price": 6900,
    "qr": true
   },
+  "tintodeverano2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Tinto de verano (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "tiraditodesalmon": {
    "active": false,
    "category": "Para compartir",
@@ -2786,11 +3430,32 @@
    "price": 0,
    "qr": false
   },
+  "tocinoagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Tocino (agregado)",
+   "price": 0,
+   "qr": false
+  },
+  "tomatecherryagregado": {
+   "active": true,
+   "category": "Opciones agregados",
+   "name": "Tomate cherry (agregado)",
+   "price": 0,
+   "qr": false
+  },
   "tomcollins": {
    "active": true,
    "category": "Clásicos",
    "name": "Tom collins",
    "price": 7500,
+   "qr": false
+  },
+  "tomcollins2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Tom collins (2do trago)",
+   "price": 0,
    "qr": false
   },
   "toppingchubi": {
@@ -2849,6 +3514,13 @@
    "price": 6990,
    "qr": false
   },
+  "tropicalgin2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Tropical Gin (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "turrondevinotintofrutillayhelio": {
    "active": false,
    "category": "Postres",
@@ -2861,6 +3533,13 @@
    "category": "Clásicos",
    "name": "Vaina",
    "price": 5900,
+   "qr": false
+  },
+  "vaina2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Vaina (2do trago)",
+   "price": 0,
    "qr": false
   },
   "vasodehelado": {
@@ -2961,6 +3640,13 @@
    "price": 10490,
    "qr": false
   },
+  "waqar2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Waqar (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "waxquax": {
    "active": true,
    "category": "Envases Cocina",
@@ -2975,6 +3661,13 @@
    "price": 6500,
    "qr": false
   },
+  "whiskysour2dotrago": {
+   "active": true,
+   "category": "Opciones 2do trago",
+   "name": "Whisky sour (2do trago)",
+   "price": 0,
+   "qr": false
+  },
   "zapalllo": {
    "active": true,
    "category": "Insumo Almuerzo",
@@ -2983,5 +3676,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-13T02:04:32+00:00"
+ "updated": "2026-12-15T07:44:48+00:00"
 }
