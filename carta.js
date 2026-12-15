@@ -48,9 +48,9 @@ const MENU = {
     ["Mojito N°7",9900,"De autor. Jack Daniel's, limón, syrup de romero, naranja, pomelo, albahaca y soda.",null,"De autor"],
     ["Rusti-Co Stout",9900,"De autor. Malibú, triple sec, limón y maracuyá, coronado con Kross Stout.",null,"De autor"],
     ["14 de Febrero",8900,"De autor. Malibú, cassis, frutilla, limón, marrasquino y espumante.",null,"De autor"],
-    ["Pisco sour tradicional",6490,"Alto del Carmen reservado. De sabores: $6.900."],
-    ["Pisco sour Catedral",7500,"De sabores: desde $8.500."],
-    ["Mojito tradicional",6500,"De sabores: $7.500. Con Corona: $9.500."],
+    ["Pisco sour tradicional",6490,"Alto del Carmen reservado."],
+    ["Pisco sour Catedral",7500,""],
+    ["Mojito tradicional",6500,""],
     ["Aperol spritz",6900,"Aperol, espumante y soda."],
     ["Gin tonic",6900,"Beefeater London Dry. De pepino o frutos rojos."],
     ["Espresso martini",6900,"Café espresso, Kahlúa y vodka."],
@@ -58,7 +58,7 @@ const MENU = {
     ["Amaretto sour",7900,"Amaretto, limón, goma y albúmina."],
     ["Piña colada",7900,"Piña, ron, crema de leche y crema de coco."],
     ["Negroni",6500,"Gin, vermouth y Campari."],
-    ["Caipiriña",6500,"De sabores: $7.900."],
+    ["Caipiriña",6500,""],
   ]},
   "Cervezas": {type:"list", items:[
     ["Cocholgue Calafate",6500,"Schop 470 cc."],
@@ -69,19 +69,17 @@ const MENU = {
     ["Chiflón del Diablo",6500,"Scottish ámbar, schop 470 cc."],
     ["Pröcer Not Juice",7500,"Hazy IPA, schop 470 cc."],
     ["Mure La Gringa",5900,"American lager 4,6°, schop 470 cc."],
-    ["Delirium Tremens",6900,"También Delirium Red."],
+    ["Delirium Tremens",6900,""],
     ["Guinness Stout",5900,"440 cc."],
     ["Kunstmann Torobayo",4500,""],
     ["Austral Calafate",4900,""],
   ]},
   "Sin alcohol": {type:"list", items:[
-    ["Limonada",3900,"Menta jengibre: $4.500. De sabores: $4.900."],
-    ["Jugos naturales",3900,"Frambuesa, frutilla o piña. Mango o maracuyá: $4.900."],
-    ["Mojito sin alcohol",4900,"De sabores: $5.900."],
-    ["Piña colada 0°",6500,"También frambuesa colada."],
-    ["Cerveza 0°",3900,"Budweiser, Heineken o Royal Guard."],
-    ["Bebidas",2500,"350 cc."],
-    ["Café espresso",2000,"Capuchino: $3.500. Latte: $4.200."],
+    ["Limonada",3900,""],
+    ["Jugos naturales",3900,"Frambuesa, frutilla, piña, mango o maracuyá."],
+    ["Mojito sin alcohol",4900,""],
+    ["Piña colada 0°",6500,""],
+    ["Café espresso",2000,""],
   ]},
 };
 
@@ -103,14 +101,11 @@ const FUDO_ALIASES = {
   "Mojito N°7":"Mojito N°7 – Número de la Suerte",
   "Chiflón del Diablo":"Cerveza Scottish Ambar Chiflón del diablo",
   "Mure La Gringa":"Cerveza Mure la gringa",
-  "Pisco sour tradicional":"Pisco Sour Tradicional",
+  "Pisco sour tradicional":"Pisco Sour",
+  "Mojito tradicional":"Mojito",
   "Gin tonic":"Gin Tonic Tradicional",
-  "Caipiriña":"Caipirina tradicional",
-  "Cerveza 0°":"Budweiser 0°",
-  "Bebidas":"Coca Cola",
   "Café espresso":"Cafe expresso",
-  "Jugos naturales":"Jugo Frambuesa",
-  "Mojito sin alcohol":"Mojito tradicional (sin alcohol)",
+  "Jugos naturales":"Jugo natural",
   "Guinness Stout":"Guinness Stout 4.2°",
 };
 const normName = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^pizza (de )?/,"").replace(/[^a-z0-9]/g,"");
@@ -130,4 +125,81 @@ function aplicarPreciosFudo(data){
     });
   }
   return usadas;
+}
+
+
+/* ===== Carta completa desde Fudo =====
+   La carta de las mesas (carta/) muestra TODO lo que está activo y con precio en Fudo.
+   Lo escrito arriba en MENU solo agrega fotos, descripciones, etiquetas y el orden de lo
+   destacado. Un producto nuevo en Fudo aparece solo en la web; uno desactivado desaparece. */
+
+// Categorías de Fudo que nunca van a la carta (internas, modificadores, insumos, Uber...)
+const FUDO_EXCLUIR_CATEGORIAS = ["Agregados","Bebidas acompañante (sin precio adicional para SOLO LICORES)",
+  "Bodega Barra","Bodega Garzoneria","Bodega coperia/limpieza","Envases Cocina","FIESTAS PATRIAS",
+  "Insumo Almuerzo","Opciones 2do trago","Opciones agregados","PIZZAS UBER","PIZZAS UBER ","PROMO MUNDIAL 2026",
+  "Para tu cerveza","Pulpa sabores","Sabores salsa y helados","THE TOP CHILE"];
+// Productos sueltos que no van (variantes internas de promos, cobros de servicio)
+const FUDO_EXCLUIR_NOMBRES = /\(promo ?2\)|2do trago|delivery|men[uú] ejecutivo|\buber\b|^adicional|vaso helado|individual/i;
+// Textos para productos que solo existen en Fudo (sin foto ni descripción en MENU)
+const FUDO_TEXTOS = {
+  "Promo para 2": "1 entrada para compartir, 1 pizza, 2 tragos, 1 postre y 2 cafés. Con pizza premium: $44.900. No acumulable con otras promociones ni descuentos bancarios.",
+};
+// En qué sección de la web va cada categoría de Fudo (las que no están aquí salen con su propio nombre)
+const FUDO_SECCION = {
+  "Pizzas":"Pizzas", "Para compartir":"Para compartir", "Panuozzos":"Panuozzos y ensaladas", "Ensaladas":"Panuozzos y ensaladas",
+  "Postres":"Postres", "Promoción":"Promociones", "Promo Cumpleaños":"Promociones",
+  "Tragos de autor":"Coctelería", "Coctelería":"Coctelería", "Pisco Sour":"Coctelería", "Mojitos":"Coctelería",
+  "Clásicos":"Coctelería", "Cócteles de verano":"Coctelería",
+  "Schop artesanal 470 cc":"Cervezas", "Botella y lata":"Cervezas",
+  "Vinos":"Vinos", "Pisco":"Destilados", "Whisky":"Destilados", "Gin":"Destilados", "Ron":"Destilados", "Vodka":"Destilados", "Otros":"Destilados",
+  "Cocteles Sin alcohol":"Sin alcohol", "Mojito sin alcohol":"Sin alcohol", "Cervezas 0°":"Sin alcohol", "Jugo":"Sin alcohol",
+  "Bebidas":"Sin alcohol", "Agua mineral":"Sin alcohol", "Energéticas":"Sin alcohol", "Sin alcohol":"Sin alcohol",
+  "Café y té":"Café y té", "Mocktails de café":"Café y té",
+};
+const SECCIONES_ORDEN = ["Pizzas","Promociones","Para compartir","Panuozzos y ensaladas","Postres","Coctelería","Cervezas","Vinos","Destilados","Sin alcohol","Café y té"];
+// Título que se muestra sobre los productos de cada categoría de Fudo dentro de su sección
+const FUDO_SUBTITULO = {"Clásicos":"Clásicos","Cócteles de verano":"Cócteles de verano","Mojitos":"Mojitos","Pisco Sour":"Pisco sour",
+  "Schop artesanal 470 cc":"Schop artesanal 470 cc","Botella y lata":"Botella y lata","Pisco":"Pisco","Whisky":"Whisky","Gin":"Gin",
+  "Ron":"Ron","Vodka":"Vodka","Otros":"Otros","Cocteles Sin alcohol":"Cócteles sin alcohol","Mojito sin alcohol":"Mojitos sin alcohol",
+  "Cervezas 0°":"Cervezas 0°","Jugo":"Jugos y limonadas","Bebidas":"Bebidas","Agua mineral":"Agua mineral","Energéticas":"Energéticas",
+  "Mocktails de café":"Mocktails de café","Ensaladas":"Ensaladas","Panuozzos":"Panuozzos",
+  "Promoción":"","Promo Cumpleaños":""};
+
+/* Foto de un producto: nombre de archivo propio (img/xxx.jpg) o la foto de Fudo (URL) */
+function fotoSrc(img, base = "../"){ return !img ? "" : /^https?:/.test(img) ? img : `${base}img/${img}.jpg`; }
+
+/* Arma la carta desde menu.json. Devuelve [[sección, destacados, [[subtítulo, productos], ...]], ...]
+   o null si no hay datos de Fudo (en ese caso se usa MENU tal cual). */
+function cartaDesdeFudo(data){
+  if (!data || !data.products || !Object.keys(data.products).length) return null;
+  const curada = {};
+  Object.entries(MENU).forEach(([sec, {items}]) => items.forEach((row, idx) => {
+    curada[normName(FUDO_ALIASES[row[0]] || row[0])] = {sec, idx, row};
+  }));
+  const secs = {};
+  for (const [k, f] of Object.entries(data.products)) {
+    if (f.active === false || !(f.price > 0)) continue;
+    const cat = (f.category || "").trim();
+    if (FUDO_EXCLUIR_CATEGORIAS.some(c => c.trim() === cat) || FUDO_EXCLUIR_NOMBRES.test(f.name)) continue;
+    const c = curada[k];
+    const sec = FUDO_SECCION[cat] || (c ? c.sec : cat || "Otros");
+    const S = secs[sec] ||= {dest: [], grupos: {}};
+    if (c) {
+      const r = [...c.row]; r[1] = f.price;
+      if (!r[3] && f.image) r[3] = f.image;
+      S.dest.push([c.idx, r]);
+    } else {
+      const sub = FUDO_SECCION[cat] === sec && cat !== sec ? (FUDO_SUBTITULO[cat] ?? cat) : "";
+      const nombre = f.name.replace(/\s+/g, " ").trim();
+      (S.grupos[sub] ||= {pos: f.catPos ?? 999, items: []}).items.push([f.pos ?? 99999, [nombre, f.price, FUDO_TEXTOS[nombre] || f.desc || "", f.image || null]]);
+    }
+  }
+  const orden = s => { const i = SECCIONES_ORDEN.indexOf(s); return i < 0 ? 100 : i; };
+  return Object.keys(secs).sort((a, b) => orden(a) - orden(b) || a.localeCompare(b, "es")).map(sec => {
+    const S = secs[sec];
+    const dest = S.dest.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const grupos = Object.entries(S.grupos).sort((a, b) => (a[0] ? 1 : 0) - (b[0] ? 1 : 0) || a[1].pos - b[1].pos || a[0].localeCompare(b[0], "es"))
+      .map(([sub, g]) => [sub, g.items.sort((a, b) => a[0] - b[0] || a[1][0].localeCompare(b[1][0], "es")).map(x => x[1])]);
+    return [sec, dest, grupos];
+  });
 }
