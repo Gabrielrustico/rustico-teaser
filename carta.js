@@ -139,7 +139,7 @@ const FUDO_EXCLUIR_CATEGORIAS = ["Agregados","Bebidas acompañante (sin precio a
   "Insumo Almuerzo","Opciones 2do trago","Opciones agregados","PIZZAS UBER","PIZZAS UBER ","PROMO MUNDIAL 2026",
   "Para tu cerveza","Pulpa sabores","Sabores salsa y helados","THE TOP CHILE"];
 // Productos sueltos que no van (variantes internas de promos, cobros de servicio)
-const FUDO_EXCLUIR_NOMBRES = /\(promo ?2\)|2do trago|delivery|men[uú] ejecutivo|\buber\b|^adicional|vaso helado|individual/i;
+const FUDO_EXCLUIR_NOMBRES = /\(promo ?2\)|2do trago|delivery|men[uú] ejecutivo|\buber\b|^adicional|vaso helado|individual|promo cumple/i;
 // Textos para productos que solo existen en Fudo (sin foto ni descripción en MENU)
 const FUDO_TEXTOS = {
   "Promo para 2": "1 entrada para compartir, 1 pizza, 2 tragos, 1 postre y 2 cafés. Con pizza premium: $44.900. No acumulable con otras promociones ni descuentos bancarios.",
