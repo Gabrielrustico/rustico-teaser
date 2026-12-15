@@ -248,8 +248,8 @@ const trabPor = id => S.trab.find(t => t.id === id);
 const vacDe = id => S.vac.filter(v => v.trabajador_id === id);
 
 /* ---------- Estructura ---------- */
-const TABS_ADMIN = [["equipo","Equipo"],["indicadores","Indicadores"],["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["asistencia","Asistencia"],["documentos","Documentos"],["parametros","Parámetros"]];
-const TABS_TRAB = [["marcar","Asistencia"],["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]];
+const TABS_ADMIN = [["equipo","Equipo"],["indicadores","Indicadores"],["cocina","Cocina y barra"],["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["asistencia","Asistencia"],["documentos","Documentos"],["parametros","Parámetros"]];
+const TABS_TRAB = [["marcar","Asistencia"],["cocina","Cocina y barra"],["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]];
 function pintar(){
   const tabs = S.admin ? TABS_ADMIN : TABS_TRAB;
   app.className = S.admin ? "app" : "app narrow";
@@ -640,6 +640,148 @@ VISTAS.parametros = () => {
     catch (err) { say("p-status", "No se pudo guardar: " + err.message, true); }
   };
 };
+
+
+/* ======================= COCINA Y BARRA (todos) ======================= */
+// Producción, merma y conteo de críticos. La acción "Movimientos de stock a Fudo" (GitHub)
+// los aplica en Fudo cada 15 minutos. Ver scripts/movimientos_stock.py.
+const fmtCant = (n, u) => (Math.round(n * 1000) / 1000).toLocaleString("es-CL") + " " + u;
+const ESTADO_MOV = { pendiente: ["Pendiente", "warn"], aplicado: ["En Fudo", ""], error: ["Error", "bad"], anulado: ["Anulado", "off"] };
+const TIPO_MOV = { produccion: "Producción", merma: "Merma", conteo: "Conteo" };
+const MOTIVOS = ["Vencido o en mal estado", "Quemado o mal preparado", "Se cayó o se rompió", "Devuelto por cliente", "Sobró y no se puede guardar", "Otro"];
+const C = { sub: "produccion", items: null, mes: hoyMes() };
+const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")";
+const leerNum = id => parseFloat(($(id)?.value || "").replace(",", "."));
+
+VISTAS.cocina = async () => {
+  const v = $("vista");
+  if (!C.items) {
+    v.innerHTML = `<div class="loading">Cargando…</div>`;
+    try { C.items = await q(sb.from("stock_items").select("*").eq("activo", true).order("nombre").limit(2000)); }
+    catch (err) { v.innerHTML = `<div class="box">Esta sección aún no está activada (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-15-movimientos-stock.sql.</div>`; return; }
+  }
+  if (S.tab !== "cocina") return;
+  const subs = [["produccion", "Producción"], ["merma", "Merma"], ["conteo", "Conteo"]].concat(S.admin ? [["resumen", "Resumen del mes"]] : []);
+  v.innerHTML = `<nav class="tabs" id="c-subs" style="margin-top:0">${subs.map(([k, n]) => `<button data-sub="${k}" ${k === C.sub ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav><div id="c-vista"></div>`;
+  $("c-subs").onclick = e => { const k = e.target.dataset.sub; if (k) { C.sub = k; VISTAS.cocina(); } };
+  C.sub === "resumen" ? cocinaResumen() : cocinaForm(C.sub);
+};
+
+async function cocinaForm(tipo){
+  const cv = $("c-vista");
+  const lista = C.items.filter(it => tipo === "produccion" ? (it.tipo === "insumo" && it.receta.length)
+    : tipo === "conteo" ? (it.tipo === "insumo" && it.critico) : true);
+  const porEtiqueta = Object.fromEntries(lista.map(it => [etiqueta(it), it]));
+  const desde = new Date(); desde.setDate(desde.getDate() - 14);
+  let regs = [];
+  try { regs = await q(sb.from("movimientos_stock").select("*").eq("tipo", tipo).gte("momento", desde.toISOString()).order("momento", { ascending: false }).limit(200)); }
+  catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
+  if (C.sub !== tipo || !$("c-vista")) return;
+  const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
+  const TXT = {
+    produccion: ["Registrar producción", "Anota cada tanda apenas la termines, con lo que realmente salió. Fudo suma el elaborado y descuenta sus ingredientes.", "¿Qué preparaste?", "¿Cuánto salió?"],
+    merma: ["Registrar merma", "Todo lo que se bota: insumos, preparaciones o un plato o trago completo. Fudo lo descuenta del stock.", "¿Qué se botó?", "¿Cuánto?"],
+    conteo: ["Conteo de críticos", "Una vez por semana cuenta lo que hay de cada insumo crítico y anótalo. No cambia Fudo: sirve para ver si el stock calza.", "¿Qué contaste?", "¿Cuánto hay?"],
+  }[tipo];
+  const filas = regs.map(r => {
+    const it = porClave[r.item]; const [est, cls] = ESTADO_MOV[r.estado] || [r.estado, ""];
+    const quien = S.admin ? (trabPor(r.trabajador_id)?.nombre || "Administración") : "";
+    const extra = [r.motivo, r.nota, r.error].filter(Boolean).map(esc).join(" · ");
+    const dif = tipo === "conteo" && r.diferencia != null && S.admin ? ` · Fudo ${r.diferencia > 0 ? "tenía " + fmtCant(r.diferencia, it ? it.unidad : "") + " menos" : r.diferencia < 0 ? "tenía " + fmtCant(-r.diferencia, it ? it.unidad : "") + " más" : "calza"}` : "";
+    const val = S.admin && r.valor != null && tipo !== "produccion" ? ` · ${clp(Math.abs(r.valor))}` : "";
+    return `<div class="row"><span><span class="name">${esc(it ? it.nombre : r.item)}</span> · ${fmtCant(Number(r.cantidad), it ? it.unidad : "")}
+      <br><span class="meta">${dia(r.momento)} ${hora(r.momento)}${quien ? " · " + esc(quien) : ""}${extra ? " · " + extra : ""}${dif}${val}</span></span>
+      <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`;
+  }).join("");
+  const vacioConteo = tipo === "conteo" && !lista.length ? `<div class="empty">Aún no hay insumos críticos. ${S.admin ? "Márcalos en Resumen del mes." : "El administrador debe marcarlos."}</div>` : "";
+  cv.innerHTML = `<div class="${S.admin ? "grid2" : "stack"}">
+    <form class="box" id="fMov"><h2>${TXT[0]}</h2><p class="small muted">${TXT[1]}</p>${vacioConteo}
+      <div class="fields">
+        <div class="field full"><label for="mv-item">${TXT[2]}</label><input id="mv-item" list="mv-lista" required autocomplete="off" placeholder="Escribe para buscar…"><datalist id="mv-lista">${lista.map(it => `<option value="${esc(etiqueta(it))}"></option>`).join("")}</datalist></div>
+        <div class="field"><label for="mv-cant">${TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="Ej: 2,5"></div>
+        ${tipo === "merma" ? `<div class="field"><label for="mv-motivo">Motivo</label><select id="mv-motivo" required><option value="">Elige…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join("")}</select></div>` : ""}
+        <div class="field full"><label for="mv-nota">Nota (opcional)</label><input id="mv-nota" placeholder="${tipo === "produccion" ? "Ej: rindió menos, faltó crema…" : tipo === "merma" ? "Ej: mesa 7, se quemó en el horno" : "Ej: botella abierta a la mitad"}"></div>
+      </div>
+      <div class="small muted" id="mv-info"></div>
+      <div class="actions"><button class="btn btn-gold" id="mv-btn">Registrar</button></div><div class="status" id="mv-status"></div>
+    </form>
+    <div class="box"><h2>${S.admin ? "Últimos 14 días" : "Lo que registraste"}</h2>${filas || `<div class="empty">Sin registros todavía.</div>`}</div></div>`;
+  const info = () => {
+    const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant"); const k = isFinite(c) && c > 0 ? c : 1;
+    $("mv-uni").textContent = it ? "(" + it.unidad + ")" : "";
+    if (!it || tipo === "conteo") return $("mv-info").textContent = "";
+    if (tipo === "merma" && it.tipo === "insumo") return $("mv-info").textContent = "";
+    const pre = tipo === "produccion" ? "Se descontará: " : "Se descontarán sus ingredientes: ";
+    $("mv-info").innerHTML = pre + it.receta.map(r => esc(r.nombre) + " " + fmtCant(k * r.cantidad, r.unidad)).join(" · ") + (k === c ? "" : " (por 1 " + it.unidad + ")");
+  };
+  $("mv-item").oninput = info; $("mv-cant").oninput = info;
+  $("fMov").onsubmit = async e => {
+    e.preventDefault();
+    const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant");
+    if (!it) return say("mv-status", "Elige una opción de la lista.", true);
+    if (!(c > 0) && !(tipo === "conteo" && c === 0)) return say("mv-status", "Escribe una cantidad válida.", true);
+    $("mv-btn").disabled = true;
+    try {
+      await q(sb.from("movimientos_stock").insert({ tipo, item: it.clave, cantidad: c, motivo: tipo === "merma" ? $("mv-motivo").value : null,
+        nota: $("mv-nota").value.trim() || null, trabajador_id: S.yo?.id || null }));
+      toast("Registrado. Se carga en Fudo en unos minutos."); cocinaForm(tipo);
+    } catch (err) { say("mv-status", "No se pudo registrar: " + err.message, true); $("mv-btn").disabled = false; }
+  };
+  cv.querySelectorAll("[data-anular]").forEach(b => b.onclick = async () => {
+    if (!confirm("¿Anular este registro? No se cargará en Fudo.")) return;
+    try { await q(sb.from("movimientos_stock").update({ estado: "anulado" }).eq("id", b.dataset.anular)); toast("Registro anulado"); cocinaForm(tipo); }
+    catch (err) { toast("No se pudo anular: " + err.message); }
+  });
+}
+
+async function cocinaResumen(){
+  const cv = $("c-vista");
+  const [y, m] = C.mes.split("-").map(Number);
+  const ini = new Date(y, m - 1, 1), fin = new Date(y, m, 1);
+  let regs;
+  try { regs = await q(sb.from("movimientos_stock").select("*").gte("momento", ini.toISOString()).lt("momento", fin.toISOString()).neq("estado", "anulado").limit(5000)); }
+  catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
+  if (C.sub !== "resumen" || !$("c-vista")) return;
+  const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
+  const ok = regs.filter(r => r.estado === "aplicado");
+  const mermas = ok.filter(r => r.tipo === "merma"), conteos = ok.filter(r => r.tipo === "conteo");
+  const suma = (arr, f) => arr.reduce((s, r) => s + (Number(f(r)) || 0), 0);
+  const agrupar = (arr, k) => Object.entries(arr.reduce((o, r) => { const c = k(r); o[c] = (o[c] || 0) + (Number(r.valor) || 0); return o; }, {})).sort((a, b) => b[1] - a[1]);
+  const totalMerma = suma(mermas, r => r.valor);
+  const difConteo = suma(conteos, r => r.valor);
+  const errores = regs.filter(r => r.estado === "error"), pend = regs.filter(r => r.estado === "pendiente");
+  const tabla = (filas, cab) => filas.length ? `<div class="tablewrap"><table><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody></table></div>` : `<div class="empty">Sin datos este mes.</div>`;
+  const criticos = C.items.filter(it => it.critico);
+  const insumos = C.items.filter(it => it.tipo === "insumo" && !it.critico);
+  cv.innerHTML = `<div class="stack">
+    <div class="box"><div class="field" style="max-width:220px"><label for="c-mes">Mes</label><input id="c-mes" type="month" value="${C.mes}"></div>
+      <div class="kpis" style="margin-top:14px">
+        <div><b>${clp(totalMerma)}</b><span>Merma al costo</span></div>
+        <div><b>${mermas.length}</b><span>Registros de merma</span></div>
+        <div><b>${ok.filter(r => r.tipo === "produccion").length}</b><span>Tandas producidas</span></div>
+        <div><b>${clp(-difConteo)}</b><span>Faltante en conteos</span></div>
+        <div><b>${pend.length} / ${errores.length}</b><span>Pendientes / errores</span></div></div>
+      <p class="small muted" style="margin-top:8px">Valores al costo bruto de Fudo (última compra). Faltante en conteos: lo que Fudo dice que hay y no estaba; negativo si sobraba.</p></div>
+    <div class="grid2">
+      <div class="box"><h2>Merma por motivo</h2>${tabla(agrupar(mermas, r => r.motivo || "Sin motivo").map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${clp(v)}</td></tr>`), ["Motivo", "$"])}</div>
+      <div class="box"><h2>Lo que más se bota</h2>${tabla(agrupar(mermas, r => porClave[r.item]?.nombre || r.item).slice(0, 12).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${clp(v)}</td></tr>`), ["Insumo o plato", "$"])}</div>
+    </div>
+    <div class="box"><h2>Conteos del mes</h2>${tabla(conteos.sort((a, b) => b.momento.localeCompare(a.momento)).map(r => { const it = porClave[r.item] || {}; return `<tr><td>${dia(r.momento)}</td><td>${esc(it.nombre || r.item)}</td><td class="num">${fmtCant(Number(r.cantidad), it.unidad || "")}</td><td class="num">${r.detalle ? fmtCant(r.detalle.stock_fudo, it.unidad || "") : "—"}</td><td class="num">${clp(r.valor || 0)}</td></tr>`; }), ["Día", "Insumo", "Contado", "En Fudo", "Diferencia $"])}</div>
+    ${errores.length ? `<div class="box"><h2>Con error</h2>${errores.map(r => `<div class="row"><span>${TIPO_MOV[r.tipo]} · ${esc(porClave[r.item]?.nombre || r.item)} · ${dia(r.momento)}<br><span class="meta">${esc(r.error || "")}</span></span></div>`).join("")}</div>` : ""}
+    <div class="box"><h2>Insumos críticos (conteo semanal)</h2>
+      <p class="small muted">Elige 5 a 10 insumos caros o que se pierden fácil. Aparecen en la pestaña Conteo.</p>
+      <div>${criticos.map(it => `<span class="pill" style="margin:0 6px 6px 0">${esc(it.nombre)} <button class="linkbtn" data-quitar="${it.clave}">✕</button></span>`).join("") || `<div class="empty">Ninguno todavía.</div>`}</div>
+      <div class="fields" style="margin-top:10px"><div class="field full"><label for="c-crit">Agregar</label><input id="c-crit" list="c-crit-lista" autocomplete="off" placeholder="Escribe para buscar…"><datalist id="c-crit-lista">${insumos.map(it => `<option value="${esc(etiqueta(it))}"></option>`).join("")}</datalist></div></div>
+      <div class="actions"><button class="btn" id="c-crit-btn">Agregar a críticos</button></div></div>
+  </div>`;
+  $("c-mes").onchange = e => { if (e.target.value) { C.mes = e.target.value; cocinaResumen(); } };
+  const marcar = async (clave, critico) => {
+    try { await q(sb.from("stock_items").update({ critico }).eq("clave", clave)); const it = C.items.find(i => i.clave === clave); if (it) it.critico = critico; cocinaResumen(); }
+    catch (err) { toast("No se pudo guardar: " + err.message); }
+  };
+  $("c-crit-btn").onclick = () => { const it = insumos.find(i => etiqueta(i) === $("c-crit").value); if (it) marcar(it.clave, true); else toast("Elige un insumo de la lista"); };
+  cv.querySelectorAll("[data-quitar]").forEach(b => b.onclick = () => marcar(b.dataset.quitar, false));
+}
 
 /* ======================= INDICADORES (solo administradores) ======================= */
 VISTAS.indicadores = () => IND.vista();
