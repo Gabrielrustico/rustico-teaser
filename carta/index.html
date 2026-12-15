@@ -163,7 +163,7 @@ function row(n, p, tag){
   return `<div class="row"><h3>${esc(n)}${tag?String(tag).split(",").map(t => `<span class="tag">${esc(t.trim())}</span>`).join(""):""}</h3><span class="lead"></span><span class="price">${clp(p)}</span></div>`;
 }
 function item([n, p, d, img, tag]){
-  return `<div class="item${img ? "" : " noimg"}">${img ? `<div class="ph"><img src="${esc(fotoSrc(img))}" alt="" loading="lazy"></div>` : ""}
+  return `<div class="item${img ? "" : " noimg"}">${img ? `<div class="ph"><img src="${esc(fotoSrc(img))}" alt="" loading="lazy" onerror="const it=this.closest('.item');this.parentNode.remove();it&&it.classList.add('noimg')"></div>` : ""}
     <div>${row(n, p, tag)}${SABOR[n] ? `<p class="sabor">${esc(SABOR[n])}</p>` : ""}${d ? `<p class="desc">${esc(d)}</p>` : ""}</div></div>`;
 }
 function fav([n, p, d, img, tag]){
