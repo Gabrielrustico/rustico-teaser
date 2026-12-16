@@ -90,7 +90,7 @@
    "category": "Agregados",
    "name": "Agregado brisket",
    "pos": 19300000,
-   "price": 6900,
+   "price": 7900,
    "qr": true
   },
   "agregadoburrata": {
@@ -99,7 +99,7 @@
    "category": "Agregados",
    "name": "Agregado burrata",
    "pos": 18500000,
-   "price": 4900,
+   "price": 6000,
    "qr": false
   },
   "agregadomayo": {
@@ -2105,14 +2105,14 @@
    "price": 2000,
    "qr": false
   },
-  "heladosoft": {
+  "heladosoftcontopping": {
    "active": true,
    "catPos": 700000,
    "category": "Postres",
-   "desc": "Helado soft en vaso. Elige sabor (vainilla, chocolate o mixto), topping (Chubi, Oreo, MyM o Sahne Nuss) y salsa (chocolate, caramelo o frambuesa).",
-   "name": "Helado soft",
+   "desc": "Helado soft en vaso con topping a elección (Chubi, Oreo, MyM o Sahne Nuss) y salsa (chocolate, caramelo o frambuesa). Sabor vainilla, chocolate o mixto.",
+   "name": "Helado soft con topping",
    "pos": 7300000,
-   "price": 2490,
+   "price": 3490,
    "qr": false
   },
   "heladosoftmym": {
@@ -4942,5 +4942,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-15T19:44:14+00:00"
+ "updated": "2026-12-16T04:46:35+00:00"
 }
