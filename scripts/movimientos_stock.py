@@ -7,6 +7,10 @@
    - merma: descuenta el insumo, o los ingredientes de la receta si es un plato o trago.
    - conteo: no cambia Fudo; guarda la diferencia contra el stock de Fudo y su valor.
    Luego lo marca `aplicado` (o `error`) y guarda el valor en $ al costo de Fudo.
+3. Guarda en `stock_items` el stock actual de Fudo (para "Disponible hoy", "Mise en place" y "Compras")
+   y, una vez al día (primera corrida desde las 5:00), el stock de inicio de la jornada y el consumo
+   promedio por día de la semana de las últimas 8 semanas (scripts/proyeccion_cocina.py).
+   PLAN=1 fuerza recalcular la proyección.
 
 La API de Fudo no tiene "producción" ni "merma": se hace ajustando el stock de cada ingrediente.
 Variables de entorno (secretos del repositorio): FUDO_API_KEY, FUDO_API_SECRET, SUPABASE_SERVICE_ROLE_KEY.
@@ -19,6 +23,8 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+
+import proyeccion_cocina as proy
 
 AUTH_URL = "https://auth.fu.do/api"
 API = "https://api.fu.do/v1alpha1"
@@ -65,6 +71,13 @@ def fetch_all(path, token):
         page += 1
 
 
+def num(x):
+    try:
+        return round(float(x), 4) if x is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
 def stock_actual(token, ing_id):
     d = http_json(f"{API}/ingredients/{ing_id}", token=token)["data"]["attributes"]
     return float(d.get("stock") or 0)
@@ -89,7 +102,9 @@ def main():
     ings = como_dict(http_json(f"{LEGACY}/ingredients", token=token))
     prods = como_dict(http_json(f"{LEGACY}/products", token=token))
     cat_ing = {int(c["id"]): c["attributes"]["name"] for c in fetch_all("/ingredient-categories", token)}
-    cat_prod = {int(c["id"]): c["attributes"]["name"] for c in fetch_all("/product-categories", token)}
+    cats_p = fetch_all("/product-categories", token)
+    cat_prod = {int(c["id"]): c["attributes"]["name"] for c in cats_p}
+    cat_oculta = {int(c["id"]) for c in cats_p if c["attributes"].get("enableQrMenu") is False}
 
     memo = {}
 
@@ -119,20 +134,46 @@ def main():
     for i, x in ings.items():
         filas.append({"clave": f"i{i}", "tipo": "insumo", "fudo_id": i, "nombre": x["name"].strip(),
                       "unidad": UNIDADES.get(x.get("unitId"), "unid"), "categoria": cat_ing.get(x.get("ingredientCategoryId")),
-                      "receta": receta(x.get("ingredientProportions"), "subingredientId"), "activo": True, "actualizado": ahora})
+                      "receta": receta(x.get("ingredientProportions"), "subingredientId"), "activo": True, "actualizado": ahora,
+                      "stock": num(x.get("stock")), "minimo_fudo": num(x.get("minStock")), "en_carta": False})
     for i, p in prods.items():
-        if not p.get("active") or not p.get("proportions") or p.get("sellAlone") is False:
+        propio = p.get("stockControl") and p.get("stock") is not None  # latas y botellas con stock propio
+        if not p.get("active") or p.get("sellAlone") is False or not (p.get("proportions") or propio):
             continue
+        cat = cat_prod.get(p.get("productCategoryId")) or ""
         filas.append({"clave": f"p{i}", "tipo": "producto", "fudo_id": i, "nombre": p["name"].strip(),
-                      "unidad": "unid", "categoria": cat_prod.get(p.get("productCategoryId")),
-                      "receta": receta(p.get("proportions"), "ingredientId"), "activo": True, "actualizado": ahora})
+                      "unidad": "unid", "categoria": cat,
+                      "receta": receta(p.get("proportions"), "ingredientId"), "activo": True, "actualizado": ahora,
+                      "stock": num(p.get("stock")) if propio else None, "minimo_fudo": num(p.get("minStock")) if propio else None,
+                      "en_carta": p.get("enableQrMenu") is not False and p.get("productCategoryId") not in cat_oculta
+                      and "uber" not in cat.lower()})
     print(f"Catálogo: {sum(f['tipo'] == 'insumo' for f in filas)} insumos, {sum(f['tipo'] == 'producto' for f in filas)} productos con receta")
     items = {f["clave"]: f for f in filas}
+
+    # Una vez por jornada: consumo promedio por día de la semana y stock de inicio del día.
+    hoy = proy.jornada(datetime.now(timezone.utc))
+    prev = [] if probar else (supa(clave, "cocina_proyeccion?id=eq.1&select=jornada") or [])
+    if os.environ.get("PLAN") == "1" or not prev or prev[0].get("jornada") != hoy.isoformat():
+        try:
+            cons_ing, cons_prod, factores, n = proy.calcular(token, ings, prods, bruto, hoy)
+            for f in filas:
+                f["consumo"] = (cons_ing if f["tipo"] == "insumo" else cons_prod).get(f["fudo_id"])
+                f["stock_inicio"] = f["stock"]
+            proyeccion = {"id": 1, "jornada": hoy.isoformat(), "factores": factores, "dias": n, "calculado": ahora}
+            print(f"Proyección: {n} días con ventas")
+        except urllib.error.HTTPError as e:
+            proyeccion = None
+            print(f"Proyección: Fudo respondió {e.code}; se intenta en la próxima corrida")
+    else:
+        proyeccion = None
     if not probar:
         supa(clave, "stock_items?on_conflict=clave", data=filas, method="POST",
              prefer="resolution=merge-duplicates,return=minimal")
         vivas = ",".join(f'"{c}"' for c in items)
         supa(clave, f"stock_items?clave=not.in.({vivas})", data={"activo": False}, method="PATCH", prefer="return=minimal")
+        if proyeccion:
+            supa(clave, "cocina_proyeccion?on_conflict=id", data=proyeccion, method="POST",
+                 prefer="resolution=merge-duplicates,return=minimal")
 
     # ---- 2. Movimientos pendientes ----
     pend = supa(clave, "movimientos_stock?estado=eq.pendiente&order=id&limit=300&select=id,tipo,item,cantidad")
@@ -157,6 +198,9 @@ def main():
             movs = [(it["fudo_id"], cant)] + [(r["id"], -cant * float(r["cantidad"])) for r in rec]
             valor = cant * costo(it["fudo_id"])
         elif tipo == "merma":
+            if it["tipo"] == "producto" and not rec:
+                marcar({"estado": "error", "error": "Producto sin receta: descuéntalo a mano en Fudo"})
+                continue
             if it["tipo"] == "producto":
                 movs = [(r["id"], -cant * float(r["cantidad"])) for r in rec]
                 valor = sum(-d * costo(i) for i, d in movs)

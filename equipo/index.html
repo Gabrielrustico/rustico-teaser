@@ -653,7 +653,7 @@ const fmtCant = (n, u) => (Math.round(n * 1000) / 1000).toLocaleString("es-CL") 
 const ESTADO_MOV = { pendiente: ["Pendiente", "warn"], aplicado: ["En Fudo", ""], error: ["Error", "bad"], anulado: ["Anulado", "off"] };
 const TIPO_MOV = { produccion: "Producción", merma: "Merma", conteo: "Conteo" };
 const MOTIVOS = ["Vencido o en mal estado", "Quemado o mal preparado", "Se cayó o se rompió", "Devuelto por cliente", "Sobró y no se puede guardar", "Otro"];
-const C = { sub: "produccion", items: null, mes: hoyMes() };
+const C = { sub: "disponible", items: null, proy: null, mes: hoyMes(), pre: null };
 const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")" + (it.critico && C.sub === "conteo" ? " · crítico" : "");
 const hoyISO = (mas = 0) => { const d = new Date(); d.setDate(d.getDate() + mas); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const diasHasta = v => Math.round((new Date(v + "T00:00:00") - new Date(hoyISO() + "T00:00:00")) / 86400000);
@@ -679,14 +679,15 @@ VISTAS.cocina = async () => {
   const v = $("vista");
   if (!C.items) {
     v.innerHTML = `<div class="loading">Cargando…</div>`;
-    try { C.items = await q(sb.from("stock_items").select("*").eq("activo", true).order("nombre").limit(2000)); }
+    try { C.items = await q(sb.from("stock_items").select("*").eq("activo", true).order("nombre").limit(2000));
+      C.proy = (await q(sb.from("cocina_proyeccion").select("*").limit(1)))[0] || null; }
     catch (err) { v.innerHTML = `<div class="box">Esta sección aún no está activada (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-15-movimientos-stock.sql.</div>`; return; }
   }
   if (S.tab !== "cocina") return;
-  const subs = [["produccion", "Producción"], ["vencimientos", "Vencimientos"], ["merma", "Merma"], ["conteo", "Conteo"]].concat(S.admin ? [["resumen", "Resumen del mes"]] : []);
+  const subs = [["disponible", "Disponible hoy"], ["mise", "Mise en place"], ["produccion", "Producción"], ["vencimientos", "Vencimientos"], ["merma", "Merma"], ["conteo", "Conteo"], ["compras", "Compras"]].concat(S.admin ? [["resumen", "Resumen del mes"]] : []);
   v.innerHTML = `<nav class="tabs" id="c-subs" style="margin-top:0">${subs.map(([k, n]) => `<button data-sub="${k}" ${k === C.sub ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav><div id="c-vista"></div>`;
   $("c-subs").onclick = e => { const k = e.target.dataset.sub; if (k) { C.sub = k; VISTAS.cocina(); } };
-  C.sub === "resumen" ? cocinaResumen() : C.sub === "vencimientos" ? cocinaVencimientos() : cocinaForm(C.sub);
+  ({ resumen: cocinaResumen, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
 };
 
 async function cocinaForm(tipo){
@@ -741,6 +742,8 @@ async function cocinaForm(tipo){
     $("mv-info").innerHTML = pre + it.receta.map(r => esc(r.nombre) + " " + fmtCant(k * r.cantidad, r.unidad)).join(" · ") + (k === c ? "" : " (por 1 " + it.unidad + ")");
   };
   buscador("mv-item", lista, info); $("mv-item").addEventListener("input", info); $("mv-cant").oninput = info;
+  if (C.pre && tipo === "produccion") { const it = lista.find(i => i.clave === C.pre.item);
+    if (it) { $("mv-item").value = etiqueta(it); $("mv-cant").value = String(C.pre.cant).replace(".", ","); info(); $("mv-cant").focus(); } C.pre = null; }
   $("fMov").onsubmit = async e => {
     e.preventDefault();
     const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant");
@@ -848,6 +851,148 @@ async function cocinaResumen(){
   };
   $("c-crit-btn").onclick = () => { const it = insumos.find(i => etiqueta(i) === $("c-crit").value); if (it) marcar(it.clave, true); else toast("Elige un insumo de la lista"); };
   cv.querySelectorAll("[data-quitar]").forEach(b => b.onclick = () => marcar(b.dataset.quitar, false));
+}
+
+/* ---- Disponible hoy, Mise en place y Compras ----
+   Se calculan en el navegador con lo que la acción guarda en stock_items: stock de Fudo, stock al iniciar
+   la jornada y consumo promedio por día de la semana (8 semanas), más el factor por parte del mes. */
+const DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+const jor = (mas = 0) => { const d = new Date(Date.now() - 5 * 3600e3); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + mas); return d; };  // la jornada parte a las 5:00
+const dowJ = d => (d.getDay() + 6) % 7;
+const tramoJ = d => d.getDate() <= 7 ? 0 : d.getDate() <= 14 ? 1 : d.getDate() <= 21 ? 2 : 3;
+const factorJ = d => Number(C.proy?.factores?.[tramoJ(d)]) || 1;
+const dem = (it, mas = 0) => { const d = jor(mas); return it.consumo ? (Number(it.consumo[dowJ(d)]) || 0) * factorJ(d) : 0; };
+const arriba = (n, u) => u === "unid" ? Math.ceil(n - 1e-9) : Math.ceil(n * 10 - 1e-9) / 10;
+const inicioJornada = () => { const d = jor(); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 5).toISOString(); };
+const avisoStock = () => {
+  const negs = C.items.filter(i => i.tipo === "insumo" && Number(i.stock) < 0).length;
+  const act = C.items.reduce((m, i) => i.actualizado > m ? i.actualizado : m, "");
+  return `<p class="small muted">${act ? `Stock de Fudo actualizado ${dia(act)} ${hora(act)}.` : ""}
+    ${negs ? ` <b>En prueba:</b> ${negs} insumos tienen stock negativo en Fudo. Hasta registrar la producción y hacer el inventario inicial, estos números no son exactos.` : ""}</p>`;
+};
+
+async function cocinaDisponible(){
+  const cv = $("c-vista");
+  const ins = Object.fromEntries(C.items.filter(i => i.tipo === "insumo").map(i => [i.fudo_id, i]));
+  const res = C.items.filter(i => i.tipo === "producto" && i.en_carta).map(p => {
+    let porc = null, lim = null;
+    if (p.receta.length) {
+      for (const r of p.receta) { const x = ins[r.id]; if (!x || x.stock == null || !(r.cantidad > 0)) continue;
+        const n = Math.max(0, Number(x.stock)) / r.cantidad; if (porc === null || n < porc) { porc = n; lim = x; } }
+    } else if (p.stock != null) porc = Math.max(0, Number(p.stock));
+    if (porc === null) return null;
+    porc = Math.floor(porc + 1e-9);
+    const venta = dem(p);
+    return { p, porc, lim, venta, est: porc < 1 ? "agotado" : porc < Math.max(3, Math.ceil(venta)) ? "pocas" : "ok" };
+  }).filter(Boolean).sort((a, b) => a.porc - b.porc);
+  const ag = res.filter(r => r.est === "agotado"), po = res.filter(r => r.est === "pocas"), ok = res.filter(r => r.est === "ok");
+  const porCat = ok.reduce((o, r) => { (o[r.p.categoria || "Otros"] ||= []).push(r); return o; }, {});
+  const hoyN = DIAS[dowJ(jor())];
+  cv.innerHTML = `<div class="stack">
+    <p class="small muted">Lo que se puede vender hoy según el stock de Fudo. Las porciones salen del insumo que se acaba primero. "Quedan pocas" = alcanza para menos de lo que se vende un ${hoyN} normal.</p>
+    ${avisoStock()}
+    <div class="kpis"><div><b>${ag.length}</b><span>Agotados</span></div><div><b>${po.length}</b><span>Quedan pocas</span></div><div><b>${ok.length}</b><span>Disponibles</span></div></div>
+    <div class="box"><h2>🔴 Agotado: no ofrecer</h2>${ag.map(r => `<div class="row"><span><span class="name">${esc(r.p.nombre)}</span>
+      <br><span class="meta">${r.lim ? "Falta " + esc(r.lim.nombre) : "Sin stock"}</span></span><span class="pill bad">Agotado</span></div>`).join("") || `<div class="empty">Nada agotado.</div>`}</div>
+    <div class="box"><h2>🟡 Quedan pocas</h2>${po.map(r => `<div class="row"><span><span class="name">${esc(r.p.nombre)}</span>
+      <br><span class="meta">${r.lim ? "Limita: " + esc(r.lim.nombre) + " · " : ""}un ${hoyN} se venden ~${Math.round(r.venta)}</span></span><span class="pill warn">Quedan ${r.porc}</span></div>`).join("") || `<div class="empty">Nada por acabarse.</div>`}</div>
+    <div class="box"><h2>🟢 Disponible</h2>${Object.entries(porCat).sort().map(([cat, rs]) => `<details><summary>${esc(cat)} (${rs.length})</summary>
+      ${rs.sort((a, b) => a.p.nombre.localeCompare(b.p.nombre)).map(r => `<div class="row"><span>${esc(r.p.nombre)}</span><span class="meta">${r.porc > 99 ? "+99" : r.porc}</span></div>`).join("")}</details>`).join("") || `<div class="empty">Sin datos todavía.</div>`}</div>
+  </div>`;
+}
+
+async function cocinaMise(){
+  const cv = $("c-vista");
+  let hechos = [];
+  try { hechos = await q(sb.from("movimientos_stock").select("*").eq("tipo", "produccion").gte("momento", inicioJornada()).neq("estado", "anulado").limit(500)); }
+  catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
+  if (C.sub !== "mise" || !$("c-vista")) return;
+  const elab = C.items.filter(i => i.tipo === "insumo" && i.receta.length);
+  const lineas = elab.filter(i => i.planificar && i.consumo && i.consumo.some(x => x > 0)).map(it => {
+    const a = it.anticipacion_dias ?? 0, c = it.cobertura_dias ?? 1, seg = Number(it.seguridad_pct ?? 20);
+    const usos = Array.from({ length: a + c }, (_, k) => dem(it, k));
+    const nec = usos.reduce((s, x) => s + x, 0) * (1 + seg / 100);
+    const base = Math.max(0, Number(it.stock_inicio ?? it.stock ?? 0));
+    const hecho = hechos.filter(h => h.item === it.clave).reduce((s, h) => s + Number(h.cantidad), 0);
+    const falta = nec - base;
+    const t = Number(it.tanda) || 0;
+    // Menos de 50 g o 50 ml (o media unidad) no vale una producción.
+    const sug = falta >= (it.unidad === "unid" ? 0.5 : 0.05) ? (t ? Math.ceil(falta / t - 1e-9) * t : arriba(falta, it.unidad)) : 0;
+    return { it, a, c, usos, nec, base, hecho, sug, rest: Math.max(0, sug - hecho), tandas: t ? Math.round(sug / t) : 0 };
+  });
+  const por = lineas.filter(l => l.rest > 1e-6).sort((x, y) => (y.a - x.a) || x.it.nombre.localeCompare(y.it.nombre));
+  const listo = lineas.filter(l => l.sug > 0 && l.rest <= 1e-6), nada = lineas.filter(l => l.sug === 0);
+  const hoy = jor(), u = it => it.unidad;
+  const para = l => l.a ? `para ${l.a === 1 ? "mañana" : "dentro de " + l.a + " días"} (${DIAS[dowJ(jor(l.a))]})` : "para hoy";
+  const fila = (l, tipo) => `<div class="row"><span><span class="name">${esc(l.it.nombre)}</span>${l.a ? ` <span class="pill">Hacer hoy ${para(l)}</span>` : ""}
+      <br><span class="meta">Se usan ~${fmtCant(Math.round(l.usos.reduce((s, x) => s + x, 0) * 100) / 100, u(l.it))} ${l.a + l.c > 1 ? `entre hoy y ${DIAS[dowJ(jor(l.a + l.c - 1))]}` : "hoy"} · había ${fmtCant(Math.round(l.base * 100) / 100, u(l.it))} al abrir${l.hecho ? ` · ya se hizo ${fmtCant(l.hecho, u(l.it))}` : ""}</span></span>
+      <span style="text-align:right">${tipo === "por" ? `<b>Hacer ${fmtCant(l.rest, u(l.it))}</b>${l.tandas ? `<br><span class="meta">${l.tandas} tanda${l.tandas > 1 ? "s" : ""} de ${fmtCant(Number(l.it.tanda), u(l.it))}</span>` : ""}
+        <br><button class="linkbtn" data-reg="${l.it.clave}" data-cant="${l.rest}">Registrar producción</button>` : tipo === "listo" ? `<span class="pill">✓ Hecho</span>` : `<span class="meta">Alcanza</span>`}</span></div>`;
+  const f = factorJ(hoy);
+  cv.innerHTML = `<div class="stack">
+    <p class="small muted">Lo que hay que producir hoy, ${DIAS[dowJ(hoy)]} ${hoy.getDate()}. Sale de lo que se vende un ${DIAS[dowJ(hoy)]} (promedio de las últimas 8 semanas${Math.round((f - 1) * 100) ? `, ${f > 1 ? "+" : ""}${Math.round((f - 1) * 100)}% por la parte del mes` : ""}), más un margen de seguridad, menos lo que había al abrir. Al registrar la producción, la línea pasa a "Hecho".</p>
+    ${avisoStock()}
+    <div class="box"><h2>Por hacer hoy</h2>${por.map(l => fila(l, "por")).join("") || `<div class="empty">Nada pendiente. 👌</div>`}</div>
+    ${listo.length ? `<div class="box"><h2>Hecho hoy</h2>${listo.map(l => fila(l, "listo")).join("")}</div>` : ""}
+    ${nada.length ? `<div class="box"><details><summary>Alcanza con lo que hay (${nada.length})</summary>${nada.map(l => fila(l, "nada")).join("")}</details></div>` : ""}
+    ${S.admin ? `<div class="box"><h2>Parámetros por preparación</h2>
+      <p class="small muted"><b>Anticipación</b>: días antes que hay que hacerla (tiramisú 1). <b>Cubre</b>: cuántos días de venta se producen de una vez. <b>Seguridad</b>: % extra sobre lo proyectado. <b>Tanda</b>: lo que rinde una tanda (se redondea a tandas completas; vacío = cantidad exacta). Se guarda al cambiar cada valor.</p>
+      <div class="tablewrap"><table><thead><tr><th>Preparación</th><th>Planificar</th><th>Anticipación (días)</th><th>Cubre (días)</th><th>Seguridad %</th><th>Tanda</th></tr></thead><tbody>
+      ${elab.map(it => `<tr data-k="${it.clave}"><td>${esc(it.nombre)} <span class="meta">(${it.unidad})</span></td><td><input type="checkbox" data-p="planificar" ${it.planificar ? "checked" : ""}></td>
+        <td><input data-p="anticipacion_dias" inputmode="numeric" style="width:60px" value="${it.anticipacion_dias ?? 0}"></td><td><input data-p="cobertura_dias" inputmode="numeric" style="width:60px" value="${it.cobertura_dias ?? 1}"></td>
+        <td><input data-p="seguridad_pct" inputmode="numeric" style="width:60px" value="${it.seguridad_pct ?? 20}"></td><td><input data-p="tanda" inputmode="decimal" style="width:70px" value="${it.tanda != null ? String(it.tanda).replace(".", ",") : ""}"></td></tr>`).join("")}
+      </tbody></table></div></div>` : ""}
+  </div>`;
+  cv.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { C.pre = { item: b.dataset.reg, cant: arriba(Number(b.dataset.cant), C.items.find(i => i.clave === b.dataset.reg)?.unidad) }; C.sub = "produccion"; VISTAS.cocina(); });
+  cv.querySelectorAll("[data-p]").forEach(inp => inp.onchange = () => guardarParam(inp, cocinaMise));
+}
+
+async function guardarParam(inp, luego){
+  const clave = inp.closest("[data-k]").dataset.k, campo = inp.dataset.p;
+  let v = inp.type === "checkbox" ? inp.checked : inp.value.trim().replace(",", ".");
+  if (inp.type !== "checkbox") { v = v === "" ? null : Number(v); if (v !== null && !(v >= 0)) return toast("Valor no válido");
+    if (v === null && ["anticipacion_dias", "cobertura_dias", "seguridad_pct", "dias_compra"].includes(campo)) return toast("Este valor no puede quedar vacío"); }
+  try { await q(sb.from("stock_items").update({ [campo]: v }).eq("clave", clave)); const it = C.items.find(i => i.clave === clave); if (it) it[campo] = v; toast("Guardado"); luego(); }
+  catch (err) { toast("No se pudo guardar: " + err.message); }
+}
+
+async function cocinaCompras(){
+  const cv = $("c-vista");
+  const cand = C.items.filter(i => !i.receta.length && i.stock != null && (i.tipo === "insumo" || i.tipo === "producto"));
+  const minimoDe = i => i.minimo ?? i.minimo_fudo ?? (dem(i, 0) + dem(i, 1) || null);
+  const lista = cand.map(i => {
+    const min = minimoDe(i); if (min == null) return null;
+    const st = Number(i.stock);
+    if (st >= min) return null;
+    const uso = Array.from({ length: i.dias_compra ?? 4 }, (_, k) => dem(i, k)).reduce((s, x) => s + x, 0);
+    return { i, min, st, cant: arriba(uso + min - Math.max(0, st), i.unidad) };
+  }).filter(Boolean);
+  const porCat = lista.reduce((o, r) => { (o[r.i.categoria || "Otros"] ||= []).push(r); return o; }, {});
+  const cats = Object.keys(porCat).sort();
+  cv.innerHTML = `<div class="stack">
+    <p class="small muted">Lo que está bajo el stock mínimo y cuánto comprar para cubrir los próximos días de venta y volver al mínimo. El mínimo es el que se fija aquí, o el de Fudo, o si no hay ninguno, 2 días de consumo.</p>
+    ${avisoStock()}
+    <div class="box"><h2>Lista de compras (${lista.length})</h2>
+      ${cats.map(c => `<h3 style="margin:14px 0 4px">${esc(c)}</h3>${porCat[c].sort((a, b) => a.i.nombre.localeCompare(b.i.nombre)).map(r => `<div class="row"><span><span class="name">${esc(r.i.nombre)}</span>
+        <br><span class="meta">Hay ${fmtCant(Math.round(Math.max(0, r.st) * 100) / 100, r.i.unidad)}${r.st < 0 ? " (Fudo marca negativo)" : ""} · mínimo ${fmtCant(arriba(r.min, r.i.unidad), r.i.unidad)}</span></span><b>${fmtCant(r.cant, r.i.unidad)}</b></div>`).join("")}`).join("") || `<div class="empty">Nada bajo el mínimo.</div>`}
+      ${lista.length ? `<div class="actions"><button class="btn" id="cp-copiar">Copiar lista</button></div>` : ""}</div>
+    ${S.admin ? `<div class="box"><h2>Ajustar mínimo de un insumo</h2>
+      <p class="small muted"><b>Mínimo</b>: lo que nunca debería faltar (vacío = el de Fudo o 2 días de consumo). <b>Comprar para</b>: días de venta que cubre cada compra.</p>
+      <div class="fields"><div class="field full"><label for="cp-item">Insumo</label><input id="cp-item" autocomplete="off" placeholder="Escribe para buscar…"></div></div>
+      <div id="cp-par"></div></div>` : ""}
+  </div>`;
+  $("cp-copiar") && ($("cp-copiar").onclick = async () => {
+    const txt = "Compras Rusti-Co " + new Date().toLocaleDateString("es-CL") + "\n" + cats.map(c => "\n" + c + "\n" + porCat[c].map(r => "- " + r.i.nombre + ": " + fmtCant(r.cant, r.i.unidad)).join("\n")).join("\n");
+    try { await navigator.clipboard.writeText(txt); toast("Lista copiada: pégala en WhatsApp"); } catch { toast("No se pudo copiar"); }
+  });
+  if (S.admin) buscador("cp-item", cand, () => {
+    const it = cand.find(i => etiqueta(i) === $("cp-item").value); if (!it) return;
+    $("cp-par").innerHTML = `<div class="fields" data-k="${it.clave}">
+      <div class="field"><label>Mínimo (${it.unidad})</label><input data-p="minimo" inputmode="decimal" value="${it.minimo != null ? String(it.minimo).replace(".", ",") : ""}" placeholder="${it.minimo_fudo != null ? "Fudo: " + String(it.minimo_fudo).replace(".", ",") : "2 días de consumo"}"></div>
+      <div class="field"><label>Comprar para (días)</label><input data-p="dias_compra" inputmode="numeric" value="${it.dias_compra ?? 4}"></div></div>
+      <p class="small muted">Consumo promedio: ${(it.consumo || [0, 0, 0, 0, 0, 0, 0]).map((x, k) => DIAS[k].slice(0, 3) + " " + fmtCant(x, it.unidad)).join(" · ")}</p>`;
+    $("cp-par").querySelectorAll("[data-p]").forEach(inp => inp.onchange = () => guardarParam(inp, cocinaCompras));
+  });
 }
 
 /* ======================= INDICADORES (solo administradores) ======================= */

@@ -109,3 +109,31 @@ drop policy if exists mov_anular on public.movimientos_stock;
 create policy mov_anular on public.movimientos_stock for update to authenticated
   using (estado = 'pendiente' and (es_admin() or trabajador_id = mi_trabajador()))
   with check (estado = 'anulado');
+
+-- ===== Disponible hoy, Mise en place y Compras =====
+-- La acción guarda el stock de Fudo en cada corrida y, una vez por jornada (desde las 5:00), el stock
+-- de inicio del día y el consumo promedio por día de la semana de las últimas 8 semanas.
+-- El administrador ajusta los parámetros de cada elaborado (mise en place) e insumo (compras).
+alter table public.stock_items add column if not exists stock numeric;            -- stock actual en Fudo
+alter table public.stock_items add column if not exists stock_inicio numeric;     -- stock al iniciar la jornada
+alter table public.stock_items add column if not exists minimo_fudo numeric;      -- "stock mínimo" cargado en Fudo
+alter table public.stock_items add column if not exists en_carta boolean not null default false;  -- se muestra en Disponible hoy
+alter table public.stock_items add column if not exists consumo jsonb;            -- [lun..dom] promedio por jornada (bruto)
+alter table public.stock_items add column if not exists planificar boolean not null default true;  -- aparece en Mise en place
+alter table public.stock_items add column if not exists anticipacion_dias integer not null default 0 check (anticipacion_dias between 0 and 14);
+alter table public.stock_items add column if not exists cobertura_dias integer not null default 1 check (cobertura_dias between 1 and 30);
+alter table public.stock_items add column if not exists tanda numeric check (tanda > 0);
+alter table public.stock_items add column if not exists seguridad_pct numeric not null default 20 check (seguridad_pct between 0 and 200);
+alter table public.stock_items add column if not exists minimo numeric check (minimo >= 0);  -- compras: mínimo propio (si no, el de Fudo o 2 días de consumo)
+alter table public.stock_items add column if not exists dias_compra integer not null default 4 check (dias_compra between 1 and 60);
+
+create table if not exists public.cocina_proyeccion (
+  id integer primary key check (id = 1),
+  jornada date,          -- jornada en que se calculó
+  factores jsonb,        -- factor por parte del mes: días 1-7, 8-14, 15-21, 22-fin
+  dias integer,          -- días con ventas usados
+  calculado timestamptz
+);
+alter table public.cocina_proyeccion enable row level security;
+drop policy if exists proy_leer on public.cocina_proyeccion;
+create policy proy_leer on public.cocina_proyeccion for select to authenticated using (true);
