@@ -137,3 +137,8 @@ create table if not exists public.cocina_proyeccion (
 alter table public.cocina_proyeccion enable row level security;
 drop policy if exists proy_leer on public.cocina_proyeccion;
 create policy proy_leer on public.cocina_proyeccion for select to authenticated using (true);
+
+-- Cocina o barra: la acción calcula area_auto (categoría del insumo o área de impresión del producto en Fudo);
+-- el administrador puede fijar otra en "area". 'ambas' aparece en las dos listas.
+alter table public.stock_items add column if not exists area_auto text check (area_auto in ('cocina', 'barra', 'ambas'));
+alter table public.stock_items add column if not exists area text check (area in ('cocina', 'barra', 'ambas'));

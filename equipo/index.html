@@ -683,7 +683,16 @@ const fmtCant = (n, u) => (Math.round(n * 1000) / 1000).toLocaleString("es-CL") 
 const ESTADO_MOV = { pendiente: ["Pendiente", "warn"], aplicado: ["En Fudo", ""], error: ["Error", "bad"], anulado: ["Anulado", "off"] };
 const TIPO_MOV = { produccion: "Producción", merma: "Merma", conteo: "Conteo" };
 const MOTIVOS = ["Vencido o en mal estado", "Quemado o mal preparado", "Se cayó o se rompió", "Devuelto por cliente", "Sobró y no se puede guardar", "Otro"];
-const C = { sub: "disponible", items: null, proy: null, mes: hoyMes(), pre: null };
+const C = { sub: "disponible", items: null, proy: null, mes: hoyMes(), pre: null, area: localStorage.getItem("rc-area") || "" };
+// Cocina o barra: lo calcula la acción (area_auto); el administrador puede fijar otra (area). "ambas" sale en las dos.
+const areaDe = it => it.area || it.area_auto || "cocina";
+const enArea = it => areaDe(it) === C.area || areaDe(it) === "ambas";
+function selectorArea(alCambiar){
+  if (!C.area) C.area = /bar/i.test(S.yo?.cargo || "") ? "barra" : "cocina";
+  setTimeout(() => { const n = $("sel-area"); if (n) n.onclick = e => { const a = e.target.dataset.area; if (!a || a === C.area) return;
+    C.area = a; localStorage.setItem("rc-area", a); alCambiar(); }; });
+  return `<nav class="tabs" id="sel-area" style="margin:0 0 14px">${[["cocina", "Cocina"], ["barra", "Barra"]].map(([k, n]) => `<button type="button" data-area="${k}" ${k === C.area ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav>`;
+}
 const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")" + (it.critico && C.sub === "conteo" ? " · crítico" : "");
 const hoyISO = (mas = 0) => { const d = new Date(); d.setDate(d.getDate() + mas); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const diasHasta = v => Math.round((new Date(v + "T00:00:00") - new Date(hoyISO() + "T00:00:00")) / 86400000);
@@ -721,8 +730,10 @@ VISTAS.cocina = async () => {
 
 async function cocinaForm(tipo){
   const cv = $("c-vista");
+  const conArea = tipo === "produccion" || tipo === "conteo";
+  const sel = conArea ? selectorArea(() => cocinaForm(tipo)) : "";
   const lista = C.items.filter(it => tipo === "produccion" ? (it.tipo === "insumo" && it.receta.length)
-    : tipo === "conteo" ? it.tipo === "insumo" : true);
+    : tipo === "conteo" ? it.tipo === "insumo" : true).filter(it => !conArea || enArea(it));
   if (tipo === "conteo") lista.sort((a, b) => (b.critico - a.critico) || a.nombre.localeCompare(b.nombre));
   const porEtiqueta = Object.fromEntries(lista.map(it => [etiqueta(it), it]));
   let desde = new Date(); desde.setDate(desde.getDate() - 14);
@@ -750,7 +761,7 @@ async function cocinaForm(tipo){
       <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`;
   }).join("");
   const vacioConteo = "";
-  cv.innerHTML = `<div class="${S.admin ? "grid2" : "stack"}">
+  cv.innerHTML = `${sel}<div class="${S.admin ? "grid2" : "stack"}">
     <form class="box" id="fMov"><h2>${TXT[0]}</h2><p class="small muted">${TXT[1]}</p>${vacioConteo}${tipo === "produccion" ? `<div class="chips" id="mv-chips">${frecuentes(regs, lista).map(it => `<button type="button" data-k="${it.clave}">${esc(it.nombre)}</button>`).join("")}</div>` : ""}
       <div class="fields">
         <div class="field full"><label for="mv-item">${TXT[2]}</label><input id="mv-item" required autocomplete="off" placeholder="Escribe para buscar…"></div>
@@ -815,10 +826,10 @@ function resumenProduccion(regs){
   const box = $("prod-res"); if (!box) return;
   const per = C.per || "hoy", ini = inicioPeriodo(per);
   const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
-  const rs = regs.filter(r => r.estado !== "anulado" && r.momento >= ini);
+  const rs = regs.filter(r => r.estado !== "anulado" && r.momento >= ini && (!porClave[r.item] || enArea(porClave[r.item])));
   const ag = {};
   rs.forEach(r => { const a = ag[r.item] ||= { cant: 0, n: 0, valor: 0 }; a.cant += Number(r.cantidad); a.n++; a.valor += Number(r.valor) || 0; });
-  const sug = per === "hoy" ? Object.fromEntries(lineasMise(rs).filter(l => l.sug > 0).map(l => [l.it.clave, l])) : {};
+  const sug = per === "hoy" ? Object.fromEntries(lineasMise(rs).filter(l => l.sug > 0 && enArea(l.it)).map(l => [l.it.clave, l])) : {};
   const claves = [...new Set([...Object.keys(sug), ...Object.keys(ag)])].sort((a, b) => (porClave[a]?.nombre || a).localeCompare(porClave[b]?.nombre || b));
   const estado = k => { const l = sug[k], h = ag[k]?.cant || 0; const u = porClave[k]?.unidad || "";
     if (!l) return `<span class="meta">No estaba en el plan</span>`;
@@ -1009,7 +1020,8 @@ async function cocinaMise(){
   catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
   if (C.sub !== "mise" || !$("c-vista")) return;
   const elab = C.items.filter(i => i.tipo === "insumo" && i.receta.length);
-  const lineas = lineasMise(hechos);
+  const sel = selectorArea(cocinaMise);
+  const lineas = lineasMise(hechos).filter(l => enArea(l.it));
   const por = lineas.filter(l => l.rest > 1e-6).sort((x, y) => (y.a - x.a) || x.it.nombre.localeCompare(y.it.nombre));
   const listo = lineas.filter(l => l.sug > 0 && l.rest <= 1e-6), nada = lineas.filter(l => l.sug === 0);
   const hoy = jor(), u = it => it.unidad;
@@ -1019,7 +1031,7 @@ async function cocinaMise(){
       <span style="text-align:right">${tipo === "por" ? `<b>Hacer ${fmtCant(l.rest, u(l.it))}</b>${l.tandas ? `<br><span class="meta">${l.tandas} tanda${l.tandas > 1 ? "s" : ""} de ${fmtCant(Number(l.it.tanda), u(l.it))}</span>` : ""}
         <br><button class="linkbtn" data-reg="${l.it.clave}" data-cant="${l.rest}">Registrar producción</button>` : tipo === "listo" ? `<span class="pill">✓ Hecho</span>` : `<span class="meta">Alcanza</span>`}</span></div>`;
   const f = factorJ(hoy);
-  cv.innerHTML = `<div class="stack">
+  cv.innerHTML = `${sel}<div class="stack">
     <p class="small muted">Lo que hay que producir hoy, ${DIAS[dowJ(hoy)]} ${hoy.getDate()}. Sale de lo que se vende un ${DIAS[dowJ(hoy)]} (promedio de las últimas 8 semanas${Math.round((f - 1) * 100) ? `, ${f > 1 ? "+" : ""}${Math.round((f - 1) * 100)}% por la parte del mes` : ""}), más un margen de seguridad, menos lo que había al abrir. Al registrar la producción, la línea pasa a "Hecho".</p>
     ${avisoStock()}
     <div class="box"><h2>Por hacer hoy</h2>${por.map(l => fila(l, "por")).join("") || `<div class="empty">Nada pendiente. 👌</div>`}</div>
@@ -1027,20 +1039,22 @@ async function cocinaMise(){
     ${nada.length ? `<div class="box"><details><summary>Alcanza con lo que hay (${nada.length})</summary>${nada.map(l => fila(l, "nada")).join("")}</details></div>` : ""}
     ${S.admin ? `<div class="box"><h2>Parámetros por preparación</h2>
       <p class="small muted"><b>Anticipación</b>: días antes que hay que hacerla (tiramisú 1). <b>Cubre</b>: cuántos días de venta se producen de una vez. <b>Seguridad</b>: % extra sobre lo proyectado. <b>Tanda</b>: lo que rinde una tanda (se redondea a tandas completas; vacío = cantidad exacta). Se guarda al cambiar cada valor.</p>
-      <div class="tablewrap"><table><thead><tr><th>Preparación</th><th>Planificar</th><th>Anticipación (días)</th><th>Cubre (días)</th><th>Seguridad %</th><th>Tanda</th></tr></thead><tbody>
-      ${elab.map(it => `<tr data-k="${it.clave}"><td>${esc(it.nombre)} <span class="meta">(${it.unidad})</span></td><td><input type="checkbox" data-p="planificar" ${it.planificar ? "checked" : ""}></td>
+      <div class="tablewrap"><table><thead><tr><th>Preparación</th><th>Planificar</th><th>Anticipación (días)</th><th>Cubre (días)</th><th>Seguridad %</th><th>Tanda</th><th>Área</th></tr></thead><tbody>
+      ${elab.filter(enArea).map(it => `<tr data-k="${it.clave}"><td>${esc(it.nombre)} <span class="meta">(${it.unidad})</span></td><td><input type="checkbox" data-p="planificar" ${it.planificar ? "checked" : ""}></td>
         <td><input data-p="anticipacion_dias" inputmode="numeric" style="width:60px" value="${it.anticipacion_dias ?? 0}"></td><td><input data-p="cobertura_dias" inputmode="numeric" style="width:60px" value="${it.cobertura_dias ?? 1}"></td>
-        <td><input data-p="seguridad_pct" inputmode="numeric" style="width:60px" value="${it.seguridad_pct ?? 20}"></td><td><input data-p="tanda" inputmode="decimal" style="width:70px" value="${it.tanda != null ? String(it.tanda).replace(".", ",") : ""}"></td></tr>`).join("")}
+        <td><input data-p="seguridad_pct" inputmode="numeric" style="width:60px" value="${it.seguridad_pct ?? 20}"></td><td><input data-p="tanda" inputmode="decimal" style="width:70px" value="${it.tanda != null ? String(it.tanda).replace(".", ",") : ""}"></td><td>${selArea(it)}</td></tr>`).join("")}
       </tbody></table></div></div>` : ""}
   </div>`;
   cv.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { C.pre = { item: b.dataset.reg, cant: arriba(Number(b.dataset.cant), C.items.find(i => i.clave === b.dataset.reg)?.unidad) }; C.sub = "produccion"; pintar(); window.scrollTo(0, 0); });
   cv.querySelectorAll("[data-p]").forEach(inp => inp.onchange = () => guardarParam(inp, cocinaMise));
 }
 
+const selArea = it => `<select data-p="area"><option value="">Auto (${{ cocina: "cocina", barra: "barra", ambas: "ambas" }[it.area_auto || "cocina"]})</option>${["cocina", "barra", "ambas"].map(a => `<option value="${a}" ${it.area === a ? "selected" : ""}>${a[0].toUpperCase() + a.slice(1)}</option>`).join("")}</select>`;
 async function guardarParam(inp, luego){
   const clave = inp.closest("[data-k]").dataset.k, campo = inp.dataset.p;
   let v = inp.type === "checkbox" ? inp.checked : inp.value.trim().replace(",", ".");
-  if (inp.type !== "checkbox") { v = v === "" ? null : Number(v); if (v !== null && !(v >= 0)) return toast("Valor no válido");
+  if (inp.tagName === "SELECT") v = v || null;
+  else if (inp.type !== "checkbox") { v = v === "" ? null : Number(v); if (v !== null && !(v >= 0)) return toast("Valor no válido");
     if (v === null && ["anticipacion_dias", "cobertura_dias", "seguridad_pct", "dias_compra"].includes(campo)) return toast("Este valor no puede quedar vacío"); }
   try { await q(sb.from("stock_items").update({ [campo]: v }).eq("clave", clave)); const it = C.items.find(i => i.clave === clave); if (it) it[campo] = v; toast("Guardado"); luego(); }
   catch (err) { toast("No se pudo guardar: " + err.message); }
@@ -1048,7 +1062,9 @@ async function guardarParam(inp, luego){
 
 async function cocinaCompras(){
   const cv = $("c-vista");
-  const cand = C.items.filter(i => !i.receta.length && i.stock != null && (i.tipo === "insumo" || i.tipo === "producto"));
+  const sel = selectorArea(cocinaCompras);
+  const todos = C.items.filter(i => !i.receta.length && i.stock != null && (i.tipo === "insumo" || i.tipo === "producto"));
+  const cand = todos.filter(enArea);
   const minimoDe = i => i.minimo ?? i.minimo_fudo ?? (dem(i, 0) + dem(i, 1) || null);
   const lista = cand.map(i => {
     const min = minimoDe(i); if (min == null) return null;
@@ -1059,7 +1075,7 @@ async function cocinaCompras(){
   }).filter(Boolean);
   const porCat = lista.reduce((o, r) => { (o[r.i.categoria || "Otros"] ||= []).push(r); return o; }, {});
   const cats = Object.keys(porCat).sort();
-  cv.innerHTML = `<div class="stack">
+  cv.innerHTML = `${sel}<div class="stack">
     <p class="small muted">Lo que está bajo el stock mínimo y cuánto comprar para cubrir los próximos días de venta y volver al mínimo. El mínimo es el que se fija aquí, o el de Fudo, o si no hay ninguno, 2 días de consumo.</p>
     ${avisoStock()}
     <div class="box"><h2>Lista de compras (${lista.length})</h2>
@@ -1072,14 +1088,15 @@ async function cocinaCompras(){
       <div id="cp-par"></div></div>` : ""}
   </div>`;
   $("cp-copiar") && ($("cp-copiar").onclick = async () => {
-    const txt = "Compras Rusti-Co " + new Date().toLocaleDateString("es-CL") + "\n" + cats.map(c => "\n" + c + "\n" + porCat[c].map(r => "- " + r.i.nombre + ": " + fmtCant(r.cant, r.i.unidad)).join("\n")).join("\n");
+    const txt = "Compras " + (C.area === "barra" ? "barra" : "cocina") + " Rusti-Co " + new Date().toLocaleDateString("es-CL") + "\n" + cats.map(c => "\n" + c + "\n" + porCat[c].map(r => "- " + r.i.nombre + ": " + fmtCant(r.cant, r.i.unidad)).join("\n")).join("\n");
     try { await navigator.clipboard.writeText(txt); toast("Lista copiada: pégala en WhatsApp"); } catch { toast("No se pudo copiar"); }
   });
-  if (S.admin) buscador("cp-item", cand, () => {
-    const it = cand.find(i => etiqueta(i) === $("cp-item").value); if (!it) return;
+  if (S.admin) buscador("cp-item", todos, () => {
+    const it = todos.find(i => etiqueta(i) === $("cp-item").value); if (!it) return;
     $("cp-par").innerHTML = `<div class="fields" data-k="${it.clave}">
       <div class="field"><label>Mínimo (${it.unidad})</label><input data-p="minimo" inputmode="decimal" value="${it.minimo != null ? String(it.minimo).replace(".", ",") : ""}" placeholder="${it.minimo_fudo != null ? "Fudo: " + String(it.minimo_fudo).replace(".", ",") : "2 días de consumo"}"></div>
-      <div class="field"><label>Comprar para (días)</label><input data-p="dias_compra" inputmode="numeric" value="${it.dias_compra ?? 4}"></div></div>
+      <div class="field"><label>Comprar para (días)</label><input data-p="dias_compra" inputmode="numeric" value="${it.dias_compra ?? 4}"></div>
+      <div class="field"><label>Área</label>${selArea(it)}</div></div>
       <p class="small muted">Consumo promedio: ${(it.consumo || [0, 0, 0, 0, 0, 0, 0]).map((x, k) => DIAS[k].slice(0, 3) + " " + fmtCant(x, it.unidad)).join(" · ")}</p>`;
     $("cp-par").querySelectorAll("[data-p]").forEach(inp => inp.onchange = () => guardarParam(inp, cocinaCompras));
   });

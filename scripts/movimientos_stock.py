@@ -130,12 +130,41 @@ def main():
                  "unidad": UNIDADES.get((ings.get(r[id_key]) or {}).get("unitId"), "unid")}
                 for r in lista or []]
 
+    # Área (cocina o barra): elaborados y bebidas por su categoría; el resto según qué productos los usan
+    # (área de impresión del producto en Fudo: 1 Barra, 2 Cocina), contando lo que va dentro de subrecetas.
+    usos = {}
+
+    def marcar_area(i, area, prof=0):
+        ya = area in usos.setdefault(i, set())
+        usos[i].add(area)
+        if not ya and prof < 6:
+            for r in (ings.get(i) or {}).get("ingredientProportions") or []:
+                marcar_area(r["subingredientId"], area, prof + 1)
+
+    for p in prods.values():
+        area = {1: "barra", 2: "cocina"}.get(p.get("kitchenId"))
+        if p.get("active") and area:
+            for r in p.get("proportions") or []:
+                marcar_area(r["ingredientId"], area)
+    cats_barra = {n for n in cat_ing.values() if any(k in n.lower() for k in
+                  ("barra", "destilado", "bebida", "coctel", "vino", "cerveza", "café, té"))}
+
+    def area_insumo(i, x):
+        cat = cat_ing.get(x.get("ingredientCategoryId")) or ""
+        if cat in cats_barra:
+            return "barra"
+        if "cocina" in cat.lower():
+            return "cocina"
+        u = usos.get(i) or set()
+        return "ambas" if len(u) == 2 else (next(iter(u)) if u else "cocina")
+
     filas = []
     for i, x in ings.items():
         filas.append({"clave": f"i{i}", "tipo": "insumo", "fudo_id": i, "nombre": x["name"].strip(),
                       "unidad": UNIDADES.get(x.get("unitId"), "unid"), "categoria": cat_ing.get(x.get("ingredientCategoryId")),
                       "receta": receta(x.get("ingredientProportions"), "subingredientId"), "activo": True, "actualizado": ahora,
-                      "stock": num(x.get("stock")), "minimo_fudo": num(x.get("minStock")), "en_carta": False})
+                      "stock": num(x.get("stock")), "minimo_fudo": num(x.get("minStock")), "en_carta": False,
+                      "area_auto": area_insumo(i, x)})
     for i, p in prods.items():
         propio = p.get("stockControl") and p.get("stock") is not None  # latas y botellas con stock propio
         if not p.get("active") or p.get("sellAlone") is False or not (p.get("proportions") or propio):
@@ -146,7 +175,9 @@ def main():
                       "receta": receta(p.get("proportions"), "ingredientId"), "activo": True, "actualizado": ahora,
                       "stock": num(p.get("stock")) if propio else None, "minimo_fudo": num(p.get("minStock")) if propio else None,
                       "en_carta": p.get("enableQrMenu") is not False and p.get("productCategoryId") not in cat_oculta
-                      and "uber" not in cat.lower()})
+                      and "uber" not in cat.lower(),
+                      # latas y botellas con stock propio se compran y guardan en la barra
+                      "area_auto": "barra" if not p.get("proportions") else {1: "barra", 2: "cocina"}.get(p.get("kitchenId"), "cocina")})
     print(f"Catálogo: {sum(f['tipo'] == 'insumo' for f in filas)} insumos, {sum(f['tipo'] == 'producto' for f in filas)} productos con receta")
     items = {f["clave"]: f for f in filas}
 
