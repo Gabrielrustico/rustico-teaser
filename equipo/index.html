@@ -148,6 +148,10 @@ details summary{cursor:pointer}
   .paper{position:absolute;left:0;top:0;width:100%;padding:0}
   .paper .costo{display:none}
 }
+.sugs{position:absolute;left:0;right:0;top:100%;z-index:20;max-height:260px;overflow:auto;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sugs button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:10px 12px;cursor:pointer}
+.sugs button:hover,.sugs button:focus{background:rgba(255,255,255,.06)}
+.field{position:relative}
 </style>
 </head>
 <body>
@@ -652,6 +656,21 @@ const MOTIVOS = ["Vencido o en mal estado", "Quemado o mal preparado", "Se cayó
 const C = { sub: "produccion", items: null, mes: hoyMes() };
 const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")";
 const leerNum = id => parseFloat(($(id)?.value || "").replace(",", "."));
+// Buscador con sugerencias propias (el <datalist> del navegador falla en algunos teléfonos).
+const sinTildes = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function buscador(id, lista, alElegir){
+  const inp = $(id), caja = document.createElement("div");
+  caja.className = "sugs"; caja.hidden = true; inp.after(caja);
+  const pintarSugs = () => {
+    const t = sinTildes(inp.value.trim());
+    const hits = (t ? lista.filter(it => sinTildes(etiqueta(it)).includes(t)) : lista).slice(0, 12);
+    caja.innerHTML = hits.map((it, i) => `<button type="button" data-i="${i}">${esc(etiqueta(it))}</button>`).join("") || `<div class="empty">Sin coincidencias</div>`;
+    caja.hidden = false;
+    caja.querySelectorAll("button").forEach(b => b.onmousedown = e => { e.preventDefault(); inp.value = etiqueta(hits[b.dataset.i]); caja.hidden = true; alElegir && alElegir(); });
+  };
+  inp.addEventListener("input", pintarSugs); inp.addEventListener("focus", pintarSugs);
+  inp.addEventListener("blur", () => setTimeout(() => caja.hidden = true, 150));
+}
 
 VISTAS.cocina = async () => {
   const v = $("vista");
@@ -697,7 +716,7 @@ async function cocinaForm(tipo){
   cv.innerHTML = `<div class="${S.admin ? "grid2" : "stack"}">
     <form class="box" id="fMov"><h2>${TXT[0]}</h2><p class="small muted">${TXT[1]}</p>${vacioConteo}
       <div class="fields">
-        <div class="field full"><label for="mv-item">${TXT[2]}</label><input id="mv-item" list="mv-lista" required autocomplete="off" placeholder="Escribe para buscar…"><datalist id="mv-lista">${lista.map(it => `<option value="${esc(etiqueta(it))}"></option>`).join("")}</datalist></div>
+        <div class="field full"><label for="mv-item">${TXT[2]}</label><input id="mv-item" required autocomplete="off" placeholder="Escribe para buscar…"></div>
         <div class="field"><label for="mv-cant">${TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="Ej: 2,5"></div>
         ${tipo === "merma" ? `<div class="field"><label for="mv-motivo">Motivo</label><select id="mv-motivo" required><option value="">Elige…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join("")}</select></div>` : ""}
         <div class="field full"><label for="mv-nota">Nota (opcional)</label><input id="mv-nota" placeholder="${tipo === "produccion" ? "Ej: rindió menos, faltó crema…" : tipo === "merma" ? "Ej: mesa 7, se quemó en el horno" : "Ej: botella abierta a la mitad"}"></div>
@@ -714,7 +733,7 @@ async function cocinaForm(tipo){
     const pre = tipo === "produccion" ? "Se descontará: " : "Se descontarán sus ingredientes: ";
     $("mv-info").innerHTML = pre + it.receta.map(r => esc(r.nombre) + " " + fmtCant(k * r.cantidad, r.unidad)).join(" · ") + (k === c ? "" : " (por 1 " + it.unidad + ")");
   };
-  $("mv-item").oninput = info; $("mv-cant").oninput = info;
+  buscador("mv-item", lista, info); $("mv-item").addEventListener("input", info); $("mv-cant").oninput = info;
   $("fMov").onsubmit = async e => {
     e.preventDefault();
     const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant");
@@ -771,9 +790,10 @@ async function cocinaResumen(){
     <div class="box"><h2>Insumos críticos (conteo semanal)</h2>
       <p class="small muted">Elige 5 a 10 insumos caros o que se pierden fácil. Aparecen en la pestaña Conteo.</p>
       <div>${criticos.map(it => `<span class="pill" style="margin:0 6px 6px 0">${esc(it.nombre)} <button class="linkbtn" data-quitar="${it.clave}">✕</button></span>`).join("") || `<div class="empty">Ninguno todavía.</div>`}</div>
-      <div class="fields" style="margin-top:10px"><div class="field full"><label for="c-crit">Agregar</label><input id="c-crit" list="c-crit-lista" autocomplete="off" placeholder="Escribe para buscar…"><datalist id="c-crit-lista">${insumos.map(it => `<option value="${esc(etiqueta(it))}"></option>`).join("")}</datalist></div></div>
+      <div class="fields" style="margin-top:10px"><div class="field full"><label for="c-crit">Agregar</label><input id="c-crit" autocomplete="off" placeholder="Escribe para buscar…"></div></div>
       <div class="actions"><button class="btn" id="c-crit-btn">Agregar a críticos</button></div></div>
   </div>`;
+  buscador("c-crit", insumos);
   $("c-mes").onchange = e => { if (e.target.value) { C.mes = e.target.value; cocinaResumen(); } };
   const marcar = async (clave, critico) => {
     try { await q(sb.from("stock_items").update({ critico }).eq("clave", clave)); const it = C.items.find(i => i.clave === clave); if (it) it.critico = critico; cocinaResumen(); }
