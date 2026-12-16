@@ -735,7 +735,6 @@ async function cocinaForm(tipo){
   const info = () => {
     const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant"); const k = isFinite(c) && c > 0 ? c : 1;
     $("mv-uni").textContent = it ? "(" + it.unidad + ")" : "";
-    if (tipo === "produccion" && it && it.vida_dias != null && $("mv-vence").dataset.auto !== it.clave) { $("mv-vence").value = hoyISO(it.vida_dias); $("mv-vence").dataset.auto = it.clave; }
     if (!it || tipo === "conteo") return $("mv-info").textContent = "";
     if (tipo === "merma" && it.tipo === "insumo") return $("mv-info").textContent = "";
     const pre = tipo === "produccion" ? "Se descontará: " : "Se descontarán sus ingredientes: ";
@@ -778,12 +777,9 @@ async function cocinaVencimientos(){
         <button class="linkbtn" data-term="${l.id}">Se terminó</button> · <button class="linkbtn" data-botar="${l.id}">Botar</button></span></div>`; };
   const html = grupos.map(([t, f, cls]) => { const ls = lotes.filter(l => !usados.has(l.id) && f(l)); ls.forEach(l => usados.add(l.id));
     return ls.length ? `<div class="box"><h2>${t}</h2>${ls.map(l => fila(l, cls)).join("")}</div>` : ""; }).join("");
-  const elab = C.items.filter(it => it.tipo === "insumo" && it.receta.length);
   cv.innerHTML = `<div class="stack">
     <p class="small muted">Todas las tandas producidas que aún quedan, de la que vence primero a la última. Cuando una tanda se acabe, toca "Se terminó". Si hay que botarla, toca "Botar": queda registrada como merma.</p>
     ${html || `<div class="box"><div class="empty">No hay tandas vigentes registradas.</div></div>`}
-    ${S.admin ? `<details class="box"><summary><b>Días que dura cada preparación</b> <span class="small muted">(sugiere la fecha de vencimiento al registrar)</span></summary>
-      <div class="tablewrap" style="margin-top:10px"><table><tbody>${elab.map(it => `<tr><td>${esc(it.nombre)}</td><td class="num"><input type="number" min="0" max="365" step="1" data-vida="${it.clave}" value="${it.vida_dias ?? ""}" style="width:80px" placeholder="días"></td></tr>`).join("")}</tbody></table></div></details>` : ""}
   </div>`;
   const cerrar = async (id, como) => { await q(sb.rpc("cerrar_lote", { lote: Number(id), como })); };
   cv.querySelectorAll("[data-term]").forEach(b => b.onclick = async () => {
@@ -801,11 +797,6 @@ async function cocinaVencimientos(){
       try { await q(sb.from("movimientos_stock").insert({ tipo: "merma", item: l.item, cantidad: c, motivo: f.m.value, nota: `Tanda del ${dia(l.momento)} (vence ${fechaCorta(l.vence)})`, trabajador_id: S.yo?.id || null }));
         await cerrar(l.id, "botado"); toast("Merma registrada y tanda cerrada"); cocinaVencimientos(); }
       catch (err) { toast("No se pudo: " + err.message); } };
-  });
-  cv.querySelectorAll("[data-vida]").forEach(inp => inp.onchange = async () => {
-    const v = inp.value === "" ? null : Math.max(0, Math.min(365, parseInt(inp.value, 10)));
-    try { await q(sb.from("stock_items").update({ vida_dias: v }).eq("clave", inp.dataset.vida)); const it = C.items.find(i => i.clave === inp.dataset.vida); if (it) it.vida_dias = v; toast("Guardado"); }
-    catch (err) { toast("No se pudo guardar: " + err.message); }
   });
 }
 
