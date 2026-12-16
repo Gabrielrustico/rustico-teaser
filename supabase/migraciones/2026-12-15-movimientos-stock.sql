@@ -17,7 +17,8 @@ create table if not exists public.stock_items (
   unidad text not null,                     -- kg, L o unid
   categoria text,
   receta jsonb not null default '[]',       -- [{id, nombre, cantidad, unidad}] por 1 unidad
-  critico boolean not null default false,   -- aparece en el conteo semanal
+  critico boolean not null default false,   -- aparece primero en el conteo semanal
+  vida_dias integer check (vida_dias between 0 and 365),  -- días que dura un elaborado; sugiere el vencimiento
   activo boolean not null default true,
   actualizado timestamptz not null default now()
 );
@@ -37,10 +38,19 @@ create table if not exists public.movimientos_stock (
   valor numeric,          -- $ al costo de Fudo (merma: lo perdido; conteo: la diferencia)
   diferencia numeric,     -- conteo: contado − stock de Fudo
   detalle jsonb,
-  error text
+  error text,
+  vence date,             -- produccion: fecha de vencimiento de la tanda
+  lote_estado text check (lote_estado in ('activo', 'terminado', 'botado')),  -- produccion: si queda algo de la tanda
+  lote_cerrado timestamptz
 );
 create index if not exists movstock_estado on public.movimientos_stock (estado, id);
 create index if not exists movstock_momento on public.movimientos_stock (momento desc);
+create index if not exists movstock_lotes on public.movimientos_stock (vence) where lote_estado = 'activo';
+-- Por si la tabla ya existía sin estas columnas.
+alter table public.stock_items add column if not exists vida_dias integer;
+alter table public.movimientos_stock add column if not exists vence date;
+alter table public.movimientos_stock add column if not exists lote_estado text;
+alter table public.movimientos_stock add column if not exists lote_cerrado timestamptz;
 
 -- La hora, quién registró y el estado inicial los fija el servidor.
 create or replace function public.movstock_al_insertar() returns trigger
@@ -51,8 +61,26 @@ begin
   new.estado := 'pendiente';
   new.aplicado := null; new.valor := null; new.diferencia := null; new.detalle := null; new.error := null;
   if not es_admin() then new.trabajador_id := mi_trabajador(); end if;
+  if new.tipo = 'produccion' then
+    if new.vence is null then raise exception 'Falta la fecha de vencimiento'; end if;
+    new.lote_estado := 'activo';
+  else
+    new.vence := null; new.lote_estado := null;
+  end if;
+  new.lote_cerrado := null;
   return new;
 end $$;
+
+-- Cerrar una tanda (se terminó o se botó). Cualquiera del equipo puede hacerlo.
+create or replace function public.cerrar_lote(lote bigint, como text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not (es_admin() or mi_trabajador() is not null) then raise exception 'Sin permiso'; end if;
+  if como not in ('terminado', 'botado') then raise exception 'Estado no válido'; end if;
+  update movimientos_stock set lote_estado = como, lote_cerrado = now()
+   where id = lote and tipo = 'produccion' and lote_estado = 'activo';
+end $$;
+grant execute on function public.cerrar_lote(bigint, text) to authenticated;
 drop trigger if exists movstock_insertar on public.movimientos_stock;
 create trigger movstock_insertar before insert on public.movimientos_stock
   for each row execute function public.movstock_al_insertar();
@@ -69,6 +97,10 @@ create policy items_admin on public.stock_items for update to authenticated
 drop policy if exists mov_leer on public.movimientos_stock;
 create policy mov_leer on public.movimientos_stock for select to authenticated
   using (es_admin() or trabajador_id = mi_trabajador());
+-- Las tandas producidas (y sus vencimientos) las ve todo el equipo.
+drop policy if exists mov_leer_lotes on public.movimientos_stock;
+create policy mov_leer_lotes on public.movimientos_stock for select to authenticated
+  using (tipo = 'produccion' and (es_admin() or mi_trabajador() is not null));
 drop policy if exists mov_registrar on public.movimientos_stock;
 create policy mov_registrar on public.movimientos_stock for insert to authenticated
   with check (es_admin() or mi_trabajador() is not null);

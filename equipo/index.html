@@ -655,6 +655,9 @@ const TIPO_MOV = { produccion: "Producción", merma: "Merma", conteo: "Conteo" }
 const MOTIVOS = ["Vencido o en mal estado", "Quemado o mal preparado", "Se cayó o se rompió", "Devuelto por cliente", "Sobró y no se puede guardar", "Otro"];
 const C = { sub: "produccion", items: null, mes: hoyMes() };
 const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")" + (it.critico && C.sub === "conteo" ? " · crítico" : "");
+const hoyISO = (mas = 0) => { const d = new Date(); d.setDate(d.getDate() + mas); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const diasHasta = v => Math.round((new Date(v + "T00:00:00") - new Date(hoyISO() + "T00:00:00")) / 86400000);
+const fechaCorta = v => new Date(v + "T12:00:00").toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" });
 const leerNum = id => parseFloat(($(id)?.value || "").replace(",", "."));
 // Buscador con sugerencias propias (el <datalist> del navegador falla en algunos teléfonos).
 const sinTildes = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -680,10 +683,10 @@ VISTAS.cocina = async () => {
     catch (err) { v.innerHTML = `<div class="box">Esta sección aún no está activada (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-15-movimientos-stock.sql.</div>`; return; }
   }
   if (S.tab !== "cocina") return;
-  const subs = [["produccion", "Producción"], ["merma", "Merma"], ["conteo", "Conteo"]].concat(S.admin ? [["resumen", "Resumen del mes"]] : []);
+  const subs = [["produccion", "Producción"], ["vencimientos", "Vencimientos"], ["merma", "Merma"], ["conteo", "Conteo"]].concat(S.admin ? [["resumen", "Resumen del mes"]] : []);
   v.innerHTML = `<nav class="tabs" id="c-subs" style="margin-top:0">${subs.map(([k, n]) => `<button data-sub="${k}" ${k === C.sub ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav><div id="c-vista"></div>`;
   $("c-subs").onclick = e => { const k = e.target.dataset.sub; if (k) { C.sub = k; VISTAS.cocina(); } };
-  C.sub === "resumen" ? cocinaResumen() : cocinaForm(C.sub);
+  C.sub === "resumen" ? cocinaResumen() : C.sub === "vencimientos" ? cocinaVencimientos() : cocinaForm(C.sub);
 };
 
 async function cocinaForm(tipo){
@@ -697,6 +700,7 @@ async function cocinaForm(tipo){
   try { regs = await q(sb.from("movimientos_stock").select("*").eq("tipo", tipo).gte("momento", desde.toISOString()).order("momento", { ascending: false }).limit(200)); }
   catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
   if (C.sub !== tipo || !$("c-vista")) return;
+  if (!S.admin) regs = regs.filter(r => r.trabajador_id === S.yo?.id);
   const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
   const TXT = {
     produccion: ["Registrar producción", "Anota cada tanda apenas la termines, con lo que realmente salió. Fudo suma el elaborado y descuenta sus ingredientes.", "¿Qué preparaste?", "¿Cuánto salió?"],
@@ -709,8 +713,9 @@ async function cocinaForm(tipo){
     const extra = [r.motivo, r.nota, r.error].filter(Boolean).map(esc).join(" · ");
     const dif = tipo === "conteo" && r.diferencia != null && S.admin ? ` · Fudo ${r.diferencia > 0 ? "tenía " + fmtCant(r.diferencia, it ? it.unidad : "") + " menos" : r.diferencia < 0 ? "tenía " + fmtCant(-r.diferencia, it ? it.unidad : "") + " más" : "calza"}` : "";
     const val = S.admin && r.valor != null && tipo !== "produccion" ? ` · ${clp(Math.abs(r.valor))}` : "";
+    const venc = tipo === "produccion" && r.vence ? ` · vence ${fechaCorta(r.vence)}` : "";
     return `<div class="row"><span><span class="name">${esc(it ? it.nombre : r.item)}</span> · ${fmtCant(Number(r.cantidad), it ? it.unidad : "")}
-      <br><span class="meta">${dia(r.momento)} ${hora(r.momento)}${quien ? " · " + esc(quien) : ""}${extra ? " · " + extra : ""}${dif}${val}</span></span>
+      <br><span class="meta">${dia(r.momento)} ${hora(r.momento)}${quien ? " · " + esc(quien) : ""}${extra ? " · " + extra : ""}${dif}${val}${venc}</span></span>
       <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`;
   }).join("");
   const vacioConteo = "";
@@ -719,6 +724,7 @@ async function cocinaForm(tipo){
       <div class="fields">
         <div class="field full"><label for="mv-item">${TXT[2]}</label><input id="mv-item" required autocomplete="off" placeholder="Escribe para buscar…"></div>
         <div class="field"><label for="mv-cant">${TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="Ej: 2,5"></div>
+        ${tipo === "produccion" ? `<div class="field"><label for="mv-vence">Vence</label><input id="mv-vence" type="date" required min="${hoyISO()}"></div>` : ""}
         ${tipo === "merma" ? `<div class="field"><label for="mv-motivo">Motivo</label><select id="mv-motivo" required><option value="">Elige…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join("")}</select></div>` : ""}
         <div class="field full"><label for="mv-nota">Nota (opcional)</label><input id="mv-nota" placeholder="${tipo === "produccion" ? "Ej: rindió menos, faltó crema…" : tipo === "merma" ? "Ej: mesa 7, se quemó en el horno" : "Ej: botella abierta a la mitad"}"></div>
       </div>
@@ -729,6 +735,7 @@ async function cocinaForm(tipo){
   const info = () => {
     const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant"); const k = isFinite(c) && c > 0 ? c : 1;
     $("mv-uni").textContent = it ? "(" + it.unidad + ")" : "";
+    if (tipo === "produccion" && it && it.vida_dias != null && $("mv-vence").dataset.auto !== it.clave) { $("mv-vence").value = hoyISO(it.vida_dias); $("mv-vence").dataset.auto = it.clave; }
     if (!it || tipo === "conteo") return $("mv-info").textContent = "";
     if (tipo === "merma" && it.tipo === "insumo") return $("mv-info").textContent = "";
     const pre = tipo === "produccion" ? "Se descontará: " : "Se descontarán sus ingredientes: ";
@@ -743,7 +750,7 @@ async function cocinaForm(tipo){
     $("mv-btn").disabled = true;
     try {
       await q(sb.from("movimientos_stock").insert({ tipo, item: it.clave, cantidad: c, motivo: tipo === "merma" ? $("mv-motivo").value : null,
-        nota: $("mv-nota").value.trim() || null, trabajador_id: S.yo?.id || null }));
+        nota: $("mv-nota").value.trim() || null, trabajador_id: S.yo?.id || null, vence: tipo === "produccion" ? $("mv-vence").value : null }));
       toast("Registrado. Se carga en Fudo en unos minutos."); cocinaForm(tipo);
     } catch (err) { say("mv-status", "No se pudo registrar: " + err.message, true); $("mv-btn").disabled = false; }
   };
@@ -751,6 +758,54 @@ async function cocinaForm(tipo){
     if (!confirm("¿Anular este registro? No se cargará en Fudo.")) return;
     try { await q(sb.from("movimientos_stock").update({ estado: "anulado" }).eq("id", b.dataset.anular)); toast("Registro anulado"); cocinaForm(tipo); }
     catch (err) { toast("No se pudo anular: " + err.message); }
+  });
+}
+
+async function cocinaVencimientos(){
+  const cv = $("c-vista");
+  let lotes;
+  try { lotes = await q(sb.from("movimientos_stock").select("*").eq("tipo", "produccion").eq("lote_estado", "activo").neq("estado", "anulado").order("vence").limit(500)); }
+  catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
+  if (C.sub !== "vencimientos" || !$("c-vista")) return;
+  const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
+  const grupos = [["Vencidos: botar o revisar", l => diasHasta(l.vence) < 0, "bad"], ["Vencen hoy o mañana: usar primero", l => diasHasta(l.vence) <= 1, "warn"], ["Vigentes", () => true, ""]];
+  const usados = new Set();
+  const cuando = d => d < 0 ? `venció hace ${-d} día${d === -1 ? "" : "s"}` : d === 0 ? "vence hoy" : d === 1 ? "vence mañana" : `vence en ${d} días`;
+  const fila = (l, cls) => { const it = porClave[l.item] || {}; const d = diasHasta(l.vence);
+    return `<div class="row" id="lote-${l.id}"><span><span class="name">${esc(it.nombre || l.item)}</span> · ${fmtCant(Number(l.cantidad), it.unidad || "")}
+      <br><span class="meta">Producido ${dia(l.momento)}${S.admin && trabPor(l.trabajador_id) ? " por " + esc(trabPor(l.trabajador_id).nombre) : ""} · vence ${fechaCorta(l.vence)}</span></span>
+      <span style="text-align:right"><span class="pill ${cls}">${cuando(d)}</span><br>
+        <button class="linkbtn" data-term="${l.id}">Se terminó</button> · <button class="linkbtn" data-botar="${l.id}">Botar</button></span></div>`; };
+  const html = grupos.map(([t, f, cls]) => { const ls = lotes.filter(l => !usados.has(l.id) && f(l)); ls.forEach(l => usados.add(l.id));
+    return ls.length ? `<div class="box"><h2>${t}</h2>${ls.map(l => fila(l, cls)).join("")}</div>` : ""; }).join("");
+  const elab = C.items.filter(it => it.tipo === "insumo" && it.receta.length);
+  cv.innerHTML = `<div class="stack">
+    <p class="small muted">Todas las tandas producidas que aún quedan, de la que vence primero a la última. Cuando una tanda se acabe, toca "Se terminó". Si hay que botarla, toca "Botar": queda registrada como merma.</p>
+    ${html || `<div class="box"><div class="empty">No hay tandas vigentes registradas.</div></div>`}
+    ${S.admin ? `<details class="box"><summary><b>Días que dura cada preparación</b> <span class="small muted">(sugiere la fecha de vencimiento al registrar)</span></summary>
+      <div class="tablewrap" style="margin-top:10px"><table><tbody>${elab.map(it => `<tr><td>${esc(it.nombre)}</td><td class="num"><input type="number" min="0" max="365" step="1" data-vida="${it.clave}" value="${it.vida_dias ?? ""}" style="width:80px" placeholder="días"></td></tr>`).join("")}</tbody></table></div></details>` : ""}
+  </div>`;
+  const cerrar = async (id, como) => { await q(sb.rpc("cerrar_lote", { lote: Number(id), como })); };
+  cv.querySelectorAll("[data-term]").forEach(b => b.onclick = async () => {
+    try { await cerrar(b.dataset.term, "terminado"); toast("Tanda marcada como terminada"); cocinaVencimientos(); } catch (err) { toast("No se pudo: " + err.message); } });
+  cv.querySelectorAll("[data-botar]").forEach(b => b.onclick = () => {
+    const l = lotes.find(x => String(x.id) === b.dataset.botar); const it = porClave[l.item] || {};
+    const row = $("lote-" + l.id); if (row.nextElementSibling?.classList.contains("botar")) return;
+    row.insertAdjacentHTML("afterend", `<form class="botar fields" style="padding:8px 2px 14px">
+      <div class="field"><label>¿Cuánto se bota? (${it.unidad || ""})</label><input name="c" type="text" inputmode="decimal" required value="${String(l.cantidad).replace(".", ",")}"></div>
+      <div class="field"><label>Motivo</label><select name="m">${MOTIVOS.map(m => `<option ${m.startsWith("Vencido") ? "selected" : ""}>${m}</option>`).join("")}</select></div>
+      <div class="actions"><button class="btn btn-gold">Registrar merma y cerrar tanda</button></div></form>`);
+    const f = row.nextElementSibling;
+    f.onsubmit = async e => { e.preventDefault();
+      const c = parseFloat(f.c.value.replace(",", ".")); if (!(c > 0)) return toast("Escribe una cantidad válida");
+      try { await q(sb.from("movimientos_stock").insert({ tipo: "merma", item: l.item, cantidad: c, motivo: f.m.value, nota: `Tanda del ${dia(l.momento)} (vence ${fechaCorta(l.vence)})`, trabajador_id: S.yo?.id || null }));
+        await cerrar(l.id, "botado"); toast("Merma registrada y tanda cerrada"); cocinaVencimientos(); }
+      catch (err) { toast("No se pudo: " + err.message); } };
+  });
+  cv.querySelectorAll("[data-vida]").forEach(inp => inp.onchange = async () => {
+    const v = inp.value === "" ? null : Math.max(0, Math.min(365, parseInt(inp.value, 10)));
+    try { await q(sb.from("stock_items").update({ vida_dias: v }).eq("clave", inp.dataset.vida)); const it = C.items.find(i => i.clave === inp.dataset.vida); if (it) it.vida_dias = v; toast("Guardado"); }
+    catch (err) { toast("No se pudo guardar: " + err.message); }
   });
 }
 

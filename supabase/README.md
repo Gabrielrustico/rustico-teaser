@@ -60,6 +60,7 @@ así que el script no imprime montos. Metas y reseñas de Google se escriben a m
 Cómo funciona:
 - **Producción**: se anota cada tanda con lo que realmente salió. Fudo suma el elaborado y descuenta sus ingredientes según la receta.
 - **Merma**: lo que se bota, con motivo. Puede ser un insumo, una preparación o un plato/trago completo (descuenta su receta).
-- **Conteo**: conteo rápido de los críticos. No cambia Fudo; guarda la diferencia con el stock de Fudo y su valor.
+- **Vencimientos**: cada producción lleva fecha de vencimiento (se sugiere según los días que dura cada preparación, que define el administrador). Todo el equipo ve las tandas vigentes ordenadas por vencimiento y las marca como terminadas o las bota (queda como merma).
+- **Conteo**: conteo rápido de cualquier insumo, con los críticos primero. No cambia Fudo; guarda la diferencia con el stock de Fudo y su valor.
 - La acción corre cada 15 minutos (8:00 a 1:00) y aplica los pendientes. Mientras un registro está pendiente, quien lo hizo puede anularlo.
 - La API de Fudo no tiene producción ni merma: la acción ajusta el stock de cada ingrediente. Los valores son al costo bruto de Fudo.
