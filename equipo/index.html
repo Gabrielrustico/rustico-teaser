@@ -272,7 +272,9 @@ const vacDe = id => S.vac.filter(v => v.trabajador_id === id);
 
 /* ---------- Estructura ---------- */
 // Menú lateral por grupos. "c:xxx" = sección de Cocina y barra.
-const MENU_COCINA = [["c:disponible","Disponible hoy"],["c:mise","Mise en place"],["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
+// Mise en place (producción diaria sugerida) en pausa hasta el inventario total: cambiar a true para mostrarla.
+const MISE_ACTIVA = false;
+const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
 const MENU_TRAB = [["Mi día", [["marcar","Marcar asistencia"]]], ["Cocina y barra", MENU_COCINA],
   ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
 const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:resumen","Resumen del mes"]]],
@@ -829,7 +831,7 @@ function resumenProduccion(regs){
   const rs = regs.filter(r => r.estado !== "anulado" && r.momento >= ini && (!porClave[r.item] || enArea(porClave[r.item])));
   const ag = {};
   rs.forEach(r => { const a = ag[r.item] ||= { cant: 0, n: 0, valor: 0 }; a.cant += Number(r.cantidad); a.n++; a.valor += Number(r.valor) || 0; });
-  const sug = per === "hoy" ? Object.fromEntries(lineasMise(rs).filter(l => l.sug > 0 && enArea(l.it)).map(l => [l.it.clave, l])) : {};
+  const sug = per === "hoy" && MISE_ACTIVA ? Object.fromEntries(lineasMise(rs).filter(l => l.sug > 0 && enArea(l.it)).map(l => [l.it.clave, l])) : {};
   const claves = [...new Set([...Object.keys(sug), ...Object.keys(ag)])].sort((a, b) => (porClave[a]?.nombre || a).localeCompare(porClave[b]?.nombre || b));
   const estado = k => { const l = sug[k], h = ag[k]?.cant || 0; const u = porClave[k]?.unidad || "";
     if (!l) return `<span class="meta">No estaba en el plan</span>`;
@@ -841,12 +843,12 @@ function resumenProduccion(regs){
   box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Producción</h2>
       <nav class="tabs" id="prod-per" style="margin:0;border:0">${[["hoy","Hoy"],["semana","Semana"],["mes","Mes"]].map(([k, n]) => `<button type="button" data-per="${k}" ${k === per ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav></div>
     <div class="kpis" style="margin:10px 0"><div><b>${rs.length}</b><span>Tandas</span></div><div><b>${Object.keys(ag).length}</b><span>Preparaciones</span></div>
-      ${per === "hoy" ? `<div><b>${Object.keys(sug).filter(k => (ag[k]?.cant || 0) >= sug[k].sug - 1e-6).length} / ${Object.keys(sug).length}</b><span>Plan cumplido</span></div>` : ""}
+      ${per === "hoy" && MISE_ACTIVA ? `<div><b>${Object.keys(sug).filter(k => (ag[k]?.cant || 0) >= sug[k].sug - 1e-6).length} / ${Object.keys(sug).length}</b><span>Plan cumplido</span></div>` : ""}
       ${S.admin ? `<div><b>${clp(total)}</b><span>Valor al costo</span></div>` : ""}</div>
-    ${claves.length ? `<div class="tablewrap"><table><thead><tr><th>Preparación</th><th class="num">Hecho</th><th class="num">Tandas</th>${per === "hoy" ? `<th class="num">Plan</th><th></th>` : ""}${S.admin ? `<th class="num">Valor</th>` : ""}</tr></thead><tbody>
+    ${claves.length ? `<div class="tablewrap"><table><thead><tr><th>Preparación</th><th class="num">Hecho</th><th class="num">Tandas</th>${per === "hoy" && MISE_ACTIVA ? `<th class="num">Plan</th><th></th>` : ""}${S.admin ? `<th class="num">Valor</th>` : ""}</tr></thead><tbody>
       ${claves.map(k => { const it = porClave[k] || {}, a = ag[k] || { cant: 0, n: 0, valor: 0 };
         return `<tr><td>${esc(it.nombre || k)}</td><td class="num">${a.cant ? fmtCant(a.cant, it.unidad || "") : "—"}</td><td class="num">${a.n || "—"}</td>
-          ${per === "hoy" ? `<td class="num">${sug[k] ? fmtCant(sug[k].sug, it.unidad || "") : "—"}</td><td>${estado(k)}</td>` : ""}${S.admin ? `<td class="num">${a.valor ? clp(a.valor) : "—"}</td>` : ""}</tr>`; }).join("")}
+          ${per === "hoy" && MISE_ACTIVA ? `<td class="num">${sug[k] ? fmtCant(sug[k].sug, it.unidad || "") : "—"}</td><td>${estado(k)}</td>` : ""}${S.admin ? `<td class="num">${a.valor ? clp(a.valor) : "—"}</td>` : ""}</tr>`; }).join("")}
     </tbody></table></div>` : `<div class="empty">Sin producción registrada ${per === "hoy" ? "hoy" : per === "semana" ? "esta semana" : "este mes"}.</div>`}
     <details ${per === "hoy" ? "open" : ""} style="margin-top:16px"><summary><b>Detalle de cada tanda (${rs.length})</b></summary>
     ${rs.slice(0, 200).map(r => { const it = porClave[r.item] || {}; const [est, cls] = ESTADO_MOV[r.estado] || [r.estado, ""];
