@@ -48,6 +48,22 @@ a{color:var(--gold)}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.7em 1em;font-weight:600;font-size:.85rem;cursor:pointer;white-space:nowrap}
 .tabs button[aria-current="page"]{color:var(--cream);border-bottom-color:var(--gold)}
+/* Menú lateral agrupado */
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.side{position:sticky;top:12px;border-right:1px solid var(--line);padding-right:14px}
+.side h4{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;padding-left:.75em}
+.side h4:first-child{margin-top:4px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--cream);padding:.55em .75em;border-radius:8px;font-size:.9rem;cursor:pointer}
+.side button:hover{background:rgba(255,255,255,.05)}
+.side button[aria-current="page"]{background:rgba(255,215,0,.12);color:var(--gold);font-weight:600}
+.sectitle{font-size:1.25rem;margin:0 0 14px}
+.menubtn{display:none;width:100%;justify-content:space-between;align-items:center;background:none;border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:.7em 1em;font-weight:600;cursor:pointer;margin-bottom:12px}
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:static;border:1px solid var(--line);border-radius:12px;padding:6px 10px 10px;margin-bottom:14px;display:none}
+  .side.open{display:block}
+  .menubtn{display:flex}
+}
 .grid2{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
@@ -252,17 +268,28 @@ const trabPor = id => S.trab.find(t => t.id === id);
 const vacDe = id => S.vac.filter(v => v.trabajador_id === id);
 
 /* ---------- Estructura ---------- */
-const TABS_ADMIN = [["equipo","Equipo"],["indicadores","Indicadores"],["cocina","Cocina y barra"],["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["asistencia","Asistencia"],["documentos","Documentos"],["parametros","Parámetros"]];
-const TABS_TRAB = [["marcar","Asistencia"],["cocina","Cocina y barra"],["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]];
+// Menú lateral por grupos. "c:xxx" = sección de Cocina y barra.
+const MENU_COCINA = [["c:disponible","Disponible hoy"],["c:mise","Mise en place"],["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
+const MENU_TRAB = [["Mi día", [["marcar","Marcar asistencia"]]], ["Cocina y barra", MENU_COCINA],
+  ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
+const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:resumen","Resumen del mes"]]],
+  ["Equipo", [["equipo","Trabajadores"],["asistencia","Asistencia"],["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
 function pintar(){
-  const tabs = S.admin ? TABS_ADMIN : TABS_TRAB;
-  app.className = S.admin ? "app" : "app narrow";
+  const menu = S.admin ? MENU_ADMIN : MENU_TRAB;
+  app.className = "app";
   const nombre = S.admin ? "Administración" : (S.yo?.nombre || "").split(" ")[0];
+  const actual = S.tab === "cocina" ? "c:" + C.sub : S.tab;
+  const titulo = menu.flatMap(([, it]) => it).find(([k]) => k === actual)?.[1] || "";
   app.innerHTML = `${head(`<span>${esc(nombre)}</span>${salirBtn()}`)}
-    <nav class="tabs">${tabs.map(([k, n]) => `<button data-tab="${k}" ${k === S.tab ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav>
-    <section id="vista"></section>`;
+    <div class="shell">
+      <div><button class="menubtn" id="menubtn" aria-expanded="false">${esc(titulo)} <span>Menú ▾</span></button>
+      <nav class="side" id="side">${menu.map(([g, it]) => `<h4>${g}</h4>${it.map(([k, n]) => `<button data-tab="${k}" ${k === actual ? 'aria-current="page"' : ""}>${n}</button>`).join("")}`).join("")}</nav></div>
+      <section><h1 class="sectitle">${esc(titulo)}</h1><div id="vista"></div></section>
+    </div>`;
   bindSalir();
-  app.querySelector(".tabs").onclick = e => { const k = e.target.dataset.tab; if (k) { S.tab = k; pintar(); } };
+  $("menubtn").onclick = () => { const o = $("side").classList.toggle("open"); $("menubtn").setAttribute("aria-expanded", o); };
+  $("side").onclick = e => { const k = e.target.dataset.tab; if (!k) return;
+    if (k.startsWith("c:")) { S.tab = "cocina"; C.sub = k.slice(2); } else S.tab = k; pintar(); window.scrollTo(0, 0); };
   VISTAS[S.tab]();
 }
 
@@ -684,9 +711,8 @@ VISTAS.cocina = async () => {
     catch (err) { v.innerHTML = `<div class="box">Esta sección aún no está activada (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-15-movimientos-stock.sql.</div>`; return; }
   }
   if (S.tab !== "cocina") return;
-  const subs = [["disponible", "Disponible hoy"], ["mise", "Mise en place"], ["produccion", "Producción"], ["vencimientos", "Vencimientos"], ["merma", "Merma"], ["conteo", "Conteo"], ["compras", "Compras"]].concat(S.admin ? [["resumen", "Resumen del mes"]] : []);
-  v.innerHTML = `<nav class="tabs" id="c-subs" style="margin-top:0">${subs.map(([k, n]) => `<button data-sub="${k}" ${k === C.sub ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav><div id="c-vista"></div>`;
-  $("c-subs").onclick = e => { const k = e.target.dataset.sub; if (k) { C.sub = k; VISTAS.cocina(); } };
+  if (C.sub === "resumen" && !S.admin) C.sub = "disponible";
+  v.innerHTML = `<div id="c-vista"></div>`;
   ({ resumen: cocinaResumen, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
 };
 
@@ -943,7 +969,7 @@ async function cocinaMise(){
         <td><input data-p="seguridad_pct" inputmode="numeric" style="width:60px" value="${it.seguridad_pct ?? 20}"></td><td><input data-p="tanda" inputmode="decimal" style="width:70px" value="${it.tanda != null ? String(it.tanda).replace(".", ",") : ""}"></td></tr>`).join("")}
       </tbody></table></div></div>` : ""}
   </div>`;
-  cv.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { C.pre = { item: b.dataset.reg, cant: arriba(Number(b.dataset.cant), C.items.find(i => i.clave === b.dataset.reg)?.unidad) }; C.sub = "produccion"; VISTAS.cocina(); });
+  cv.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { C.pre = { item: b.dataset.reg, cant: arriba(Number(b.dataset.cant), C.items.find(i => i.clave === b.dataset.reg)?.unidad) }; C.sub = "produccion"; pintar(); window.scrollTo(0, 0); });
   cv.querySelectorAll("[data-p]").forEach(inp => inp.onchange = () => guardarParam(inp, cocinaMise));
 }
 
