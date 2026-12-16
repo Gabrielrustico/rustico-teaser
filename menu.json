@@ -2561,7 +2561,7 @@
    "qr": false
   },
   "limonadasabores": {
-   "active": true,
+   "active": false,
    "catPos": 2700000,
    "category": "Jugo",
    "desc": "Limón, goma, sabor pulpa a elección: arandano, frambuesa, frutilla, mango y maracuyá",
@@ -4942,5 +4942,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-16T04:46:35+00:00"
+ "updated": "2026-12-16T19:56:43+00:00"
 }
