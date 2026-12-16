@@ -654,7 +654,7 @@ const ESTADO_MOV = { pendiente: ["Pendiente", "warn"], aplicado: ["En Fudo", ""]
 const TIPO_MOV = { produccion: "Producción", merma: "Merma", conteo: "Conteo" };
 const MOTIVOS = ["Vencido o en mal estado", "Quemado o mal preparado", "Se cayó o se rompió", "Devuelto por cliente", "Sobró y no se puede guardar", "Otro"];
 const C = { sub: "produccion", items: null, mes: hoyMes() };
-const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")";
+const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")" + (it.critico && C.sub === "conteo" ? " · crítico" : "");
 const leerNum = id => parseFloat(($(id)?.value || "").replace(",", "."));
 // Buscador con sugerencias propias (el <datalist> del navegador falla en algunos teléfonos).
 const sinTildes = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -689,7 +689,8 @@ VISTAS.cocina = async () => {
 async function cocinaForm(tipo){
   const cv = $("c-vista");
   const lista = C.items.filter(it => tipo === "produccion" ? (it.tipo === "insumo" && it.receta.length)
-    : tipo === "conteo" ? (it.tipo === "insumo" && it.critico) : true);
+    : tipo === "conteo" ? it.tipo === "insumo" : true);
+  if (tipo === "conteo") lista.sort((a, b) => (b.critico - a.critico) || a.nombre.localeCompare(b.nombre));
   const porEtiqueta = Object.fromEntries(lista.map(it => [etiqueta(it), it]));
   const desde = new Date(); desde.setDate(desde.getDate() - 14);
   let regs = [];
@@ -700,7 +701,7 @@ async function cocinaForm(tipo){
   const TXT = {
     produccion: ["Registrar producción", "Anota cada tanda apenas la termines, con lo que realmente salió. Fudo suma el elaborado y descuenta sus ingredientes.", "¿Qué preparaste?", "¿Cuánto salió?"],
     merma: ["Registrar merma", "Todo lo que se bota: insumos, preparaciones o un plato o trago completo. Fudo lo descuenta del stock.", "¿Qué se botó?", "¿Cuánto?"],
-    conteo: ["Conteo de críticos", "Una vez por semana cuenta lo que hay de cada insumo crítico y anótalo. No cambia Fudo: sirve para ver si el stock calza.", "¿Qué contaste?", "¿Cuánto hay?"],
+    conteo: ["Conteo", "Cuenta lo que hay de cualquier insumo y anótalo. Los críticos aparecen primero: cuéntalos una vez por semana. No cambia Fudo: sirve para ver si el stock calza.", "¿Qué contaste?", "¿Cuánto hay?"],
   }[tipo];
   const filas = regs.map(r => {
     const it = porClave[r.item]; const [est, cls] = ESTADO_MOV[r.estado] || [r.estado, ""];
@@ -712,7 +713,7 @@ async function cocinaForm(tipo){
       <br><span class="meta">${dia(r.momento)} ${hora(r.momento)}${quien ? " · " + esc(quien) : ""}${extra ? " · " + extra : ""}${dif}${val}</span></span>
       <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`;
   }).join("");
-  const vacioConteo = tipo === "conteo" && !lista.length ? `<div class="empty">Aún no hay insumos críticos. ${S.admin ? "Márcalos en Resumen del mes." : "El administrador debe marcarlos."}</div>` : "";
+  const vacioConteo = "";
   cv.innerHTML = `<div class="${S.admin ? "grid2" : "stack"}">
     <form class="box" id="fMov"><h2>${TXT[0]}</h2><p class="small muted">${TXT[1]}</p>${vacioConteo}
       <div class="fields">
@@ -788,7 +789,7 @@ async function cocinaResumen(){
     <div class="box"><h2>Conteos del mes</h2>${tabla(conteos.sort((a, b) => b.momento.localeCompare(a.momento)).map(r => { const it = porClave[r.item] || {}; return `<tr><td>${dia(r.momento)}</td><td>${esc(it.nombre || r.item)}</td><td class="num">${fmtCant(Number(r.cantidad), it.unidad || "")}</td><td class="num">${r.detalle ? fmtCant(r.detalle.stock_fudo, it.unidad || "") : "—"}</td><td class="num">${clp(r.valor || 0)}</td></tr>`; }), ["Día", "Insumo", "Contado", "En Fudo", "Diferencia $"])}</div>
     ${errores.length ? `<div class="box"><h2>Con error</h2>${errores.map(r => `<div class="row"><span>${TIPO_MOV[r.tipo]} · ${esc(porClave[r.item]?.nombre || r.item)} · ${dia(r.momento)}<br><span class="meta">${esc(r.error || "")}</span></span></div>`).join("")}</div>` : ""}
     <div class="box"><h2>Insumos críticos (conteo semanal)</h2>
-      <p class="small muted">Elige 5 a 10 insumos caros o que se pierden fácil. Aparecen en la pestaña Conteo.</p>
+      <p class="small muted">Elige 5 a 10 insumos caros o que se pierden fácil. Aparecen primero en la pestaña Conteo, para contarlos cada semana.</p>
       <div>${criticos.map(it => `<span class="pill" style="margin:0 6px 6px 0">${esc(it.nombre)} <button class="linkbtn" data-quitar="${it.clave}">✕</button></span>`).join("") || `<div class="empty">Ninguno todavía.</div>`}</div>
       <div class="fields" style="margin-top:10px"><div class="field full"><label for="c-crit">Agregar</label><input id="c-crit" autocomplete="off" placeholder="Escribe para buscar…"></div></div>
       <div class="actions"><button class="btn" id="c-crit-btn">Agregar a críticos</button></div></div>
