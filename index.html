@@ -490,46 +490,71 @@ document.getElementById("googleReview").href = GOOGLE_REVIEW_URL;
 document.getElementById("menuDate").textContent = MENU_UPDATED;
 
 const tabsEl = document.getElementById("tabs"), menuEl = document.getElementById("menu");
-const names = Object.keys(MENU);
+/* SECS: {sección: {type, items, grupos:[[subtítulo, productos], ...]}}. Parte con la selección de carta.js
+   y, cuando llega menu.json, pasa a ser la carta completa de Fudo (cartaDesdeFudo en carta.js). */
+let SECS = Object.fromEntries(Object.entries(MENU).map(([k, v]) => [k, {type: v.type, items: v.items, grupos: []}]));
 function head(name, price, tag){
   return `<div class="row"><h3>${esc(name)}${tag?String(tag).split(",").map(t => `<span class="tag">${esc(t.trim())}</span>`).join(""):""}</h3><span class="lead"></span><span class="price">${clp(price)}</span></div>`;
 }
+const src = img => fotoSrc(img, "");
+function lista(items){
+  return `<div class="list">${items.map(([n,p,d,,tag]) => `
+    <div class="item">${head(n,p,tag)}${d?`<p class="desc">${esc(d)}</p>`:""}</div>`).join("")}</div>`;
+}
 function render(cat){
-  const {type, items} = MENU[cat];
+  if (!SECS[cat]) cat = Object.keys(SECS)[0];
+  const {type, items, grupos} = SECS[cat];
+  let html = "";
   if (type === "pizzas") {
     const withImg = items.filter(i => i[3]), noImg = items.filter(i => !i[3]);
-    menuEl.innerHTML = `<div class="pizzas">${withImg.map(([n,p,d,img,tag]) => `
+    html = `<div class="pizzas">${withImg.map(([n,p,d,img,tag]) => `
       <article class="pizza">
-        <div class="ph"><img src="img/${img}.jpg" alt="Pizza ${esc(n)}" loading="lazy"></div>
+        <div class="ph"><img src="${esc(src(img))}" alt="Pizza ${esc(n)}" loading="lazy"></div>
         ${head(n,p,tag)}<p class="desc">${esc(d)}</p>
       </article>`).join("")}</div>
-      ${noImg.length ? `<p class="more-title">Más pizzas</p><div class="list">${noImg.map(([n,p,d,,tag]) => `
-        <div class="item">${head(n,p,tag)}<p class="desc">${esc(d)}</p></div>`).join("")}</div>` : ""}`;
-  } else {
+      ${noImg.length ? `<p class="more-title">Más pizzas</p>${lista(noImg)}` : ""}`;
+  } else if (items.length) {
     const photos = type === "photos";
-    menuEl.innerHTML = `<div class="list${photos?" photos":""}">${items.map(([n,p,d,img,tag]) => `
-      <div class="item">${photos?`<div class="thumb">${img?`<img src="img/${img}.jpg" alt="" loading="lazy">`:""}</div>`:""}
+    html = `<div class="list${photos?" photos":""}">${items.map(([n,p,d,img,tag]) => `
+      <div class="item">${photos?`<div class="thumb">${img?`<img src="${esc(src(img))}" alt="" loading="lazy">`:""}</div>`:""}
         ${head(n,p,tag)}${d?`<p class="desc">${esc(d)}</p>`:""}
       </div>`).join("")}</div>`;
   }
+  grupos.forEach(([sub, prods]) => {
+    if (!prods.length) return;
+    html += `${sub || items.length ? `<p class="more-title">${esc(sub || "Más opciones")}</p>` : ""}${lista(prods)}`;
+  });
+  menuEl.innerHTML = html;
   [...tabsEl.children].forEach(b => b.setAttribute("aria-selected", b.dataset.cat === cat));
 }
-names.forEach(n => {
-  const b = document.createElement("button");
-  b.className = "tab"; b.type = "button"; b.role = "tab"; b.dataset.cat = n; b.textContent = n;
-  b.addEventListener("click", () => render(n));
-  tabsEl.appendChild(b);
-});
-render(names[0]);
+function pestanas(){
+  tabsEl.innerHTML = "";
+  Object.keys(SECS).forEach(n => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.role = "tab"; b.dataset.cat = n; b.textContent = n;
+    b.addEventListener("click", () => render(n));
+    tabsEl.appendChild(b);
+  });
+}
+pestanas();
+render(Object.keys(SECS)[0]);
 
-/* Precios al día: GitHub lee Fudo varias veces al día y deja los precios en menu.json */
+/* Carta al día: GitHub lee Fudo varias veces al día y deja productos y precios en menu.json */
 fetch("menu.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(data => {
   if (!data || !data.products) return;
   aplicarPreciosFudo(data);
+  const secs = cartaDesdeFudo(data);
+  if (secs) SECS = Object.fromEntries(secs.map(([sec, dest, grupos]) => {
+    const type = (MENU[sec] || {}).type || "list";
+    // En pizzas, las que no están en la selección van junto a "Más pizzas"
+    if (type === "pizzas") { dest = dest.concat(...grupos.filter(g => !g[0]).map(g => g[1])); grupos = grupos.filter(g => g[0]); }
+    return [sec, {type, items: dest, grupos}];
+  }));
   if (data.updated) document.getElementById("menuDate").textContent =
     new Date(data.updated).toLocaleDateString("es-CL", {day:"numeric", month:"long", year:"numeric", timeZone:"America/Santiago"});
   const cur = tabsEl.querySelector('[aria-selected="true"]');
-  render(cur ? cur.dataset.cat : names[0]);
+  pestanas();
+  render(cur ? cur.dataset.cat : Object.keys(SECS)[0]);
 }).catch(() => {});
 
 /* Horario y estado "abierto ahora" en hora de Concepción */
