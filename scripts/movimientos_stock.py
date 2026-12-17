@@ -207,7 +207,7 @@ def main():
                  prefer="resolution=merge-duplicates,return=minimal")
 
     # ---- 2. Movimientos pendientes ----
-    pend = supa(clave, "movimientos_stock?estado=eq.pendiente&order=id&limit=300&select=id,tipo,item,cantidad")
+    pend = supa(clave, "movimientos_stock?estado=eq.pendiente&order=id&limit=300&select=id,tipo,item,cantidad,insumos")
     print(f"Movimientos pendientes: {len(pend)}")
     for m in pend:
         mid, tipo, cant = m["id"], m["tipo"], float(m["cantidad"])
@@ -226,8 +226,15 @@ def main():
             if it["tipo"] != "insumo" or not rec:
                 marcar({"estado": "error", "error": "No tiene receta en Fudo"})
                 continue
-            movs = [(it["fudo_id"], cant)] + [(r["id"], -cant * float(r["cantidad"])) for r in rec]
-            valor = cant * costo(it["fudo_id"])
+            reales = {int(x["id"]): float(x.get("cantidad") or 0) for x in (m.get("insumos") or []) if x.get("id") is not None}
+            if reales:
+                # Pesos reales que anotó el equipo; un ingrediente de la receta que no venga se descuenta según receta.
+                movs = [(it["fudo_id"], cant)] + [(i, -c) for i, c in reales.items() if c > 0]
+                movs += [(r["id"], -cant * float(r["cantidad"])) for r in rec if int(r["id"]) not in reales]
+                valor = sum(-d * costo(i) for i, d in movs[1:])
+            else:
+                movs = [(it["fudo_id"], cant)] + [(r["id"], -cant * float(r["cantidad"])) for r in rec]
+                valor = cant * costo(it["fudo_id"])
         elif tipo == "merma":
             if it["tipo"] == "producto" and not rec:
                 marcar({"estado": "error", "error": "Producto sin receta: descuéntalo a mano en Fudo"})
