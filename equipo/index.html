@@ -246,7 +246,8 @@ async function iniciar(){
       app.innerHTML = `${head(salirBtn())}<div class="box stack"><p>Tu correo <b>${esc(session.user.email)}</b> no está asociado a ninguna ficha.</p><p class="muted small">Pídele al administrador que registre este correo en tu ficha y vuelve a entrar.</p></div>`;
       return bindSalir();
     }
-    S.tab = S.admin ? "equipo" : "marcar";
+    S.tab = S.admin ? "equipo" : ASISTENCIA_ACTIVA ? "marcar" : "cocina";
+    if (!S.admin && !ASISTENCIA_ACTIVA) C.sub = "produccion";
     await cargar(); pintar();
   } catch (err) { app.innerHTML = `${head(salirBtn())}<div class="box">No pudimos cargar tus datos: ${esc(err.message)}</div>`; bindSalir(); }
 }
@@ -274,13 +275,15 @@ const vacDe = id => S.vac.filter(v => v.trabajador_id === id);
 // Menú lateral por grupos. "c:xxx" = sección de Cocina y barra.
 // Mise en place (producción diaria sugerida) en pausa hasta el inventario total: cambiar a true para mostrarla.
 const MISE_ACTIVA = false;
+// Asistencia (marcar entrada/salida) en pausa por ahora: cambiar a true para mostrarla.
+const ASISTENCIA_ACTIVA = false;
 const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
-const MENU_TRAB = [["Mi día", [["marcar","Marcar asistencia"]]], ["Cocina y barra", MENU_COCINA],
+const MENU_TRAB = [["Mi día", ASISTENCIA_ACTIVA ? [["marcar","Marcar asistencia"]] : []], ["Cocina y barra", MENU_COCINA],
   ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
 const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
-  ["Equipo", [["equipo","Trabajadores"],["asistencia","Asistencia"],["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
+  ["Equipo", [["equipo","Trabajadores"], ...(ASISTENCIA_ACTIVA ? [["asistencia","Asistencia"]] : []),["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
 function pintar(){
-  const menu = S.admin ? MENU_ADMIN : MENU_TRAB;
+  const menu = (S.admin ? MENU_ADMIN : MENU_TRAB).filter(([, it]) => it.length);
   app.className = "app";
   const nombre = S.admin ? "Administración" : (S.yo?.nombre || "").split(" ")[0];
   const actual = S.tab === "cocina" ? "c:" + C.sub : S.tab;
