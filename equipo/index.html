@@ -694,8 +694,12 @@ const areaDe = it => it.area || it.area_auto || "cocina";
 const enArea = it => areaDe(it) === C.area || areaDe(it) === "ambas";
 function selectorArea(alCambiar){
   if (!C.area) C.area = /bar/i.test(S.yo?.cargo || "") ? "barra" : "cocina";
-  setTimeout(() => { const n = $("sel-area"); if (n) n.onclick = e => { const a = e.target.dataset.area; if (!a || a === C.area) return;
-    C.area = a; localStorage.setItem("rc-area", a); alCambiar(); }; });
+  // Se escucha en el documento: la pantalla de Producción dibuja el selector después de cargar datos (async),
+  // así que el botón todavía no existe cuando se arma.
+  C.alCambiarArea = alCambiar;
+  if (!C.escuchaArea) { C.escuchaArea = true; document.addEventListener("click", e => {
+    const b = e.target.closest("#sel-area [data-area]"); if (!b) return; const a = b.dataset.area; if (a === C.area) return;
+    C.area = a; localStorage.setItem("rc-area", a); C.alCambiarArea && C.alCambiarArea(); }); }
   return `<nav class="tabs" id="sel-area" style="margin:0 0 14px">${[["cocina", "Cocina"], ["barra", "Barra"]].map(([k, n]) => `<button type="button" data-area="${k}" ${k === C.area ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav>`;
 }
 const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nombre + " (" + it.unidad + ")" + (it.critico && C.sub === "conteo" ? " · crítico" : "");
