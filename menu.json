@@ -4012,12 +4012,13 @@
    "qr": false
   },
   "redbulltradicional": {
-   "active": false,
-   "catPos": 3900000,
-   "category": "Bebidas acompañante (sin precio adicional para SOLO LICORES)",
-   "name": "Redbull tradicional",
-   "pos": 21100000,
-   "price": 0,
+   "active": true,
+   "catPos": 3300000,
+   "category": "Energéticas",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/58",
+   "name": "Red Bull Tradicional",
+   "pos": 8600000,
+   "price": 4500,
    "qr": false
   },
   "redbullverde": {
@@ -4107,14 +4108,14 @@
    "qr": false
   },
   "rucula": {
-   "active": false,
+   "active": true,
    "catPos": 400000,
    "category": "Pizzas",
-   "desc": "Pomodoro, fior di latte, rúcula, prosciutto, reducción de aceto balsámico y grana padano.",
-   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/348",
-   "name": "Pizza Rúcula",
-   "pos": 30700000,
-   "price": 14900,
+   "desc": "Pomodoro, fior di latte, rúcula, prosciutto, aceto balsámico reducido, y grana padano.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/17",
+   "name": "Pizza Rucula",
+   "pos": 15900000,
+   "price": 16990,
    "qr": false
   },
   "ruculaagregado": {
@@ -4236,15 +4237,15 @@
    "qr": false
   },
   "salmon": {
-   "active": false,
+   "active": true,
    "catPos": 400000,
    "category": "Pizzas",
-   "desc": "Fior di latte, mascarpone, salmón ahumado, alcaparras, cebolla morada y jugo de limón.",
-   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/349",
-   "name": "Pizza Salmón",
-   "pos": 30800000,
-   "price": 17900,
-   "qr": true
+   "desc": "Fior di latte, mascarpone, salmón, cebolla morada, eneldo, jugo de limón y alcaparras.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/150",
+   "name": "Pizza de Salmón",
+   "pos": 14700000,
+   "price": 18900,
+   "qr": false
   },
   "salmonahumadoagregado": {
    "active": true,
@@ -4464,13 +4465,14 @@
    "qr": false
   },
   "tartardesalmon": {
-   "active": false,
+   "active": true,
    "catPos": 200000,
    "category": "Para compartir",
-   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/347",
-   "name": "Tartar de salmón",
-   "pos": 30600000,
-   "price": 11900,
+   "desc": "Salmón, palta, cebolla morada, alcaparras y jugo de limón.",
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/161",
+   "name": "Tártar de Salmon",
+   "pos": 17900000,
+   "price": 13990,
    "qr": false
   },
   "tedilmah": {
@@ -4594,13 +4596,14 @@
    "qr": false
   },
   "tiramisu": {
-   "active": false,
+   "active": true,
    "catPos": 700000,
    "category": "Postres",
-   "name": "Tiramisú",
-   "pos": 31000000,
+   "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/12",
+   "name": "Tiramisu",
+   "pos": 18100000,
    "price": 5500,
-   "qr": true
+   "qr": false
   },
   "toallainterfoliadabano": {
    "active": true,
@@ -4942,5 +4945,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-16T19:56:43+00:00"
+ "updated": "2026-12-17T13:51:02+00:00"
 }
