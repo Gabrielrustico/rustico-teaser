@@ -142,3 +142,6 @@ create policy proy_leer on public.cocina_proyeccion for select to authenticated 
 -- el administrador puede fijar otra en "area". 'ambas' aparece en las dos listas.
 alter table public.stock_items add column if not exists area_auto text check (area_auto in ('cocina', 'barra', 'ambas'));
 alter table public.stock_items add column if not exists area text check (area in ('cocina', 'barra', 'ambas'));
+
+-- Producción con el peso real de cada ingrediente (ver 2026-12-17-produccion-ingredientes.sql).
+alter table public.movimientos_stock add column if not exists insumos jsonb;

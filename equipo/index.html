@@ -277,7 +277,7 @@ const MISE_ACTIVA = false;
 const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
 const MENU_TRAB = [["Mi día", [["marcar","Marcar asistencia"]]], ["Cocina y barra", MENU_COCINA],
   ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
-const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:resumen","Resumen del mes"]]],
+const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
   ["Equipo", [["equipo","Trabajadores"],["asistencia","Asistencia"],["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
 function pintar(){
   const menu = S.admin ? MENU_ADMIN : MENU_TRAB;
@@ -725,9 +725,9 @@ VISTAS.cocina = async () => {
     catch (err) { v.innerHTML = `<div class="box">Esta sección aún no está activada (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-15-movimientos-stock.sql.</div>`; return; }
   }
   if (S.tab !== "cocina") return;
-  if (C.sub === "resumen" && !S.admin) C.sub = "disponible";
+  if ((C.sub === "resumen" || C.sub === "recetas") && !S.admin) C.sub = "disponible";
   v.innerHTML = `<div id="c-vista"></div>`;
-  ({ resumen: cocinaResumen, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
+  ({ resumen: cocinaResumen, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
 };
 
 async function cocinaForm(tipo){
@@ -767,7 +767,12 @@ async function cocinaForm(tipo){
     <form class="box" id="fMov"><h2>${TXT[0]}</h2><p class="small muted">${TXT[1]}</p>${vacioConteo}${tipo === "produccion" ? `<div class="chips" id="mv-chips">${frecuentes(regs, lista).map(it => `<button type="button" data-k="${it.clave}">${esc(it.nombre)}</button>`).join("")}</div>` : ""}
       <div class="fields">
         <div class="field full"><label for="mv-item">${TXT[2]}</label><input id="mv-item" required autocomplete="off" placeholder="Escribe para buscar…"></div>
-        <div class="field"><label for="mv-cant">${TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="Ej: 2,5"></div>
+        ${tipo === "produccion" ? `<div class="field full" id="mv-ings-wrap" hidden><label>Peso inicial de cada ingrediente</label>
+          <p class="small muted" style="margin:0 0 6px">Pesa y anota lo que entró de cada uno. Si usaste algo que no está en la lista, agrégalo abajo.</p>
+          <div id="mv-ings"></div>
+          <div style="margin-top:8px"><input id="mv-extra" autocomplete="off" placeholder="+ Agregar ingrediente extra…"></div>
+          <button type="button" class="linkbtn" id="mv-receta" style="margin-top:8px">Completar los vacíos con la receta</button></div>` : ""}
+        <div class="field"><label for="mv-cant">${tipo === "produccion" ? "¿Cuánto salió? (rendimiento final)" : TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="Ej: 2,5"></div>
         ${tipo === "produccion" ? `<div class="field"><label for="mv-vence">Vence</label><input id="mv-vence" type="date" required min="${hoyISO()}"></div>` : ""}
         ${tipo === "merma" ? `<div class="field"><label for="mv-motivo">Motivo</label><select id="mv-motivo" required><option value="">Elige…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join("")}</select></div>` : ""}
         <div class="field full"><label for="mv-nota">Nota (opcional)</label><input id="mv-nota" placeholder="${tipo === "produccion" ? "Ej: rindió menos, faltó crema…" : tipo === "merma" ? "Ej: mesa 7, se quemó en el horno" : "Ej: botella abierta a la mitad"}"></div>
@@ -784,12 +789,23 @@ async function cocinaForm(tipo){
   const info = () => {
     const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant"); const k = isFinite(c) && c > 0 ? c : 1;
     $("mv-uni").textContent = it ? "(" + it.unidad + ")" : "";
+    if (tipo === "produccion") return pintarIngs(it, c);
     if (!it || tipo === "conteo") return $("mv-info").textContent = "";
     if (tipo === "merma" && it.tipo === "insumo") return $("mv-info").textContent = "";
     const pre = tipo === "produccion" ? "Se descontará: " : "Se descontarán sus ingredientes: ";
     $("mv-info").innerHTML = pre + it.receta.map(r => esc(r.nombre) + " " + fmtCant(k * r.cantidad, r.unidad)).join(" · ") + (k === c ? "" : " (por 1 " + it.unidad + ")");
   };
   buscador("mv-item", lista, info); $("mv-item").addEventListener("input", info); $("mv-cant").oninput = info;
+  if (tipo === "produccion") {
+    C.ings = []; C.ingsDe = null;
+    const insumos = C.items.filter(i => i.tipo === "insumo");
+    buscador("mv-extra", insumos, () => { const x = insumos.find(i => etiqueta(i) === $("mv-extra").value); $("mv-extra").value = "";
+      if (!x || C.ings.some(g => g.id === x.fudo_id)) return;
+      C.ings.push({ id: x.fudo_id, nombre: x.nombre, unidad: x.unidad, receta: 0, extra: true, val: "" }); info(); });
+    $("mv-receta").onclick = () => { const c = leerNum("mv-cant");
+      if (!(c > 0)) return say("mv-status", "Primero anota cuánto salió.", true);
+      C.ings.forEach(g => { if (g.val === "" && !g.extra) g.val = String(Math.round(c * g.receta * 1000) / 1000).replace(".", ","); }); info(); };
+  }
   if (C.pre && tipo === "produccion") { const it = lista.find(i => i.clave === C.pre.item);
     if (it) { $("mv-item").value = etiqueta(it); $("mv-cant").value = String(C.pre.cant).replace(".", ","); info(); $("mv-cant").focus(); } C.pre = null; }
   $("fMov").onsubmit = async e => {
@@ -797,10 +813,20 @@ async function cocinaForm(tipo){
     const it = porEtiqueta[$("mv-item").value]; const c = leerNum("mv-cant");
     if (!it) return say("mv-status", "Elige una opción de la lista.", true);
     if (!(c > 0) && !(tipo === "conteo" && c === 0)) return say("mv-status", "Escribe una cantidad válida.", true);
+    let insumos = null;
+    if (tipo === "produccion") {
+      const falta = C.ings.find(g => !(parseFloat(String(g.val).replace(",", ".")) >= 0));
+      if (falta) return say("mv-status", `Falta el peso de ${falta.nombre}. Si no lo pesaste, toca "Completar los vacíos con la receta".`, true);
+      insumos = C.ings.map(g => ({ id: g.id, nombre: g.nombre, unidad: g.unidad, cantidad: parseFloat(String(g.val).replace(",", ".")), receta: Math.round(c * g.receta * 10000) / 10000, extra: g.extra }));
+      const d = difsDe(insumos), firma = JSON.stringify([c, insumos]);
+      if (d.length && C.alertaOk !== firma) { C.alertaOk = firma;
+        return say("mv-status", `⚠️ Muy distinto a la receta: ${d.map(x => x.texto).join(" · ")}. Revisa los pesos y lo que salió. Si están bien, toca Registrar de nuevo: quedará marcado para revisión.`, true); }
+    }
     $("mv-btn").disabled = true;
     try {
       await q(sb.from("movimientos_stock").insert({ tipo, item: it.clave, cantidad: c, motivo: tipo === "merma" ? $("mv-motivo").value : null,
-        nota: $("mv-nota").value.trim() || null, trabajador_id: S.yo?.id || null, vence: tipo === "produccion" ? $("mv-vence").value : null }));
+        nota: $("mv-nota").value.trim() || null, trabajador_id: S.yo?.id || null, vence: tipo === "produccion" ? $("mv-vence").value : null,
+        ...(insumos ? { insumos } : {}) }));
       toast("Registrado. Se carga en Fudo en unos minutos."); cocinaForm(tipo);
     } catch (err) { say("mv-status", "No se pudo registrar: " + err.message, true); $("mv-btn").disabled = false; }
   };
@@ -809,6 +835,31 @@ async function cocinaForm(tipo){
     try { await q(sb.from("movimientos_stock").update({ estado: "anulado" }).eq("id", b.dataset.anular)); toast("Registro anulado"); cocinaForm(tipo); }
     catch (err) { toast("No se pudo anular: " + err.message); }
   });
+}
+
+// Producción: lista de ingredientes de la receta para anotar el peso real que entró (y extras).
+function pintarIngs(it, c){
+  const wrap = $("mv-ings-wrap"); if (!wrap) return;
+  if (!it) { wrap.hidden = true; $("mv-info").textContent = ""; return; }
+  if (C.ingsDe !== it.clave) { C.ingsDe = it.clave; C.ings = it.receta.map(r => ({ id: r.id, nombre: r.nombre, unidad: r.unidad, receta: Number(r.cantidad), extra: false, val: "" })); }
+  wrap.hidden = false;
+  const ok = c > 0;
+  $("mv-ings").innerHTML = C.ings.map((g, i) => `<div class="row"><span><span class="name">${esc(g.nombre)}</span>${g.extra ? ` <span class="pill">extra</span>` : ""}
+      <br><span class="meta">${g.extra ? "No está en la receta" : ok ? `Según receta para ${fmtCant(c, it.unidad)}: ${fmtCant(Math.round(c * g.receta * 1000) / 1000, g.unidad)}` : `Receta: ${fmtCant(g.receta, g.unidad)} por 1 ${it.unidad}`}</span></span>
+      <span style="white-space:nowrap"><input data-ing="${i}" inputmode="decimal" style="width:90px" value="${esc(g.val)}" placeholder="0"> ${g.unidad}${g.extra ? ` <button type="button" class="linkbtn" data-quitaring="${i}">✕</button>` : ""}</span></div>`).join("")
+    || `<div class="empty">Esta preparación no tiene receta en Fudo.</div>`;
+  $("mv-ings").querySelectorAll("[data-ing]").forEach(inp => inp.oninput = () => { C.ings[inp.dataset.ing].val = inp.value.trim(); });
+  $("mv-ings").querySelectorAll("[data-quitaring]").forEach(b => b.onclick = () => { C.ings.splice(Number(b.dataset.quitaring), 1); pintarIngs(it, c); });
+  $("mv-info").textContent = "";
+}
+// Rendimiento de una tanda con pesos: el ingrediente principal (el de más peso en la receta) contra lo que salió.
+function rendimiento(r, it){
+  const ins = (r.insumos || []).filter(x => !x.extra);
+  if (!ins.length) return "";
+  const main = ins.reduce((a, b) => (b.receta > a.receta ? b : a));
+  const pct = main.cantidad > 0 && main.unidad === (it?.unidad || "") ? ` (${Math.round(Number(r.cantidad) / main.cantidad * 100)}%)` : "";
+  const distintos = ins.filter(x => x.receta > 0 && Math.abs(x.cantidad / x.receta - 1) > 0.1).length + (r.insumos || []).filter(x => x.extra).length;
+  return ` · ${esc(main.nombre)} ${fmtCant(main.cantidad, main.unidad)} → ${fmtCant(Number(r.cantidad), it?.unidad || "")}${pct}${distintos ? ` · ${distintos} distinto${distintos > 1 ? "s" : ""} a la receta` : ""}`;
 }
 
 // Inicio (5:00) del día, la semana (lunes) o el mes de la jornada actual.
@@ -853,7 +904,7 @@ function resumenProduccion(regs){
     <details ${per === "hoy" ? "open" : ""} style="margin-top:16px"><summary><b>Detalle de cada tanda (${rs.length})</b></summary>
     ${rs.slice(0, 200).map(r => { const it = porClave[r.item] || {}; const [est, cls] = ESTADO_MOV[r.estado] || [r.estado, ""];
       return `<div class="row"><span><span class="name">${esc(it.nombre || r.item)}</span> · ${fmtCant(Number(r.cantidad), it.unidad || "")}
-        <br><span class="meta">${per === "hoy" ? "" : dia(r.momento) + " "}${hora(r.momento)} · ${esc(quien(r))}${r.vence ? " · vence " + fechaCorta(r.vence) : ""}${r.nota ? " · " + esc(r.nota) : ""}</span></span>
+        <br><span class="meta">${per === "hoy" ? "" : dia(r.momento) + " "}${hora(r.momento)} · ${esc(quien(r))}${r.vence ? " · vence " + fechaCorta(r.vence) : ""}${rendimiento(r, it)}${r.nota ? " · " + esc(r.nota) : ""}</span></span>
         <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" && (S.admin || r.trabajador_id === S.yo?.id) ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`; }).join("") || `<div class="empty">—</div>`}</details>`;
   $("prod-per").onclick = e => { const k = e.target.dataset.per; if (k) { C.per = k; resumenProduccion(regs); } };
   box.querySelectorAll("[data-anular]").forEach(b => b.onclick = async () => {
@@ -900,6 +951,79 @@ async function cocinaVencimientos(){
         await cerrar(l.id, "botado"); toast("Merma registrada y tanda cerrada"); cocinaVencimientos(); }
       catch (err) { toast("No se pudo: " + err.message); } };
   });
+}
+
+// Diferencias de una tanda contra la receta: ingredientes con más de UMBRAL de diferencia y extras.
+const UMBRAL_RECETA = 0.15;
+function difsDe(insumos){
+  return (insumos || []).filter(x => x.extra ? x.cantidad > 0 : x.receta > 0 && Math.abs(x.cantidad / x.receta - 1) > UMBRAL_RECETA).map(x => {
+    const pct = x.extra ? null : Math.round((x.cantidad / x.receta - 1) * 100);
+    return { ...x, pct, texto: x.extra ? `${x.nombre} ${fmtCant(x.cantidad, x.unidad)} (extra)` : `${x.nombre} ${pct > 0 ? "+" : ""}${pct}% (${fmtCant(x.cantidad, x.unidad)} vs ${fmtCant(x.receta, x.unidad)})` };
+  });
+}
+
+// Solo administrador: alertas de tandas distintas a la receta, rendimiento real y cambios de receta con aprobación.
+async function cocinaRecetas(){
+  const cv = $("c-vista");
+  const desde = new Date(); desde.setDate(desde.getDate() - 90);
+  let regs, cambios;
+  try {
+    regs = (await q(sb.from("movimientos_stock").select("*").eq("tipo", "produccion").gte("momento", desde.toISOString()).neq("estado", "anulado").order("momento", { ascending: false }).limit(3000))).filter(r => r.insumos?.length);
+    cambios = await q(sb.from("cambios_receta").select("*").order("creado", { ascending: false }).limit(200));
+  } catch (err) { cv.innerHTML = `<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
+  if (C.sub !== "recetas" || !$("c-vista")) return;
+  const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
+  const tabla = (filas, cab) => filas.length ? `<div class="tablewrap"><table><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody></table></div>` : `<div class="empty">Sin datos todavía.</div>`;
+  const alertas = regs.map(r => ({ r, d: difsDe(r.insumos) })).filter(x => x.d.length);
+  // Promedio real por 1 unidad producida, por preparación (tandas desde el último cambio aprobado de esa receta).
+  const ultimoCambio = k => cambios.find(c => c.item === k && (c.estado === "aprobado" || c.estado === "aplicado"))?.creado || "";
+  const ag = {};
+  regs.forEach(r => { if (r.momento < ultimoCambio(r.item)) return;
+    const a = ag[r.item] ||= { n: 0, cant: 0, ings: {} }; a.n++; a.cant += Number(r.cantidad);
+    r.insumos.forEach(x => { const g = a.ings[x.id] ||= { id: x.id, nombre: x.nombre, unidad: x.unidad, real: 0, receta: 0, extra: x.extra }; g.real += Number(x.cantidad) || 0; g.receta += Number(x.receta) || 0; }); });
+  const MIN_TANDAS = 3;
+  const sugerencias = Object.entries(ag).map(([k, a]) => {
+    const it = porClave[k]; if (!it) return null;
+    const ings = Object.values(a.ings).map(g => ({ ...g, porUno: g.real / a.cant, dif: g.receta > 0 ? g.real / g.receta - 1 : null }));
+    const distinto = ings.some(g => g.extra ? g.real > 0 : Math.abs(g.dif) > 0.1);
+    const rechazada = cambios.find(c => c.item === k && c.estado === "rechazado" && c.tandas >= a.n);
+    const pendiente = cambios.find(c => c.item === k && c.estado === "pendiente");
+    return { k, it, a, ings, distinto, listo: a.n >= MIN_TANDAS && distinto && !rechazada && !pendiente };
+  }).filter(Boolean);
+  const ESTADO_CAMBIO = { pendiente: ["Esperando tu aprobación", "warn"], aprobado: ["Aprobado · falta cargarlo en Fudo", "warn"], rechazado: ["Rechazado", "off"], aplicado: ["Cargado en Fudo", ""] };
+  cv.innerHTML = `<div class="stack">
+    <p class="small muted">Cuando el equipo registra una producción anota el peso de cada ingrediente y lo que salió. Aquí se compara con la receta de Fudo. Ninguna receta cambia sin tu aprobación.</p>
+    <div class="box"><h2>Alertas: tandas muy distintas a la receta (${alertas.length})</h2>
+      <p class="small muted">Más de ${Math.round(UMBRAL_RECETA * 100)}% de diferencia en algún ingrediente, o ingredientes extra. Últimos 90 días.</p>
+      ${alertas.slice(0, 50).map(({ r, d }) => { const it = porClave[r.item] || {};
+        return `<div class="row"><span><span class="name">${esc(it.nombre || r.item)}</span> · ${fmtCant(Number(r.cantidad), it.unidad || "")}
+          <br><span class="meta">${dia(r.momento)} ${hora(r.momento)} · ${esc(trabPor(r.trabajador_id)?.nombre || "Administración")}${r.nota ? " · " + esc(r.nota) : ""}</span>
+          <br><span class="meta">${d.map(x => esc(x.texto)).join(" · ")}</span></span><span class="pill warn">Revisar</span></div>`; }).join("") || `<div class="empty">Ninguna tanda fuera de rango. 👌</div>`}</div>
+    <div class="box"><h2>Rendimiento real vs receta</h2>
+      <p class="small muted">Promedio de lo que entró por cada 1 kg, L o unidad producida, desde el último cambio de receta. Con ${MIN_TANDAS} tandas o más y diferencias sobre 10%, aparece la opción de actualizar la receta.</p>
+      ${sugerencias.map(sg => `<div style="margin:14px 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+          <span><b>${esc(sg.it.nombre)}</b> <span class="meta">${sg.a.n} tanda${sg.a.n > 1 ? "s" : ""} con pesos · ${fmtCant(Math.round(sg.a.cant * 100) / 100, sg.it.unidad)}</span></span>
+          ${sg.listo ? `<span><button class="btn btn-gold" data-aprobar="${sg.k}">Aprobar receta con lo real</button> <button class="linkbtn" data-rechazar="${sg.k}">Mantener la actual</button></span>` : sg.a.n < MIN_TANDAS && sg.distinto ? `<span class="meta">Faltan ${MIN_TANDAS - sg.a.n} tanda(s) para proponer cambio</span>` : ""}</div>
+        ${tabla(sg.ings.map(g => `<tr><td>${esc(g.nombre)}</td><td class="num">${g.extra ? "extra" : fmtCant(Math.round(g.receta / sg.a.cant * 1000) / 1000, g.unidad)}</td><td class="num">${fmtCant(Math.round(g.porUno * 1000) / 1000, g.unidad)}</td>
+          <td class="num">${g.dif === null ? "—" : `<span class="pill ${Math.abs(g.dif) > 0.1 ? "warn" : ""}">${g.dif > 0 ? "+" : ""}${Math.round(g.dif * 100)}%</span>`}</td></tr>`), ["Ingrediente", "Receta por 1", "Real por 1", "Diferencia"])}`).join("") || `<div class="empty">Todavía no hay tandas registradas con pesos.</div>`}</div>
+    <div class="box"><h2>Historial de cambios de receta</h2>
+      ${cambios.map(c => { const it = porClave[c.item] || {}; const [e, cls] = ESTADO_CAMBIO[c.estado] || [c.estado, ""];
+        return `<div class="row"><span><span class="name">${esc(it.nombre || c.item)}</span> · ${dia(c.creado)} · ${c.tandas} tandas
+          <br><span class="meta">${(c.receta_nueva || []).map(x => { const a = (c.receta_actual || []).find(y => y.id === x.id); return esc(x.nombre) + " " + (a ? fmtCant(a.cantidad, x.unidad) + " → " : "") + fmtCant(x.cantidad, x.unidad); }).join(" · ")}</span></span>
+          <span style="text-align:right"><span class="pill ${cls}">${e}</span>${c.estado === "aprobado" ? `<br><button class="linkbtn" data-aplicado="${c.id}">Ya está en Fudo</button>` : ""}</span></div>`; }).join("") || `<div class="empty">Sin cambios todavía.</div>`}
+      <p class="small muted" style="margin-top:8px">Fudo no permite cambiar recetas por su API: una receta aprobada se carga a mano en Fudo (o me lo pides y la cargo yo). Las cantidades aquí son brutas, tal como se pesan.</p></div>
+  </div>`;
+  const guardar = async (k, estado) => { const sg = sugerencias.find(x => x.k === k); if (!sg) return;
+    const receta_nueva = sg.ings.filter(g => g.porUno > 0).map(g => ({ id: g.id, nombre: g.nombre, unidad: g.unidad, cantidad: Math.round(g.porUno * 10000) / 10000 }));
+    const receta_actual = sg.it.receta.map(r => ({ id: r.id, nombre: r.nombre, unidad: r.unidad, cantidad: r.cantidad }));
+    try { await q(sb.from("cambios_receta").insert({ item: k, receta_actual, receta_nueva, tandas: sg.a.n, estado }));
+      toast(estado === "aprobado" ? "Receta aprobada: falta cargarla en Fudo" : "Se mantiene la receta actual"); cocinaRecetas(); }
+    catch (err) { toast("No se pudo guardar: " + err.message); } };
+  cv.querySelectorAll("[data-aprobar]").forEach(b => b.onclick = () => { if (confirm("¿Aprobar la nueva receta con el promedio real?")) guardar(b.dataset.aprobar, "aprobado"); });
+  cv.querySelectorAll("[data-rechazar]").forEach(b => b.onclick = () => guardar(b.dataset.rechazar, "rechazado"));
+  cv.querySelectorAll("[data-aplicado]").forEach(b => b.onclick = async () => {
+    try { await q(sb.from("cambios_receta").update({ estado: "aplicado", aplicado: new Date().toISOString() }).eq("id", b.dataset.aplicado)); toast("Marcado como cargado"); cocinaRecetas(); }
+    catch (err) { toast("No se pudo guardar: " + err.message); } });
 }
 
 async function cocinaResumen(){
