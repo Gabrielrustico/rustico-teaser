@@ -1,0 +1,29 @@
+name: Movimientos de stock a Fudo
+
+# Aplica en Fudo lo que el equipo registra en rusti-co.cl/equipo → Cocina y barra (producción, merma y conteo):
+# ajusta el stock en Fudo según cada registro. No escribe nada en el repositorio.
+on:
+  schedule:
+    # Cada 15 minutos de 8:00 a 1:00 (hora de Chile, verano). GitHub a veces atrasa las corridas.
+    - cron: "*/15 0-4,11-23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Nunca dos corridas a la vez (evita aplicar dos veces el mismo registro).
+concurrency:
+  group: movimientos-stock
+  cancel-in-progress: false
+
+jobs:
+  movimientos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aplicar movimientos pendientes
+        env:
+          FUDO_API_KEY: ${{ secrets.FUDO_API_KEY }}
+          FUDO_API_SECRET: ${{ secrets.FUDO_API_SECRET }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 scripts/movimientos_stock.py
