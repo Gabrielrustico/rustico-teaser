@@ -498,9 +498,10 @@ function head(name, price, tag){
   return `<div class="row"><h3>${esc(name)}${tag?String(tag).split(",").map(t => `<span class="tag">${esc(t.trim())}</span>`).join(""):""}</h3><span class="lead"></span><span class="price">${clp(price)}</span></div>`;
 }
 const src = img => fotoSrc(img, "");
-function lista(items){
-  return `<div class="list">${items.map(([n,p,d,,tag]) => `
-    <div class="item">${head(n,p,tag)}${d?`<p class="desc">${esc(d)}</p>`:""}</div>`).join("")}</div>`;
+function lista(items, photos = items.some(i => i[3])){
+  return `<div class="list${photos?" photos":""}">${items.map(([n,p,d,img,tag]) => `
+    <div class="item">${photos?`<div class="thumb">${img?`<img src="${esc(src(img))}" alt="" loading="lazy">`:""}</div>`:""}
+      ${head(n,p,tag)}${d?`<p class="desc">${esc(d)}</p>`:""}</div>`).join("")}</div>`;
 }
 function render(cat){
   if (!SECS[cat]) cat = Object.keys(SECS)[0];
@@ -513,13 +514,9 @@ function render(cat){
         <div class="ph"><img src="${esc(src(img))}" alt="Pizza ${esc(n)}" loading="lazy"></div>
         ${head(n,p,tag)}<p class="desc">${esc(d)}</p>
       </article>`).join("")}</div>
-      ${noImg.length ? `<p class="more-title">Más pizzas</p>${lista(noImg)}` : ""}`;
+      ${noImg.length ? `<p class="more-title">Más pizzas</p>${lista(noImg, false)}` : ""}`;
   } else if (items.length) {
-    const photos = type === "photos";
-    html = `<div class="list${photos?" photos":""}">${items.map(([n,p,d,img,tag]) => `
-      <div class="item">${photos?`<div class="thumb">${img?`<img src="${esc(src(img))}" alt="" loading="lazy">`:""}</div>`:""}
-        ${head(n,p,tag)}${d?`<p class="desc">${esc(d)}</p>`:""}
-      </div>`).join("")}</div>`;
+    html = lista(items, type === "photos" || items.some(i => i[3]));
   }
   grupos.forEach(([sub, prods]) => {
     if (!prods.length) return;
