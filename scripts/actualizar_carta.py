@@ -83,7 +83,13 @@ def main():
             item["pos"] = a["position"]
         if cat_pos.get(cat) is not None:
             item["catPos"] = cat_pos[cat]
-        products[norm(name)] = item
+        # Dos productos pueden tener el mismo nombre normalizado (uno viejo desactivado y el vigente):
+        # nunca dejar que uno inactivo o fuera del QR tape al que se vende.
+        k = norm(name)
+        prev = products.get(k)
+        if prev and (prev["active"], prev["qr"]) > (item["active"], item["qr"]):
+            continue
+        products[k] = item
     if not products:
         print("Fudo no devolvió productos; se mantiene el menu.json anterior.")
         return 1
