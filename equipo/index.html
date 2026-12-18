@@ -280,7 +280,7 @@ const ASISTENCIA_ACTIVA = false;
 const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
 const MENU_TRAB = [["Mi día", ASISTENCIA_ACTIVA ? [["marcar","Marcar asistencia"]] : []], ["Cocina y barra", MENU_COCINA],
   ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
-const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
+const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:catalogo","Recetas de producción"], ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
   ["Equipo", [["equipo","Trabajadores"], ...(ASISTENCIA_ACTIVA ? [["asistencia","Asistencia"]] : []),["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
 function pintar(){
   const menu = (S.admin ? MENU_ADMIN : MENU_TRAB).filter(([, it]) => it.length);
@@ -732,9 +732,9 @@ VISTAS.cocina = async () => {
     catch (err) { v.innerHTML = `<div class="box">Esta sección aún no está activada (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-15-movimientos-stock.sql.</div>`; return; }
   }
   if (S.tab !== "cocina") return;
-  if ((C.sub === "resumen" || C.sub === "recetas") && !S.admin) C.sub = "disponible";
+  if ((C.sub === "resumen" || C.sub === "recetas" || C.sub === "catalogo") && !S.admin) C.sub = "disponible";
   v.innerHTML = `<div id="c-vista"></div>`;
-  ({ resumen: cocinaResumen, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
+  ({ resumen: cocinaResumen, catalogo: cocinaCatalogo, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
 };
 
 async function cocinaForm(tipo){
@@ -970,6 +970,39 @@ function difsDe(insumos){
 }
 
 // Solo administrador: alertas de tandas distintas a la receta, rendimiento real y cambios de receta con aprobación.
+// Todas las preparaciones que se pueden registrar en Producción (insumos de Fudo con receta) y las que podrían faltar.
+function cocinaCatalogo(){
+  const cv = $("c-vista");
+  const sel = selectorArea(cocinaCatalogo);
+  const insumos = C.items.filter(it => it.tipo === "insumo");
+  const usadoEn = {};
+  C.items.forEach(it => (it.receta || []).forEach(r => (usadoEn[r.id] ||= []).push(it.nombre)));
+  const conReceta = insumos.filter(it => it.receta?.length && enArea(it));
+  // Candidatos: sin receta y con nombre o categoría de preparación propia. "Se compra hecho" los oculta (en este navegador).
+  const ocultos = JSON.parse(localStorage.getItem("rc-comprado-hecho") || "[]");
+  const PREP = /mezcla|salsa|base|masa|frit|asad|marinad|reducc|pesto|dressing|pastelera|coulis|mermelada|cocid|preparad|porcionad|picad|molid|salted|caramelizad|confitad|encurtid|almibar|jarabe|infusi|macerad/i;
+  const posibles = insumos.filter(it => !it.receta?.length && enArea(it) && !ocultos.includes(it.clave) && (/elaborad/i.test(it.categoria || "") || PREP.test(it.nombre)))
+    .map(it => ({ it, motivo: /elaborad/i.test(it.categoria || "") ? "Está en una categoría de elaborados" : "El nombre parece una preparación" }));
+  const f = sinTildes(C.filtroCat || "");
+  const pasa = it => !f || sinTildes(it.nombre + " " + (it.receta || []).map(r => r.nombre).join(" ")).includes(f);
+  const cant = (r) => fmtCant(r.cantidad, r.unidad) + (Math.abs(r.cantidad - r.neto) > 1e-6 ? ` <span class="meta">(neto ${fmtCant(r.neto, r.unidad)})</span>` : "");
+  cv.innerHTML = `${sel}<div class="stack">
+    <div class="box"><h2>Preparaciones con receta</h2>
+      <p class="small muted">Lo que el equipo puede registrar en Producción, con la receta que hoy tiene Fudo por cada 1 kg, L o unidad producida. Las cantidades son brutas (como se pesan); si el ingrediente tiene merma en Fudo, se indica también el neto.</p>
+      <div class="field"><input id="cat-filtro" placeholder="Buscar preparación o ingrediente…" value="${esc(C.filtroCat || "")}"></div>
+      ${conReceta.filter(pasa).map(it => `<details style="margin:6px 0"><summary><b>${esc(it.nombre)}</b> <span class="meta">por 1 ${esc(it.unidad)} · ${it.receta.length} ingrediente${it.receta.length > 1 ? "s" : ""}${usadoEn[it.fudo_id] ? ` · se usa en ${usadoEn[it.fudo_id].length} producto${usadoEn[it.fudo_id].length > 1 ? "s" : ""}` : " · no lo usa ningún producto"}</span></summary>
+        <div class="tablewrap"><table><thead><tr><th>Ingrediente</th><th>Cantidad</th></tr></thead><tbody>${it.receta.map(r => `<tr><td>${esc(r.nombre)}</td><td class="num">${cant(r)}</td></tr>`).join("")}</tbody></table></div>
+        ${usadoEn[it.fudo_id] ? `<p class="small muted">Lo usan: ${usadoEn[it.fudo_id].map(esc).join(", ")}</p>` : ""}</details>`).join("") || `<div class="empty">Ninguna coincide.</div>`}
+      <p class="small muted" style="margin-top:8px">${conReceta.length} preparaciones en ${C.area === "barra" ? "barra" : "cocina"}.</p></div>
+    <div class="box"><h2>Podrían faltar</h2>
+      <p class="small muted">Insumos sin receta que parecen preparaciones propias. Si alguno se prepara en el local, hay que cargarle la receta en Fudo para que aparezca en Producción. Si se compra hecho, se ignora.</p>
+      ${posibles.length ? `<div class="tablewrap"><table><thead><tr><th>Insumo</th><th>Por qué aparece</th><th>Lo usan</th><th></th></tr></thead><tbody>${posibles.map(({ it, motivo }) => `<tr><td>${esc(it.nombre)}<br><span class="meta">${esc(it.categoria || "")}</span></td><td>${motivo}</td><td class="small">${(usadoEn[it.fudo_id] || []).slice(0, 4).map(esc).join(", ")}${(usadoEn[it.fudo_id] || []).length > 4 ? "…" : ""}</td><td><button class="linkbtn" data-hecho="${it.clave}">Se compra hecho</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">No hay candidatos.</div>`}
+    </div></div>`;
+  cv.querySelectorAll("[data-hecho]").forEach(b => b.onclick = () => { ocultos.push(b.dataset.hecho); localStorage.setItem("rc-comprado-hecho", JSON.stringify(ocultos)); cocinaCatalogo(); });
+  const inp = $("cat-filtro");
+  inp.oninput = () => { C.filtroCat = inp.value; const pos = inp.selectionStart; cocinaCatalogo(); const n = $("cat-filtro"); n.focus(); n.setSelectionRange(pos, pos); };
+}
+
 async function cocinaRecetas(){
   const cv = $("c-vista");
   const desde = new Date(); desde.setDate(desde.getDate() - 90);
