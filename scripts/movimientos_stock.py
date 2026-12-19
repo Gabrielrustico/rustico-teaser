@@ -207,7 +207,7 @@ def main():
                  prefer="resolution=merge-duplicates,return=minimal")
 
     # ---- 2. Movimientos pendientes ----
-    pend = supa(clave, "movimientos_stock?estado=eq.pendiente&order=id&limit=300&select=id,tipo,item,cantidad,insumos")
+    pend = supa(clave, "movimientos_stock?estado=eq.pendiente&order=id&limit=300&select=id,tipo,item,cantidad,insumos,revertir")
     print(f"Movimientos pendientes: {len(pend)}")
     for m in pend:
         mid, tipo, cant = m["id"], m["tipo"], float(m["cantidad"])
@@ -266,6 +266,14 @@ def main():
 
         hechos = []
         try:
+            # Corrección: primero se deshacen los ajustes que este registro ya había hecho en Fudo.
+            for r in m.get("revertir") or []:
+                antes = stock_actual(token, int(r["id"]))
+                if not probar:
+                    fijar_stock(token, int(r["id"]), antes - float(r["delta"]))
+            if m.get("revertir"):
+                marcar({"revertir": None})
+                print(f"#{mid}: deshechos {len(m['revertir'])} ajustes anteriores")
             for ing_id, delta in movs:
                 antes = stock_actual(token, ing_id)
                 if not probar:

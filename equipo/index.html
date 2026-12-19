@@ -706,6 +706,8 @@ const etiqueta = it => (it.tipo === "producto" ? "Plato/trago: " : "") + it.nomb
 const hoyISO = (mas = 0) => { const d = new Date(); d.setDate(d.getDate() + mas); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const diasHasta = v => Math.round((new Date(v + "T00:00:00") - new Date(hoyISO() + "T00:00:00")) / 86400000);
 const fechaCorta = v => new Date(v + "T12:00:00").toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" });
+// Más de 50 kg o L en un registro casi siempre es un peso anotado en gramos.
+const enGramos = (n, u) => (u === "kg" || u === "L") && Number(n) >= 50;
 const leerNum = id => parseFloat(($(id)?.value || "").replace(",", "."));
 // Buscador con sugerencias propias (el <datalist> del navegador falla en algunos teléfonos).
 const sinTildes = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -767,7 +769,7 @@ async function cocinaForm(tipo){
     const venc = tipo === "produccion" && r.vence ? ` · vence ${fechaCorta(r.vence)}` : "";
     return `<div class="row"><span><span class="name">${esc(it ? it.nombre : r.item)}</span> · ${fmtCant(Number(r.cantidad), it ? it.unidad : "")}
       <br><span class="meta">${dia(r.momento)} ${hora(r.momento)}${quien ? " · " + esc(quien) : ""}${extra ? " · " + extra : ""}${dif}${val}${venc}</span></span>
-      <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`;
+      <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}${botonCorregir(r)}</span></div>`;
   }).join("");
   const vacioConteo = "";
   cv.innerHTML = `${sel}<div class="${S.admin ? "grid2" : "stack"}">
@@ -779,7 +781,7 @@ async function cocinaForm(tipo){
           <div id="mv-ings"></div>
           <div style="margin-top:8px"><input id="mv-extra" autocomplete="off" placeholder="+ Agregar ingrediente extra…"></div>
           <button type="button" class="linkbtn" id="mv-receta" style="margin-top:8px">Completar los vacíos con la receta</button></div>` : ""}
-        <div class="field"><label for="mv-cant">${tipo === "produccion" ? "¿Cuánto salió? (rendimiento final)" : TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="Ej: 2,5"></div>
+        <div class="field"><label for="mv-cant">${tipo === "produccion" ? "¿Cuánto salió? (rendimiento final)" : TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="En kg, L o unid. Ej: 2,5"></div>
         ${tipo === "produccion" ? `<div class="field"><label for="mv-vence">Vence</label><input id="mv-vence" type="date" required min="${hoyISO()}"></div>` : ""}
         ${tipo === "merma" ? `<div class="field"><label for="mv-motivo">Motivo</label><select id="mv-motivo" required><option value="">Elige…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join("")}</select></div>` : ""}
         <div class="field full"><label for="mv-nota">Nota (opcional)</label><input id="mv-nota" placeholder="${tipo === "produccion" ? "Ej: rindió menos, faltó crema…" : tipo === "merma" ? "Ej: mesa 7, se quemó en el horno" : "Ej: botella abierta a la mitad"}"></div>
@@ -829,6 +831,12 @@ async function cocinaForm(tipo){
       if (d.length && C.alertaOk !== firma) { C.alertaOk = firma;
         return say("mv-status", `⚠️ Muy distinto a la receta: ${d.map(x => x.texto).join(" · ")}. Revisa los pesos y lo que salió. Si están bien, toca Registrar de nuevo: quedará marcado para revisión.`, true); }
     }
+    // Lo más común: anotar en gramos un insumo que va en kg (1061 en vez de 1,061).
+    const sosp = [...(enGramos(c, it.unidad) ? [`${it.nombre} ${fmtCant(c, it.unidad)}`] : []),
+      ...(insumos || []).filter(g => enGramos(g.cantidad, g.unidad)).map(g => `${g.nombre} ${fmtCant(g.cantidad, g.unidad)}`)];
+    const firmaG = JSON.stringify([c, insumos]);
+    if (sosp.length && C.gramosOk !== firmaG) { C.gramosOk = firmaG;
+      return say("mv-status", `⚠️ ¿Lo anotaste en gramos? ${sosp.join(" · ")}. Se escribe en kg o L: 1.061 g son 1,061 kg. Corrígelo; si de verdad es esa cantidad, toca Registrar de nuevo.`, true); }
     $("mv-btn").disabled = true;
     try {
       await q(sb.from("movimientos_stock").insert({ tipo, item: it.clave, cantidad: c, motivo: tipo === "merma" ? $("mv-motivo").value : null,
@@ -837,6 +845,7 @@ async function cocinaForm(tipo){
       toast("Registrado. Se carga en Fudo en unos minutos."); cocinaForm(tipo);
     } catch (err) { say("mv-status", "No se pudo registrar: " + err.message, true); $("mv-btn").disabled = false; }
   };
+  conectarCorregir(cv, regs, () => cocinaForm(tipo));
   cv.querySelectorAll("[data-anular]").forEach(b => b.onclick = async () => {
     if (!confirm("¿Anular este registro? No se cargará en Fudo.")) return;
     try { await q(sb.from("movimientos_stock").update({ estado: "anulado" }).eq("id", b.dataset.anular)); toast("Registro anulado"); cocinaForm(tipo); }
@@ -877,6 +886,37 @@ function inicioPeriodo(per){
   return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 5).toISOString();
 }
 // Las 8 preparaciones que más se registran (si hay pocos registros, las de más consumo).
+// Corregir un registro (solo administrador): cambia la cantidad y los pesos; la acción deshace en Fudo
+// lo que ya se había cargado y vuelve a aplicarlo con lo corregido.
+const botonCorregir = r => S.admin && r.estado !== "anulado" && r.tipo !== "conteo" ? ` <button class="linkbtn" data-corregir="${r.id}">Corregir</button>` : "";
+function conectarCorregir(cont, regs, alGuardar){
+  cont.querySelectorAll("[data-corregir]").forEach(b => b.onclick = () => {
+    const r = regs.find(x => String(x.id) === b.dataset.corregir); if (!r) return;
+    const fila = b.closest(".row"); const ya = fila.nextElementSibling;
+    if (ya && ya.classList.contains("corr")) return ya.remove();
+    const it = C.items.find(i => i.clave === r.item) || {};
+    const ins = r.insumos || [];
+    const num2 = v => String(Math.round(Number(v) * 10000) / 10000).replace(".", ",");
+    const ed = document.createElement("div"); ed.className = "box corr"; ed.style.margin = "6px 0 12px";
+    ed.innerHTML = `<p class="small muted" style="margin:0 0 8px">Corrige y guarda. ${r.estado === "aplicado" ? "Fudo deshace lo cargado y lo vuelve a cargar con lo corregido en la próxima sincronización." : ""}</p>
+      <div class="row"><span class="name">${r.tipo === "produccion" ? "Salió" : "Cantidad"}</span><span><input data-c="cant" inputmode="decimal" style="width:100px" value="${num2(r.cantidad)}"> ${esc(it.unidad || "")}</span></div>
+      ${ins.map((g, i) => `<div class="row"><span>${esc(g.nombre)}</span><span><input data-c="${i}" inputmode="decimal" style="width:100px" value="${num2(g.cantidad)}"> ${esc(g.unidad)}</span></div>`).join("")}
+      <div class="actions" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-g>Estaba en gramos (dividir por 1.000)</button><button type="button" class="btn btn-gold" data-ok>Guardar corrección</button></div>`;
+    fila.after(ed);
+    const leer = k => parseFloat(String(ed.querySelector(`[data-c="${k}"]`).value).replace(",", "."));
+    ed.querySelector("[data-g]").onclick = () => ed.querySelectorAll("[data-c]").forEach(inp => {
+      const v = parseFloat(inp.value.replace(",", ".")); const u = inp.dataset.c === "cant" ? it.unidad : ins[inp.dataset.c]?.unidad;
+      if (enGramos(v, u)) inp.value = num2(v / 1000); });
+    ed.querySelector("[data-ok]").onclick = async () => {
+      const c = leer("cant"); if (!(c >= 0)) return toast("Cantidad inválida");
+      const nuevos = ins.length ? ins.map((g, i) => ({ ...g, cantidad: leer(i), receta: Math.round(c * (Number(g.receta) / Number(r.cantidad) || 0) * 10000) / 10000 })) : null;
+      if (nuevos && nuevos.some(g => !(g.cantidad >= 0))) return toast("Revisa los pesos");
+      try { await q(sb.rpc("corregir_movimiento", { mid: r.id, nueva: c, nuevos })); toast("Corregido. Fudo se ajusta en la próxima sincronización."); alGuardar(); }
+      catch (err) { toast(/corregir_movimiento/.test(err.message) ? "Falta correr el SQL 2026-12-19-corregir-movimientos.sql en Supabase" : "No se pudo corregir: " + err.message); }
+    };
+  });
+}
+
 function frecuentes(regs, lista){
   const n = {}; regs.forEach(r => n[r.item] = (n[r.item] || 0) + 1);
   const peso = it => (n[it.clave] || 0) * 1000 + (it.consumo || []).reduce((s, x) => s + x, 0);
@@ -912,8 +952,9 @@ function resumenProduccion(regs){
     ${rs.slice(0, 200).map(r => { const it = porClave[r.item] || {}; const [est, cls] = ESTADO_MOV[r.estado] || [r.estado, ""];
       return `<div class="row"><span><span class="name">${esc(it.nombre || r.item)}</span> · ${fmtCant(Number(r.cantidad), it.unidad || "")}
         <br><span class="meta">${per === "hoy" ? "" : dia(r.momento) + " "}${hora(r.momento)} · ${esc(quien(r))}${r.vence ? " · vence " + fechaCorta(r.vence) : ""}${rendimiento(r, it)}${r.nota ? " · " + esc(r.nota) : ""}</span></span>
-        <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" && (S.admin || r.trabajador_id === S.yo?.id) ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}</span></div>`; }).join("") || `<div class="empty">—</div>`}</details>`;
+        <span><span class="pill ${cls}">${est}</span>${r.estado === "pendiente" && (S.admin || r.trabajador_id === S.yo?.id) ? ` <button class="linkbtn" data-anular="${r.id}">Anular</button>` : ""}${botonCorregir(r)}</span></div>`; }).join("") || `<div class="empty">—</div>`}</details>`;
   $("prod-per").onclick = e => { const k = e.target.dataset.per; if (k) { C.per = k; resumenProduccion(regs); } };
+  conectarCorregir(box, regs, () => cocinaForm("produccion"));
   box.querySelectorAll("[data-anular]").forEach(b => b.onclick = async () => {
     if (!confirm("¿Anular este registro? No se cargará en Fudo.")) return;
     try { await q(sb.from("movimientos_stock").update({ estado: "anulado" }).eq("id", b.dataset.anular)); toast("Registro anulado"); cocinaForm("produccion"); }
