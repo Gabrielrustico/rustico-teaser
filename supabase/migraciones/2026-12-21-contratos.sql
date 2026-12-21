@@ -23,16 +23,17 @@ create table if not exists public.plantillas_contrato (
   actualizada timestamptz not null default now()
 );
 
--- Datos del empleador que van en los contratos. Una sola fila, solo administradores.
-create table if not exists public.empleador (
-  id integer primary key default 1 check (id = 1),
-  razon text,
+-- Empleadores (una o más sociedades) que pueden contratar. Solo administradores.
+create table if not exists public.empleadores (
+  id uuid primary key default gen_random_uuid(),
+  razon text not null,
   rut text,
   representante text,
   rut_representante text,
   domicilio text,
-  ciudad text default 'Santiago',
+  ciudad text default 'Concepción',
   firma text,              -- imagen PNG (data URL) de la firma del representante
+  activo boolean not null default true,
   actualizado timestamptz not null default now()
 );
 
@@ -40,6 +41,7 @@ create table if not exists public.contratos (
   id uuid primary key default gen_random_uuid(),
   trabajador_id uuid not null references public.trabajadores(id) on delete restrict,
   plantilla_id uuid references public.plantillas_contrato(id) on delete set null,
+  empleador_id uuid references public.empleadores(id) on delete restrict,
   tipo text not null default 'contrato' check (tipo in ('contrato','anexo')),
   modalidad text check (modalidad in ('indefinido','plazo_fijo','obra')),
   termino date,
@@ -49,7 +51,8 @@ create table if not exists public.contratos (
   estado text not null default 'borrador' check (estado in ('borrador','enviado','firmado','anulado')),
   creado timestamptz not null default now(),
   creado_por text default lower(auth.jwt() ->> 'email'),
-  -- Firma del empleador (se copia al enviar)
+  -- Empleador y firma de su representante (se copian al enviar)
+  empleador_razon text,
   empleador_nombre text,
   empleador_rut text,
   empleador_firma text,
@@ -81,18 +84,19 @@ begin
 
   -- Al pasar a "enviado" se congela el texto y se copia la firma del empleador.
   if new.estado = 'enviado' and (tg_op = 'INSERT' or old.estado = 'borrador') then
+    if new.empleador_id is null then raise exception 'Elige el empleador antes de enviar.'; end if;
     new.huella := encode(digest(convert_to(new.contenido, 'UTF8'), 'sha256'), 'hex');
     new.enviado := now();
-    select e.representante, e.rut_representante, e.firma
-      into new.empleador_nombre, new.empleador_rut, new.empleador_firma
-      from empleador e where e.id = 1;
+    select e.razon, e.representante, e.rut_representante, e.firma
+      into new.empleador_razon, new.empleador_nombre, new.empleador_rut, new.empleador_firma
+      from empleadores e where e.id = new.empleador_id;
   end if;
 
   if tg_op = 'UPDATE' and old.estado <> 'borrador' then
     if new.contenido is distinct from old.contenido or new.huella is distinct from old.huella
        or new.trabajador_id is distinct from old.trabajador_id or new.titulo is distinct from old.titulo
        or new.modalidad is distinct from old.modalidad or new.termino is distinct from old.termino
-       or new.empleador_firma is distinct from old.empleador_firma
+       or new.empleador_firma is distinct from old.empleador_firma or new.empleador_id is distinct from old.empleador_id
        or new.enviado is distinct from old.enviado then
       raise exception 'El contrato ya fue enviado a firma: su texto no se puede cambiar. Anúlalo y crea otro.';
     end if;
@@ -166,15 +170,15 @@ grant execute on function public.firmar_contrato(uuid, text, text, text, text, t
 
 -- ---------- Seguridad por filas ----------
 alter table public.plantillas_contrato enable row level security;
-alter table public.empleador enable row level security;
+alter table public.empleadores enable row level security;
 alter table public.contratos enable row level security;
 
 drop policy if exists pla_admin on public.plantillas_contrato;
 create policy pla_admin on public.plantillas_contrato for all to authenticated
   using (es_admin()) with check (es_admin());
 
-drop policy if exists emp_admin on public.empleador;
-create policy emp_admin on public.empleador for all to authenticated
+drop policy if exists emp_admin on public.empleadores;
+create policy emp_admin on public.empleadores for all to authenticated
   using (es_admin()) with check (es_admin());
 
 -- El trabajador ve sus contratos ya enviados (no los borradores). Firma solo con firmar_contrato.
@@ -184,6 +188,3 @@ create policy con_leer on public.contratos for select to authenticated
 drop policy if exists con_admin on public.contratos;
 create policy con_admin on public.contratos for all to authenticated
   using (es_admin()) with check (es_admin());
-
-insert into public.empleador (id, razon, ciudad) values (1, 'Rusti-Co.', 'Santiago')
-on conflict (id) do nothing;

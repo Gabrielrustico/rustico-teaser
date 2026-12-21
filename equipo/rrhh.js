@@ -2,7 +2,7 @@
 const RRHH = (() => {
   // Valores referenciales: se ajustan en la pestaña Parámetros cada mes.
   const PARAMETROS = {
-    razon: "Rusti-Co.", rutEmpresa: "", uf: 39800, utm: 69500, imm: 539000,
+    razon: "Rusti-Co.", rutEmpresa: "", uf: 39800, utm: 69500, imm: 553553,
     topeAfpUF: 89.9, topeAfcUF: 135.1, sis: 1.88, mutual: 0.93, reforma: 1.0,
     afp: { Capital: 1.44, Cuprum: 1.44, Habitat: 1.27, Modelo: 0.58, PlanVital: 1.26, Provida: 1.45, Uno: 0.46 }
   };

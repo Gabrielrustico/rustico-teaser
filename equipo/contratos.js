@@ -4,63 +4,80 @@
 const CONTRATOS = (() => {
   const MODALIDAD = { indefinido: "Indefinido", plazo_fijo: "Plazo fijo", obra: "Obra o faena" };
   const ESTADO = { borrador: ["Borrador", "off"], enviado: ["Por firmar", "warn"], firmado: ["Firmado", ""], anulado: ["Anulado", "bad"] };
-  const LISTA = "id,trabajador_id,plantilla_id,tipo,modalidad,termino,titulo,estado,creado,enviado,firmado,anulado,huella";
-  const DISTRIBUCION = "de lunes a domingo, en turnos de cinco días de trabajo y dos de descanso a la semana, según la programación que el Empleador informe con al menos una semana de anticipación";
+  const LISTA = "id,trabajador_id,plantilla_id,empleador_id,tipo,modalidad,termino,titulo,estado,creado,enviado,firmado,anulado,huella";
+  const DISTRIBUCION = "en cinco días a la semana, de lunes a domingo, según el turno que el Empleador informe por escrito con al menos una semana de anticipación";
+  const DIA_PAGO = "a más tardar el último día hábil de cada mes";
 
   /* ---------- Plantillas sugeridas ----------
      Texto base común + funciones por cargo. Son un punto de partida: conviene que las revise un abogado o el contador. */
   const CUERPO = `CONTRATO DE TRABAJO
 
-En {{ciudad}}, a {{fecha_contrato}}, entre {{empresa}}, RUT {{rut_empresa}}, representada por {{representante}}, RUT {{rut_representante}}, ambos con domicilio en {{domicilio_empresa}}, en adelante "el Empleador"; y {{nombre}}, RUT {{rut}}, de nacionalidad {{nacionalidad}}, nacido(a) el {{fecha_nacimiento}}, con domicilio en {{direccion}}, comuna de {{comuna}}, correo electrónico {{email}}, en adelante "el Trabajador", se ha convenido el siguiente contrato de trabajo:
+En {{ciudad}}, a {{fecha_contrato}}, entre {{empresa}}, RUT {{rut_empresa}}, representada legalmente por {{representante}}, cédula de identidad N° {{rut_representante}}, ambos con domicilio en {{domicilio_empresa}}, en adelante "el Empleador"; y {{nombre}}, cédula de identidad N° {{rut}}, de nacionalidad {{nacionalidad}}, nacido(a) el {{fecha_nacimiento}}, con domicilio en {{direccion}}, comuna de {{comuna}}, correo electrónico {{email}}, en adelante "el Trabajador", se ha convenido el siguiente contrato de trabajo:
 
-PRIMERO. Cargo y funciones. El Trabajador se desempeñará como {{cargo}}. Sus funciones principales serán:
+PRIMERO. Cargo y funciones. El Trabajador se contrata como {{cargo}}. Sus funciones principales son:
 {{funciones}}
-Además realizará las demás labores relacionadas con su cargo que razonablemente le encomiende el Empleador.
+Como el local funciona con un equipo pequeño que se apoya entre cocina, barra y salón, las partes acuerdan, conforme al artículo 10 N° 3 del Código del Trabajo, que el Trabajador también realizará, de forma alternativa o complementaria y según las necesidades del servicio, las siguientes funciones:
+1) Atención de clientes en salón, mesón, barra y teléfono: toma de pedidos, entrega y retiro de platos, y venta de productos para llevar.
+2) Apoyo en caja: cobro, emisión de comprobantes y cuadratura, cuando se le asigne.
+3) Apoyo en cocina: mise en place básica, montaje de platos, ensaladas y postres.
+4) Apoyo en barra: bebidas simples, cafés, helado soft, hielo y cristalería.
+5) Lavado y sanitización de loza, utensilios, cristalería y equipos.
+6) Aseo y sanitización del local, cámaras, bodegas y baños, y reposición de insumos.
+7) Recepción, almacenamiento y rotación de mercadería (primero en vencer, primero en salir), y manejo de residuos y reciclaje.
+8) Montaje y cierre del salón, y registro de ventas, producción, merma y asistencia en los sistemas del local.
+Estas funciones no significan menoscabo ni cambian la remuneración pactada, y el Empleador entregará la capacitación y los elementos de protección que requieran.
 
-SEGUNDO. Lugar de trabajo. Los servicios se prestarán en el establecimiento ubicado en {{lugar}}.
+SEGUNDO. Lugar de trabajo. Los servicios se prestarán en el local ubicado en {{lugar}}. Conforme al artículo 12 del Código del Trabajo, el Empleador podrá destinar al Trabajador a otro local dentro de la misma ciudad para labores similares, sin que ello le cause menoscabo.
 
-TERCERO. Jornada. La jornada ordinaria será de {{jornada}} horas semanales, distribuida {{distribucion}}. Cada día habrá un tiempo de colación de 30 minutos, que no se considera trabajado. Por tratarse de un establecimiento que atiende directamente al público, la jornada podrá incluir domingos y festivos conforme al artículo 38 del Código del Trabajo, con los descansos compensatorios que correspondan; al menos dos de los días de descanso de cada mes calendario serán domingo. Las horas extraordinarias solo podrán trabajarse cuando se pacten por escrito y se pagarán con el recargo legal del 50%. El Trabajador registrará su asistencia en el sistema que el Empleador disponga.
+TERCERO. Jornada. La jornada ordinaria será de {{jornada}} horas semanales, distribuida {{distribucion}}. La jornada diaria se interrumpirá por {{colacion_duracion}} para colación, tiempo que no se considera trabajado (artículo 34 del Código del Trabajo). Por tratarse de un establecimiento que atiende directamente al público, la jornada podrá incluir domingos y festivos conforme al artículo 38 del Código del Trabajo, con los descansos compensatorios que correspondan; al menos dos de los días de descanso de cada mes calendario serán domingo. El Empleador solo podrá modificar la hora de inicio o de término de la jornada en los casos y con los límites del artículo 12 del Código del Trabajo; cualquier otro cambio se acordará por escrito. Las horas extraordinarias solo podrán trabajarse cuando se pacten por escrito, hasta dos por día, y se pagarán con un recargo del 50% sobre el valor de la hora ordinaria (artículos 31 y 32 del Código del Trabajo). El Trabajador registrará su asistencia en el sistema que el Empleador disponga.
 
-CUARTO. Remuneración. El Trabajador recibirá un sueldo base mensual de {{sueldo}} ({{sueldo_palabras}} pesos). {{gratificacion}} Además recibirá, como asignaciones no imponibles, {{colacion}} por colación y {{movilizacion}} por movilización al mes. La remuneración se pagará por mes vencido, a más tardar el último día hábil de cada mes, mediante transferencia a la cuenta que indique el Trabajador. De ella se descontarán los impuestos, las cotizaciones previsionales y de salud, y los demás descuentos que autoriza la ley.
+CUARTO. Remuneración. El Trabajador recibirá un sueldo base mensual de {{sueldo}} ({{sueldo_palabras}} pesos). {{gratificacion}}{{otros_haberes}} Además recibirá, como asignaciones no imponibles, {{colacion}} por colación y {{movilizacion}} por movilización al mes, en proporción a los días trabajados. La remuneración se pagará por mes vencido, {{dia_pago}}, mediante transferencia a la cuenta que indique el Trabajador.
 
-QUINTO. Previsión. El Trabajador declara estar afiliado a AFP {{afp}} y a {{salud}}.
+QUINTO. Descuentos. De la remuneración se descontarán los impuestos, las cotizaciones previsionales y de salud, las cuotas sindicales y las retenciones judiciales que correspondan (artículo 58 del Código del Trabajo). También se descontará el tiempo no trabajado por atrasos, inasistencias o permisos sin goce de sueldo, según el valor de la hora ordinaria. Otros descuentos, como anticipos o préstamos, solo se harán con autorización escrita del Trabajador y con el límite del 15% de la remuneración total que fija la ley. Las multas solo podrán aplicarse en los casos y con el procedimiento del Reglamento Interno, hasta el 25% de la remuneración diaria (artículo 154 del Código del Trabajo).
 
-SEXTO. Obligaciones. El Trabajador se obliga a cumplir el Reglamento Interno de Orden, Higiene y Seguridad, las normas sanitarias de manipulación de alimentos, las instrucciones de seguridad y las órdenes que el Empleador le imparta dentro de su cargo; a ser puntual; a cuidar los equipos, insumos y dineros a su cargo; y a guardar reserva sobre recetas, costos, proveedores y demás información interna del Empleador.
+SEXTO. Propinas. Las propinas que dejan los clientes, en efectivo o por medios electrónicos, pertenecen a los trabajadores que las reciben y no son remuneración: no son imponibles ni se consideran para calcular indemnizaciones. El Empleador no puede disponer de ellas, descontarlas ni repartirlas. Los propios trabajadores deciden cómo se reparten y le informan por escrito al Empleador el reparto acordado. Las propinas pagadas con tarjeta u otros medios electrónicos se transferirán una vez a la semana a cada trabajador según ese reparto, sin superar siete días hábiles desde que el Empleador recibe el pago, junto con un detalle del total de propinas y de los consumos del período.
 
-SÉPTIMO. Prevención del acoso y la violencia. El Trabajador declara conocer el protocolo de prevención del acoso sexual, laboral y la violencia en el trabajo del Empleador (Ley 21.643), y los canales para presentar denuncias.
+SÉPTIMO. Previsión. El Trabajador declara estar afiliado a AFP {{afp}} y a {{salud}}.
 
-OCTAVO. Duración. {{clausula_duracion}}
+OCTAVO. Obligaciones y prohibiciones. El Trabajador se obliga a cumplir las instrucciones de su jefatura, el Reglamento Interno de Orden, Higiene y Seguridad, las normas sanitarias de manipulación de alimentos, las normas de seguridad y el uso del uniforme y de los elementos de protección; a ser puntual; y a cuidar los equipos, insumos y dineros a su cargo. Si maneja caja, deberá cuadrarla al cierre de su turno. Le queda prohibido: a) realizar negocios dentro del giro del Empleador o que compitan con él, mientras dure el contrato; b) ausentarse del trabajo sin permiso; c) fumar o consumir alimentos fuera de las zonas destinadas a ello; d) usar bienes del Empleador para fines personales o de terceros sin autorización; y e) las demás prohibiciones del Reglamento Interno.
 
-NOVENO. Fecha de ingreso. El Trabajador ingresó (o ingresará) a prestar servicios el {{fecha_ingreso}}.
+NOVENO. Confidencialidad. El Trabajador guardará reserva sobre recetas, métodos, costos, proveedores, clientes, sistemas, bases de datos, proyectos y demás información interna del Empleador, salvo que la ley le exija entregarla. Esta obligación se mantiene después de terminado el contrato.
 
-DÉCIMO. Firma y ejemplares. Las partes firman este contrato con firma electrónica conforme a la Ley 19.799. El Trabajador recibe su ejemplar en formato electrónico y puede descargarlo en cualquier momento desde el apartado de empleados de Rusti-Co. Para todos los efectos legales, las partes fijan domicilio en la ciudad de {{ciudad}}.`;
+DÉCIMO. Reglamento Interno y prevención del acoso. El Trabajador declara haber recibido un ejemplar del Reglamento Interno de Orden, Higiene y Seguridad, que forma parte de este contrato, y conocer el protocolo de prevención del acoso sexual, laboral y la violencia en el trabajo (Ley 21.643) y los canales para denunciar.
+
+UNDÉCIMO. Capacitación y feriado. El Trabajador participará en las capacitaciones relacionadas con su trabajo que organice el Empleador. Si una capacitación obligatoria se realiza fuera de la jornada, ese tiempo se pagará como trabajado. El feriado anual se otorgará de común acuerdo, de preferencia en primavera o verano, considerando las necesidades del servicio (artículo 67 del Código del Trabajo).
+
+DUODÉCIMO. Término del contrato. El contrato terminará por las causales de los artículos 159, 160 y 161 del Código del Trabajo. Las partes dejan constancia de que, entre otras, se considerarán incumplimiento grave de las obligaciones del contrato (artículo 160 N° 7): a) cinco o más atrasos injustificados en un mismo mes; b) la infracción grave o reiterada de las obligaciones y prohibiciones de este contrato o del Reglamento Interno; y c) más de tres amonestaciones escritas en un período de doce meses. Constituye falta de probidad (artículo 160 N° 1) el uso de bienes, dineros o productos del Empleador para fines personales o de terceros sin autorización. Si hay controversia, la calificación final corresponde a los tribunales.
+
+DECIMOTERCERO. Duración e ingreso. {{clausula_duracion}} El Trabajador ingresó (o ingresará) a prestar servicios el {{fecha_ingreso}}.
+
+DECIMOCUARTO. Comunicaciones y datos personales. El Trabajador autoriza que se le envíen por correo electrónico, o se pongan a su disposición en el apartado de empleados de Rusti-Co., sus liquidaciones de sueldo, comprobantes de feriado y permisos, horarios, registros de asistencia, anexos, el Reglamento Interno y la información sobre riesgos laborales. Se obliga a informar cualquier cambio de su correo. Sus datos personales se usarán solo para fines de la relación laboral y de las obligaciones legales del Empleador.
+
+DECIMOQUINTO. Uso de imagen. El Trabajador autoriza, de forma gratuita, el uso de su imagen y voz en fotografías y videos para la difusión de Rusti-Co. en redes sociales, sitio web y publicidad, mientras dure la relación laboral. Puede revocar esta autorización por escrito en cualquier momento, sin consecuencia alguna para él; la revocación no afecta lo ya publicado.
+
+DECIMOSEXTO. Firma y ejemplares. Las partes acuerdan firmar este contrato y sus anexos con firma electrónica, simple o avanzada, conforme a la Ley 19.799, salvo los actos para los que la ley exija otra formalidad. El Trabajador recibe su ejemplar en formato electrónico y puede descargarlo en cualquier momento desde el apartado de empleados de Rusti-Co. Para todos los efectos legales, las partes fijan domicilio en la ciudad de {{ciudad}}.`;
 
   const SUGERIDAS = [
-    { nombre: "Garzón / Garzona", cargo: "Garzón(a)", funciones: `a) Recibir y atender a los clientes en el salón y la terraza.
-b) Tomar los pedidos e ingresarlos en el sistema de ventas.
-c) Servir platos y bebidas, y retirar la loza.
-d) Cobrar y cuadrar la caja o las propinas de su turno, según el procedimiento del local.
-e) Montar, ordenar y limpiar el salón al abrir y al cerrar.` },
-    { nombre: "Cocinero / Cocinera", cargo: "Cocinero(a)", funciones: `a) Preparar los platos según las recetas, porciones y estándares del local.
-b) Hacer la mise en place y la producción de preparaciones, y registrarla en la app del equipo.
-c) Controlar fechas de vencimiento, rotación de insumos y merma.
-d) Mantener limpia y ordenada la cocina, los equipos y las cámaras de frío.
-e) Cumplir las normas sanitarias de manipulación de alimentos.` },
-    { nombre: "Ayudante de cocina", cargo: "Ayudante de cocina", funciones: `a) Apoyar la preparación de platos y la mise en place.
-b) Lavar y ordenar loza, utensilios y equipos.
-c) Recibir y guardar la mercadería, revisando cantidades y estado.
-d) Limpiar la cocina y las áreas de trabajo.
-e) Cumplir las normas sanitarias de manipulación de alimentos.` },
-    { nombre: "Bartender", cargo: "Bartender", funciones: `a) Preparar cócteles, bebidas y cafés según las recetas del local.
-b) Hacer la mise en place de barra y registrar la producción en la app del equipo.
-c) Controlar el stock y la merma de licores e insumos de barra.
-d) Atender a los clientes en la barra y vender de forma responsable bebidas alcohólicas (Ley 19.925).
-e) Mantener limpia y ordenada la barra y sus equipos.` },
-    { nombre: "Administrador(a) de local", cargo: "Administrador(a) de local", funciones: `a) Coordinar los turnos y el trabajo del equipo.
-b) Abrir y cerrar el local, y cuadrar la caja diaria.
-c) Hacer pedidos a proveedores y recibir mercadería.
-d) Controlar inventario, costos y merma.
-e) Atender reclamos de clientes y velar por la calidad del servicio.` },
+    { nombre: "Chef pizzaiolo", cargo: "Chef pizzaiolo", funciones: `a) Preparar las masas y su mise en place: amasado, porcionado, fermentación, salsas y cortes.
+b) Armar y hornear las pizzas en horno a leña o gas, cuidando rotación, temperatura y presentación.
+c) Controlar la calidad de los insumos, las fechas de vencimiento y la merma de su estación.
+d) Mantener limpia su estación, el horno y la cocina.
+e) Preparar productos complementarios y para llevar.` },
+    { nombre: "Bartender", cargo: "Bartender", funciones: `a) Preparar cócteles clásicos, de autor y sin alcohol, y demás bebidas de la carta.
+b) Hacer la mise en place de barra y el control de stock, reposición, rotación y merma.
+c) Atender a los clientes en barra y mesas, y orientarlos sobre la carta.
+d) Mantener limpia la barra, la cristalería y los equipos.
+e) Promover el consumo responsable de alcohol y cumplir la Ley 19.925.` },
+    { nombre: "Garzón(a) cajero(a)", cargo: "Garzón(a) cajero(a)", funciones: `a) Atender a los clientes en mesas y mesón, y tomar pedidos presenciales y telefónicos.
+b) Informar precios, promociones, carta y zonas de reparto.
+c) Atender la caja: cobros, custodia del dinero y cuadratura al cierre del turno.
+d) Montar, ordenar y limpiar el salón.
+e) Repartir material promocional y preparar productos para llevar.` },
+    { nombre: "Copero(a)", cargo: "Copero(a)", funciones: `a) Lavar y sanitizar loza, utensilios, cristalería y equipos.
+b) Hacer la limpieza profunda de la cocina, las cámaras y las áreas comunes.
+c) Apoyar la mise en place básica: lavado y corte de vegetales y porcionado.
+d) Ordenar cámaras y bodegas, rotando la mercadería (primero en vencer, primero en salir).
+e) Gestionar los residuos y el reciclaje.` },
   ];
 
   /* ---------- Llenado ---------- */
@@ -84,13 +101,19 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
       direccion: v(t.direccion), comuna: v(t.comuna), email: v(t.email), cargo: v(op.cargo || t.cargo || plantilla.cargo),
       funciones: v(plantilla.funciones), lugar: v(t.lugar), jornada: v(t.jornada), distribucion: v(op.distribucion),
       sueldo: +t.sueldo ? pesos(t.sueldo) : null, sueldo_palabras: +t.sueldo ? RRHH.palabras(t.sueldo) : null,
-      gratificacion: t.grat === "no" ? "La gratificación legal se pagará anualmente conforme al artículo 47 del Código del Trabajo." : "Además recibirá mensualmente, como anticipo de la gratificación legal, el 25% de lo devengado por remuneraciones mensuales, con el tope de 4,75 ingresos mínimos mensuales al año, conforme al artículo 50 del Código del Trabajo.",
+      gratificacion: t.grat === "no" ? "La gratificación legal se pagará anualmente conforme al artículo 47 del Código del Trabajo." : "Además recibirá mensualmente la gratificación legal del artículo 50 del Código del Trabajo: el 25% de lo devengado en el mes por remuneraciones, con el tope de 4,75 ingresos mínimos mensuales al año.",
       colacion: pesos(t.colacion), movilizacion: pesos(t.movilizacion), afp: v(t.afp),
       salud: t.salud === "isapre" ? `Isapre, con un plan de ${(+t.plan_uf || 0).toLocaleString("es-CL")} UF` : "Fonasa",
       clausula_duracion: dur, fecha_ingreso: t.ingreso ? fechaLarga(t.ingreso) : null,
+      colacion_duracion: duracion(+op.colacionMin || 60),
+      otros_haberes: v(op.otros) ? ` También recibirá ${op.otros.trim().replace(/\.$/, "")}.` : "",
+      dia_pago: v(op.diaPago) || "a más tardar el último día hábil de cada mes",
     };
     return plantilla.cuerpo.replace(/\{\{\s*([a-z_]+)\s*\}\}/g, (m, k) => k in datos ? (datos[k] ?? falta(k.replace(/_/g, " "))) : m);
   }
+  const duracion = min => { const h = Math.floor(min / 60), m = min % 60;
+    const hs = h === 1 ? "una hora" : h === 2 ? "dos horas" : h ? h + " horas" : "";
+    return m === 30 && h ? hs + " y media" : [hs, m ? m + " minutos" : ""].filter(Boolean).join(" y "); };
   const faltantes = txt => [...new Set((txt.match(/\[FALTA: [^\]]+\]|\{\{[^}]+\}\}/g) || []))];
 
   async function huella(txt) {
@@ -111,7 +134,7 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
   }
   function firmasHTML(c) {
     const col = (img, nombre, rut, rol) => `<section><span style="display:flex;height:70px;align-items:flex-end;justify-content:center">${img ? `<img src="${img}" alt="Firma" style="max-height:66px;width:auto">` : ""}</span><span style="display:block;border-top:1px solid #1b1714;padding-top:4px">${esc(nombre || "")}${rut ? `<br>RUT ${esc(rut)}` : ""}<br>${rol}</span></section>`;
-    return `<div class="firmas" style="margin-top:36px">${col(c.empleador_firma, c.empleador_nombre, c.empleador_rut, "p.p. Empleador")}${col(c.firma_imagen, c.firma_nombre || trabPor(c.trabajador_id)?.nombre, c.firma_rut, "Trabajador")}</div>
+    return `<div class="firmas" style="margin-top:36px">${col(c.empleador_firma, c.empleador_nombre, c.empleador_rut, "p.p. " + (c.empleador_razon || "Empleador"))}${col(c.firma_imagen, c.firma_nombre || trabPor(c.trabajador_id)?.nombre, c.firma_rut, "Trabajador")}</div>
       ${c.estado === "firmado" ? `<p style="font-size:.72rem;color:#5c534b;margin-top:16px">Firmado electrónicamente por ${esc(c.firma_nombre)} el ${fechaHora(c.firmado)} desde la cuenta ${esc(c.firma_email)}. Huella SHA-256 del texto: <span style="font-family:var(--mono);word-break:break-all">${esc(c.huella)}</span></p>` : ""}`;
   }
 
@@ -162,7 +185,7 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
       doc.setFontSize(9); doc.setFont("helvetica", "normal");
       doc.text([nombre || "", rut ? "RUT " + rut : "", rol].filter(Boolean), x + 35, y + 5, { align: "center" });
     };
-    col(M, c.empleador_firma, c.empleador_nombre, c.empleador_rut, "p.p. Empleador");
+    col(M, c.empleador_firma, c.empleador_nombre, c.empleador_rut, "p.p. " + (c.empleador_razon || "Empleador"));
     col(W - M - 70, c.firma_imagen, c.firma_nombre || trabPor(c.trabajador_id)?.nombre, c.firma_rut, "Trabajador");
     y += 22;
     // Registro de la firma electrónica
@@ -282,17 +305,17 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
   /* ======================= ADMINISTRACIÓN ======================= */
   const A = { sub: "lista", plantillas: null, emp: null, borrador: null, filtro: "" };
   async function datosAdmin() {
-    const [pl, emp] = await Promise.all([
+    const [pl, emps] = await Promise.all([
       q(sb.from("plantillas_contrato").select("*").order("nombre")),
-      q(sb.from("empleador").select("*").eq("id", 1).maybeSingle()),
+      q(sb.from("empleadores").select("*").order("razon")),
     ]);
-    A.plantillas = pl; A.emp = emp || { id: 1 };
+    A.plantillas = pl; A.emps = emps;
   }
   async function vistaAdmin() {
     if (!S.contratosOk) return $("vista").innerHTML = sinMigracion();
     try { await datosAdmin(); } catch (err) { return $("vista").innerHTML = `<div class="box">No se pudo cargar: ${esc(err.message)}</div>`; }
     const pend = S.contratos.filter(c => c.estado === "enviado").length;
-    $("vista").innerHTML = `<div class="ind-modos">${[["lista", "Contratos" + (pend ? ` (${pend} por firmar)` : "")], ["nuevo", "Nuevo contrato"], ["plantillas", "Plantillas por cargo"], ["empleador", "Datos del empleador"]]
+    $("vista").innerHTML = `<div class="ind-modos">${[["lista", "Contratos" + (pend ? ` (${pend} por firmar)` : "")], ["nuevo", "Nuevo contrato"], ["plantillas", "Plantillas por cargo"], ["empleador", "Empleadores"]]
       .map(([k, n]) => `<button data-sub="${k}" ${A.sub === k ? "aria-current" : ""}>${n}</button>`).join("")}</div><div id="ct-sub"></div>`;
     $("vista").querySelector(".ind-modos").onclick = e => { const k = e.target.dataset.sub; if (k) { A.sub = k; vistaAdmin(); } };
     ({ lista: adminLista, nuevo: adminNuevo, plantillas: adminPlantillas, empleador: adminEmpleador })[A.sub]();
@@ -330,7 +353,9 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
     const recargar = async msg => { await cargarLista(); toast(msg); A.sub = "lista"; await vistaAdmin(); };
     if ($("ca-enviar")) $("ca-enviar").onclick = async () => {
       const f = faltantes(c.contenido); if (f.length) return say("ca-status", "Faltan datos: " + f.join(", "), true);
-      if (!A.emp?.firma) return say("ca-status", "Falta la firma del representante en Datos del empleador.", true);
+      const em = A.emps.find(x => x.id === c.empleador_id);
+      if (!em) return say("ca-status", "Este borrador no tiene empleador. Edítalo y elige uno.", true);
+      if (!em.firma) return say("ca-status", "Falta la firma del representante de " + em.razon + " en Empleadores.", true);
       try { await q(sb.from("contratos").update({ estado: "enviado" }).eq("id", c.id)); await recargar("Enviado. El trabajador lo verá al entrar a la app."); }
       catch (err) { say("ca-status", err.message, true); }
     };
@@ -349,6 +374,9 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
 
   function adminNuevo() {
     const b = A.borrador; // si viene de "Editar texto"
+    if (!A.emps.length) {
+      $("ct-sub").innerHTML = `<div class="box stack"><p>Primero agrega el empleador (la sociedad que contrata) en <b>Empleadores</b>.</p></div>`; return;
+    }
     if (!A.plantillas.length) {
       $("ct-sub").innerHTML = `<div class="box stack"><p>Primero crea las plantillas por cargo.</p><div><button class="btn btn-gold" id="cn-sug">Crear las plantillas sugeridas</button></div></div>`;
       $("cn-sug").onclick = crearSugeridas; return;
@@ -359,6 +387,7 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
       <form class="box" id="fCt"><h2>${b ? "Editar borrador" : "Nuevo contrato"}</h2>
         <div class="fields">
           <div class="field full"><label for="cn-trab">Trabajador</label><select id="cn-trab" ${b ? "disabled" : ""}>${opcionesTrab(b?.trabajador_id)}</select></div>
+          <div class="field full"><label for="cn-emp">Empleador</label><select id="cn-emp">${A.emps.filter(e => e.activo || e.id === b?.empleador_id).map(e => `<option value="${e.id}" ${b?.empleador_id === e.id ? "selected" : ""}>${esc(e.razon)}</option>`).join("")}</select></div>
           <div class="field full"><label for="cn-pl">Plantilla (cargo)</label><select id="cn-pl">${plOpt}</select></div>
           <div class="field"><label for="cn-tipo">Documento</label><select id="cn-tipo"><option value="contrato">Contrato</option><option value="anexo" ${b?.tipo === "anexo" ? "selected" : ""}>Anexo de contrato</option></select></div>
           <div class="field"><label for="cn-mod">Duración</label><select id="cn-mod">${Object.entries(MODALIDAD).map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></div>
@@ -367,9 +396,13 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
           <div class="field full" id="cn-obra-f"><label for="cn-obra">Obra o faena</label><input id="cn-obra" placeholder="Ej: temporada de verano 2027"></div>
           <div class="field full"><label for="cn-cargo">Cargo (como saldrá en el contrato)</label><input id="cn-cargo"></div>
           <div class="field full"><label for="cn-dist">Distribución de la jornada</label><textarea id="cn-dist" rows="3">${esc(DISTRIBUCION)}</textarea></div>
+          <div class="field"><label for="cn-col">Colación (minutos, no se paga)</label><input id="cn-col" type="number" min="30" step="15" value="60"></div>
+          <div class="field"><label for="cn-pago">Fecha de pago</label><input id="cn-pago" value="${esc(DIA_PAGO)}"></div>
+          <div class="field full"><label for="cn-otros">Bonos u otros haberes (opcional)</label><input id="cn-otros" placeholder="Ej: un bono de producción imponible de $200.000 mensuales"></div>
+          <div class="status full" id="cn-aviso" style="color:var(--gold)"></div>
         </div>
         <div class="actions"><button type="button" class="btn btn-line" id="cn-gen">${b ? "Volver a generar desde la ficha" : "Generar texto"}</button></div>
-        <p class="small muted" style="margin-top:8px">El texto toma los datos de la ficha del trabajador y de Datos del empleador. Lo que falte aparece como [FALTA: …].</p>
+        <p class="small muted" style="margin-top:8px">El texto toma los datos de la ficha del trabajador y del empleador elegido. Lo que falte aparece como [FALTA: …].</p>
       </form>
       <div class="box" id="cn-res" ${b ? "" : "hidden"}><h2>Texto del contrato</h2>
         <div class="field"><label for="cn-titulo">Título</label><input id="cn-titulo"></div>
@@ -381,8 +414,15 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
     const pl = () => A.plantillas.find(p => p.id === $("cn-pl").value);
     const modDe = t => t && MODALIDAD[t.contrato] ? t.contrato : "indefinido";
     const visibles = () => { $("cn-termino-f").hidden = $("cn-mod").value !== "plazo_fijo"; $("cn-obra-f").hidden = $("cn-mod").value !== "obra"; };
-    const sugerir = () => { // plantilla y cargo según la ficha
+    const sugerir = () => { // plantilla, cargo y empleador según la ficha y el último contrato
       const t = t0(); if (!t) return;
+      const previo = !b && S.contratos.find(c => c.trabajador_id === t.id && c.empleador_id);
+      if (previo) $("cn-emp").value = previo.empleador_id;
+      const aviso = [];
+      if (+t.jornada > 42) aviso.push(`La ficha dice ${t.jornada} horas: desde el 26 de abril de 2026 la jornada máxima es de 42 horas semanales.`);
+      const minimo = +t.jornada <= 30 ? S.par.imm * t.jornada / 42 : S.par.imm;
+      if (+t.sueldo && +t.sueldo < minimo) aviso.push(`El sueldo base de la ficha (${clp(t.sueldo)}) es menor que el ingreso mínimo de Parámetros (${clp(minimo)}).`);
+      $("cn-aviso").textContent = aviso.join(" ");
       if (!b) { const m = A.plantillas.find(p => p.activa && p.cargo && t.cargo && norm(p.cargo).includes(norm(t.cargo).slice(0, 5))); if (m) $("cn-pl").value = m.id; $("cn-mod").value = modDe(t); }
       $("cn-cargo").value = t.cargo || pl()?.cargo || ""; visibles();
     };
@@ -393,12 +433,14 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
     if (b) $("cn-cargo").value = tr?.cargo || "";
     $("cn-trab").onchange = sugerir; $("cn-mod").onchange = visibles;
     $("cn-pl").onchange = () => { if (!t0()?.cargo) $("cn-cargo").value = pl()?.cargo || ""; };
-    const revisar = () => { const f = faltantes($("cn-texto").value); $("cn-faltan").textContent = f.length ? "Faltan datos: " + f.join(", ") + ". Complétalos en la ficha o en Datos del empleador y vuelve a generar, o escríbelos en el texto." : ""; return f; };
+    const revisar = () => { const f = faltantes($("cn-texto").value); $("cn-faltan").textContent = f.length ? "Faltan datos: " + f.join(", ") + ". Complétalos en la ficha o en Empleadores y vuelve a generar, o escríbelos en el texto." : ""; return f; };
     $("cn-texto").oninput = revisar;
     $("cn-gen").onclick = () => {
       const t = t0(), p = pl(); if (!t || !p) return;
-      const op = { modalidad: $("cn-mod").value, termino: $("cn-termino").value, obra: $("cn-obra").value, fecha: $("cn-fecha").value, cargo: $("cn-cargo").value.trim(), distribucion: $("cn-dist").value.trim() };
-      $("cn-texto").value = llenar(p, t, A.emp, op);
+      const em = A.emps.find(x => x.id === $("cn-emp").value) || {};
+      const op = { modalidad: $("cn-mod").value, termino: $("cn-termino").value, obra: $("cn-obra").value, fecha: $("cn-fecha").value, cargo: $("cn-cargo").value.trim(), distribucion: $("cn-dist").value.trim(),
+        colacionMin: num("cn-col"), diaPago: $("cn-pago").value.trim(), otros: $("cn-otros").value.trim() };
+      $("cn-texto").value = llenar(p, t, em, op);
       if ($("cn-tipo").value === "anexo") $("cn-texto").value = $("cn-texto").value.replace(/^CONTRATO DE TRABAJO/, "ANEXO DE CONTRATO DE TRABAJO");
       $("cn-titulo").value = ($("cn-tipo").value === "anexo" ? "Anexo de contrato" : "Contrato de trabajo") + " " + MODALIDAD[op.modalidad].toLowerCase() + " · " + (op.cargo || p.cargo);
       $("cn-res").hidden = false; revisar(); $("cn-res").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -409,9 +451,10 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
       if (!texto) return say("cn-status", "Primero genera el texto.", true);
       if (enviar) {
         if (revisar().length) return say("cn-status", "Completa los datos que faltan antes de enviar.", true);
-        if (!A.emp?.firma) return say("cn-status", "Falta la firma del representante: agrégala en Datos del empleador.", true);
+        const em = A.emps.find(x => x.id === $("cn-emp").value);
+        if (!em?.firma) return say("cn-status", "Falta la firma del representante de este empleador: agrégala en Empleadores.", true);
       }
-      const body = { plantilla_id: $("cn-pl").value || null, tipo: $("cn-tipo").value, modalidad: $("cn-mod").value, termino: $("cn-mod").value === "plazo_fijo" ? ($("cn-termino").value || null) : null,
+      const body = { plantilla_id: $("cn-pl").value || null, empleador_id: $("cn-emp").value || null, tipo: $("cn-tipo").value, modalidad: $("cn-mod").value, termino: $("cn-mod").value === "plazo_fijo" ? ($("cn-termino").value || null) : null,
         titulo: $("cn-titulo").value.trim() || "Contrato de trabajo", contenido: texto, estado: enviar ? "enviado" : "borrador" };
       say("cn-status", "Guardando…");
       try {
@@ -437,7 +480,7 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
         ${A.plantillas.map(p => `<div class="row"><div><div class="name">${esc(p.nombre)}</div><div class="meta">${esc(p.cargo || "")}</div></div><div style="display:flex;gap:10px;align-items:center">${p.activa ? "" : `<span class="pill off">Inactiva</span>`}<button class="linkbtn" data-pl="${p.id}">Editar</button></div></div>`).join("") || `<div class="empty">Sin plantillas.</div>`}
         ${A.plantillas.length ? "" : `<div class="actions"><button class="btn btn-line" id="pl-sug">Crear las plantillas sugeridas</button></div>`}
         <h3>Campos que se llenan solos</h3>
-        <p class="small muted" style="font-family:var(--mono);font-size:.72rem;line-height:1.7">{{nombre}} {{rut}} {{nacionalidad}} {{fecha_nacimiento}} {{direccion}} {{comuna}} {{email}} {{cargo}} {{funciones}} {{lugar}} {{jornada}} {{distribucion}} {{sueldo}} {{sueldo_palabras}} {{gratificacion}} {{colacion}} {{movilizacion}} {{afp}} {{salud}} {{fecha_ingreso}} {{clausula_duracion}} {{fecha_contrato}} {{ciudad}} {{empresa}} {{rut_empresa}} {{representante}} {{rut_representante}} {{domicilio_empresa}}</p>
+        <p class="small muted" style="font-family:var(--mono);font-size:.72rem;line-height:1.7">{{nombre}} {{rut}} {{nacionalidad}} {{fecha_nacimiento}} {{direccion}} {{comuna}} {{email}} {{cargo}} {{funciones}} {{lugar}} {{jornada}} {{distribucion}} {{sueldo}} {{sueldo_palabras}} {{gratificacion}} {{colacion}} {{movilizacion}} {{afp}} {{salud}} {{fecha_ingreso}} {{clausula_duracion}} {{colacion_duracion}} {{otros_haberes}} {{dia_pago}} {{fecha_contrato}} {{ciudad}} {{empresa}} {{rut_empresa}} {{representante}} {{rut_representante}} {{domicilio_empresa}}</p>
       </div>
       <form class="box" id="fPl"><h2>${sel ? "Editar plantilla" : "Nueva plantilla"}</h2>
         <div class="fields">
@@ -466,30 +509,40 @@ e) Atender reclamos de clientes y velar por la calidad del servicio.` },
   }
 
   function adminEmpleador() {
-    const e0 = A.emp || {};
-    const inp = (id, k, lab, ph = "") => `<div class="field"><label for="${id}">${lab}</label><input id="${id}" value="${esc(e0[k] ?? (k === "razon" ? S.par.razon : k === "rut" ? S.par.rutEmpresa : ""))}" placeholder="${ph}"></div>`;
-    $("ct-sub").innerHTML = `<form class="box" id="fEmp" style="max-width:640px"><h2>Datos del empleador</h2>
+    const e0 = A.emps.find(e => e.id === A.empSel) || (A.empSel === "nuevo" || !A.emps.length ? null : A.emps[0]);
+    const val = k => esc(e0 ? e0[k] : k === "ciudad" ? "Concepción" : "");
+    const inp = (id, k, lab, ph = "") => `<div class="field"><label for="${id}">${lab}</label><input id="${id}" value="${val(k)}" placeholder="${ph}"></div>`;
+    $("ct-sub").innerHTML = `<div class="grid2">
+      <div class="box"><div class="row" style="padding-top:0"><h2 style="margin:0">Empleadores</h2><button class="btn btn-gold btn-sm" id="em-nuevo">Agregar</button></div>
+        ${A.emps.map(e => `<div class="row"><div><div class="name">${esc(e.razon)}</div><div class="meta">RUT ${esc(e.rut || "—")}${e.firma ? "" : " · falta firma"}</div></div><div style="display:flex;gap:10px;align-items:center">${e.activo ? "" : `<span class="pill off">Inactivo</span>`}<button class="linkbtn" data-em="${e.id}">Editar</button></div></div>`).join("") || `<div class="empty">Agrega la sociedad que contrata.</div>`}
+        <p class="small muted" style="margin-top:10px">Solo los administradores ven estos datos. La firma del representante se copia en cada contrato al enviarlo.</p></div>
+      <form class="box" id="fEmp"><h2>${e0 ? "Editar empleador" : "Nuevo empleador"}</h2>
       <div class="fields">
-        ${inp("em-razon", "razon", "Razón social")}${inp("em-rut", "rut", "RUT empresa")}
-        ${inp("em-rep", "representante", "Representante legal")}${inp("em-reprut", "rut_representante", "RUT representante")}
-        <div class="field full"><label for="em-dom">Domicilio</label><input id="em-dom" value="${esc(e0.domicilio)}" placeholder="Ramón Carrasco 99, local 7, comuna"></div>
-        ${inp("em-ciudad", "ciudad", "Ciudad donde se firma")}
+        <div class="field full"><label for="em-razon">Razón social</label><input id="em-razon" required value="${val("razon")}"></div>
+        ${inp("em-rut", "rut", "RUT empresa")}${inp("em-ciudad", "ciudad", "Ciudad donde se firma")}
+        ${inp("em-rep", "representante", "Representante legal")}${inp("em-reprut", "rut_representante", "Cédula del representante")}
+        <div class="field full"><label for="em-dom">Domicilio</label><input id="em-dom" value="${val("domicilio")}" placeholder="Calle, número, local, comuna"></div>
         <div class="field full"><label>Firma del representante</label>
-          ${e0.firma ? `<img src="${e0.firma}" alt="Firma guardada" style="background:#fff;border-radius:10px;height:90px;width:auto" id="em-actual">` : ""}
-          <canvas id="em-lienzo" style="width:100%;height:160px;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair" ${e0.firma ? "hidden" : ""}></canvas>
-          <div><button type="button" class="linkbtn" id="em-limpiar">${e0.firma ? "Cambiar firma" : "Borrar y volver a firmar"}</button></div></div>
+          ${e0?.firma ? `<img src="${e0.firma}" alt="Firma guardada" style="background:#fff;border-radius:10px;height:90px;width:auto" id="em-actual">` : ""}
+          <canvas id="em-lienzo" style="width:100%;height:160px;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair" ${e0?.firma ? "hidden" : ""}></canvas>
+          <div><button type="button" class="linkbtn" id="em-limpiar">${e0?.firma ? "Cambiar firma" : "Borrar y volver a firmar"}</button></div></div>
+        <label class="check full"><input id="em-activo" type="checkbox" ${!e0 || e0.activo ? "checked" : ""}> Activo</label>
       </div>
-      <div class="actions"><button class="btn btn-gold">Guardar</button></div><div class="status" id="em-status"></div>
-      <p class="small muted" style="margin-top:8px">Solo los administradores ven estos datos. La firma se copia en cada contrato al enviarlo.</p></form>`;
-    let L = e0.firma ? null : lienzo($("em-lienzo"));
+      <div class="actions"><button class="btn btn-gold">Guardar</button></div><div class="status" id="em-status"></div></form></div>`;
+    $("em-nuevo").onclick = () => { A.empSel = "nuevo"; adminEmpleador(); };
+    $("ct-sub").querySelector(".box").addEventListener("click", e => { if (e.target.dataset.em) { A.empSel = e.target.dataset.em; adminEmpleador(); } });
+    let L = e0?.firma ? null : lienzo($("em-lienzo"));
     $("em-limpiar").onclick = () => { if (!L) { $("em-actual")?.remove(); $("em-lienzo").hidden = false; L = lienzo($("em-lienzo")); } else L.limpiar(); };
     $("fEmp").onsubmit = async ev => {
       ev.preventDefault();
-      const body = { id: 1, razon: $("em-razon").value.trim(), rut: $("em-rut").value.trim(), representante: $("em-rep").value.trim(), rut_representante: $("em-reprut").value.trim(),
-        domicilio: $("em-dom").value.trim(), ciudad: $("em-ciudad").value.trim(), actualizado: new Date().toISOString() };
+      if (!$("em-razon").value.trim()) return say("em-status", "Falta la razón social.", true);
+      const body = { razon: $("em-razon").value.trim(), rut: $("em-rut").value.trim(), representante: $("em-rep").value.trim(), rut_representante: $("em-reprut").value.trim(),
+        domicilio: $("em-dom").value.trim(), ciudad: $("em-ciudad").value.trim(), activo: $("em-activo").checked, actualizado: new Date().toISOString() };
       if (L && !L.vacio()) body.firma = L.png();
-      try { await q(sb.from("empleador").upsert(body)); await datosAdmin(); adminEmpleador(); toast("Datos guardados"); }
-      catch (err) { say("em-status", "No se pudo guardar: " + err.message, true); }
+      try {
+        const fila = e0 ? await q(sb.from("empleadores").update(body).eq("id", e0.id).select().single()) : await q(sb.from("empleadores").insert(body).select().single());
+        A.empSel = fila.id; await datosAdmin(); adminEmpleador(); toast("Empleador guardado");
+      } catch (err) { say("em-status", "No se pudo guardar: " + err.message, true); }
     };
   }
 

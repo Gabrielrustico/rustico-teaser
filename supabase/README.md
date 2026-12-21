@@ -68,11 +68,12 @@ Cómo funciona:
 ## Contratos de trabajo con firma online (pestaña Equipo → Contratos)
 
 1. **SQL Editor**: pegar y ejecutar `migraciones/2026-12-21-contratos.sql`.
-2. En la app, **Contratos → Datos del empleador**: razón social, RUT, representante legal, domicilio y la firma del representante (se dibuja en pantalla).
-3. **Plantillas por cargo → Crear las plantillas sugeridas** (garzón, cocina, ayudante, bartender, administración). Se pueden editar y agregar más.
+2. En la app, **Contratos → Empleadores**: agregar cada sociedad que contrata, con RUT, representante legal, domicilio y la firma del representante (se dibuja en pantalla).
+3. **Plantillas por cargo → Crear las plantillas sugeridas** (chef pizzaiolo, bartender, garzón(a) cajero(a), copero(a)). Se pueden editar y agregar más.
 
 Cómo funciona:
-- **Nuevo contrato**: se elige trabajador y plantilla; el texto se llena con la ficha. Lo que falte aparece como `[FALTA: …]` y no deja enviar.
+- **Nuevo contrato**: se elige empleador, trabajador y plantilla; el texto se llena con la ficha. Avisa si la jornada supera 42 horas o el sueldo base es menor que el ingreso mínimo de Parámetros.
+- El texto base trae funciones polivalentes comunes (art. 10 N° 3), propinas (las reparten los trabajadores y se transfieren cada semana), descuentos dentro de la ley, confidencialidad, término, datos personales y uso de imagen revocable. Lo que falte aparece como `[FALTA: …]` y no deja enviar.
 - **Enviar a firma** congela el texto y guarda su huella SHA-256. Desde ahí nadie puede cambiarlo, ni un administrador.
 - El trabajador ve el contrato al entrar, lo lee, escribe su nombre y RUT (debe coincidir con la ficha), dibuja su firma y acepta.
   Se registran fecha y hora del servidor, correo de la cuenta, IP y navegador. Es firma electrónica simple (Ley 19.799),
