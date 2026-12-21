@@ -435,10 +435,11 @@ VISTAS.equipo = () => {
     </div>
     <form class="box" id="fTrab"></form></div>`;
   ficha(trabPor(S.editId));
-  $("t-nuevo").onclick = () => ficha(null);
-  $("vista").querySelector(".box").onclick = e => { if (e.target.dataset.edit) ficha(trabPor(e.target.dataset.edit)); };
+  $("t-nuevo").onclick = () => ficha(null, true);
+  $("vista").querySelector(".box").onclick = e => { if (e.target.dataset.edit) ficha(trabPor(e.target.dataset.edit), true); };
 };
-function ficha(t){
+// mostrar = true cuando viene de un clic: lleva la pantalla al formulario (en celular queda debajo de la lista).
+function ficha(t, mostrar = false){
   S.editId = t ? t.id : null;
   const v = (k, d = "") => esc(t ? (t[k] ?? d) : d);
   const opt = (obj, cur) => Object.entries(obj).map(([k, n]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${n}</option>`).join("");
@@ -472,8 +473,16 @@ function ficha(t){
     </div>
     <div class="actions"><button class="btn btn-gold">Guardar ficha</button></div>
     <div class="status" id="t-status"></div>`;
+  $("fTrab").noValidate = true;
+  const fallo = (msg, campo) => { say("t-status", msg, true); toast(msg); if (campo) { $(campo).scrollIntoView({ block: "center" }); $(campo).focus({ preventScroll: true }); } };
   $("fTrab").onsubmit = async e => {
     e.preventDefault();
+    if (!$("t-nombre").value.trim()) return fallo("Falta el nombre completo.", "t-nombre");
+    const correo = $("t-email").value.trim();
+    if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return fallo("El correo no es válido.", "t-email");
+    const malo = [...$("fTrab").querySelectorAll('input[type="number"]')].find(i => i.validity.badInput);
+    if (malo) return fallo(`"${malo.labels[0]?.textContent || "Un campo"}" debe ser un número, sin puntos, comas ni $.`, malo.id);
+    const btn = $("fTrab").querySelector(".actions .btn"); btn.disabled = true; say("t-status", "Guardando…");
     const body = { nombre: $("t-nombre").value.trim(), email: $("t-email").value.trim().toLowerCase() || null, rut: $("t-rut").value.trim(), cargo: $("t-cargo").value.trim(),
       contrato: $("t-contrato").value, ingreso: $("t-ingreso").value || null, jornada: num("t-jornada") || 42, sueldo: Math.round(num("t-sueldo")), grat: $("t-grat").value,
       afp: $("t-afp").value, salud: $("t-salud").value, plan_uf: num("t-planuf"), colacion: Math.round(num("t-col")), movilizacion: Math.round(num("t-mov")),
@@ -483,8 +492,13 @@ function ficha(t){
     try {
       const fila = S.editId ? await q(sb.from("trabajadores").update(body).eq("id", S.editId).select().single()) : await q(sb.from("trabajadores").insert(body).select().single());
       S.editId = fila.id; await cargar(); pintar(); toast("Ficha guardada");
-    } catch (err) { say("t-status", "No se pudo guardar: " + err.message, true); }
+    } catch (err) {
+      console.error("Guardar ficha", err);
+      const m = err.code === "23505" && /email/.test(err.message) ? "Ese correo ya está en otra ficha." : err.message;
+      fallo("No se pudo guardar: " + m); btn.disabled = false;
+    }
   };
+  if (mostrar) { $("fTrab").scrollIntoView({ behavior: "smooth", block: "start" }); $("t-nombre").focus({ preventScroll: true }); }
 }
 
 VISTAS.liquidaciones = () => {
