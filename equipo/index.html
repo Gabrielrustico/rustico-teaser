@@ -435,10 +435,11 @@ VISTAS.equipo = () => {
     </div>
     <form class="box" id="fTrab"></form></div>`;
   ficha(trabPor(S.editId));
-  $("t-nuevo").onclick = () => ficha(null);
-  $("vista").querySelector(".box").onclick = e => { if (e.target.dataset.edit) ficha(trabPor(e.target.dataset.edit)); };
+  $("t-nuevo").onclick = () => ficha(null, true);
+  $("vista").querySelector(".box").onclick = e => { if (e.target.dataset.edit) ficha(trabPor(e.target.dataset.edit), true); };
 };
-function ficha(t){
+// mostrar = true cuando viene de un clic: lleva la pantalla al formulario (en celular queda debajo de la lista).
+function ficha(t, mostrar = false){
   S.editId = t ? t.id : null;
   const v = (k, d = "") => esc(t ? (t[k] ?? d) : d);
   const opt = (obj, cur) => Object.entries(obj).map(([k, n]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${n}</option>`).join("");
@@ -485,6 +486,7 @@ function ficha(t){
       S.editId = fila.id; await cargar(); pintar(); toast("Ficha guardada");
     } catch (err) { say("t-status", "No se pudo guardar: " + err.message, true); }
   };
+  if (mostrar) { $("fTrab").scrollIntoView({ behavior: "smooth", block: "start" }); $("t-nombre").focus({ preventScroll: true }); }
 }
 
 VISTAS.liquidaciones = () => {
