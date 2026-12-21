@@ -64,3 +64,20 @@ Cómo funciona:
 - **Conteo**: conteo rápido de cualquier insumo, con los críticos primero. No cambia Fudo; guarda la diferencia con el stock de Fudo y su valor.
 - La acción corre cada 15 minutos (8:00 a 1:00) y aplica los pendientes. Mientras un registro está pendiente, quien lo hizo puede anularlo.
 - La API de Fudo no tiene producción ni merma: la acción ajusta el stock de cada ingrediente. Los valores son al costo bruto de Fudo.
+
+## Contratos de trabajo con firma online (pestaña Equipo → Contratos)
+
+1. **SQL Editor**: pegar y ejecutar `migraciones/2026-12-21-contratos.sql`.
+2. En la app, **Contratos → Datos del empleador**: razón social, RUT, representante legal, domicilio y la firma del representante (se dibuja en pantalla).
+3. **Plantillas por cargo → Crear las plantillas sugeridas** (garzón, cocina, ayudante, bartender, administración). Se pueden editar y agregar más.
+
+Cómo funciona:
+- **Nuevo contrato**: se elige trabajador y plantilla; el texto se llena con la ficha. Lo que falte aparece como `[FALTA: …]` y no deja enviar.
+- **Enviar a firma** congela el texto y guarda su huella SHA-256. Desde ahí nadie puede cambiarlo, ni un administrador.
+- El trabajador ve el contrato al entrar, lo lee, escribe su nombre y RUT (debe coincidir con la ficha), dibuja su firma y acepta.
+  Se registran fecha y hora del servidor, correo de la cuenta, IP y navegador. Es firma electrónica simple (Ley 19.799),
+  que la Dirección del Trabajo acepta para contratos (Ord. 844/2023 y 585/2026).
+- Ambos descargan el PDF con las dos firmas y una hoja de registro de la firma. Un contrato firmado no se borra: solo se anula, y queda el registro.
+- Si la ficha decía "Sin contrato", al firmar pasa a la modalidad del contrato.
+- Las plantillas sugeridas son un punto de partida: conviene que las revise un abogado o el contador.
+- Recuerda registrar cada contrato en Mi DT dentro de los 15 días siguientes a su firma.
