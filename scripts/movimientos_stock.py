@@ -88,6 +88,75 @@ def fijar_stock(token, ing_id, nuevo):
               data={"data": {"type": "Ingredient", "id": str(ing_id), "attributes": {"stock": round(nuevo, 4)}}})
 
 
+def stock_producto(token, prod_id):
+    d = http_json(f"{API}/products/{prod_id}", token=token)["data"]["attributes"]
+    return float(d.get("stock") or 0)
+
+
+def fijar_stock_producto(token, prod_id, nuevo):
+    http_json(f"{API}/products/{prod_id}", token=token, method="PATCH",
+              data={"data": {"type": "Product", "id": str(prod_id), "attributes": {"stock": round(nuevo, 4)}}})
+
+
+def inventarios(clave, token, items, probar):
+    """Inventario: al enviarlo se toma el stock de Fudo de cada línea; con el visto bueno del administrador
+    se ajusta Fudo en la diferencia contado − stock al enviar (así no se pierde lo vendido entre medio)."""
+    def leer(it):
+        return stock_producto(token, it["fudo_id"]) if it["tipo"] == "producto" else stock_actual(token, it["fudo_id"])
+
+    def fijar(it, nuevo):
+        if probar:
+            return
+        if it["tipo"] == "producto":
+            fijar_stock_producto(token, it["fudo_id"], nuevo)
+        else:
+            fijar_stock(token, it["fudo_id"], nuevo)
+
+    ahora = lambda: datetime.now(timezone.utc).isoformat()
+    for inv in supa(clave, "inventarios?estado=in.(enviado,aprobado)&order=id&select=id,estado,foto"):
+        lineas = supa(clave, f"inventario_lineas?inventario_id=eq.{inv['id']}&select=item,cantidad,stock_fudo,aplicado_delta")
+        sin_foto = [l for l in lineas if l["stock_fudo"] is None and l["item"] in items]
+        for l in sin_foto:
+            try:
+                st = leer(items[l["item"]])
+            except urllib.error.HTTPError as e:
+                print(f"Inventario {inv['id']}: no se pudo leer {l['item']} ({e.code})")
+                continue
+            l["stock_fudo"] = st
+            if not probar:
+                supa(clave, f"inventario_lineas?inventario_id=eq.{inv['id']}&item=eq.{l['item']}",
+                     data={"stock_fudo": round(st, 4)}, method="PATCH", prefer="return=minimal")
+        if sin_foto and not inv.get("foto") and not probar:
+            supa(clave, f"inventarios?id=eq.{inv['id']}", data={"foto": ahora()}, method="PATCH", prefer="return=minimal")
+        print(f"Inventario {inv['id']} ({inv['estado']}): {len(lineas)} líneas, {len(sin_foto)} con stock de Fudo tomado ahora")
+        if inv["estado"] != "aprobado":
+            continue
+        errores = 0
+        for l in lineas:
+            it = items.get(l["item"])
+            if l.get("aplicado_delta") is not None:
+                continue
+            if not it or l["stock_fudo"] is None:
+                errores += 1
+                continue
+            delta = float(l["cantidad"]) - float(l["stock_fudo"])
+            try:
+                if abs(delta) > 1e-9:
+                    fijar(it, leer(it) + delta)
+                datos = {"aplicado_delta": round(delta, 4), "error": None}
+            except urllib.error.HTTPError as e:
+                errores += 1
+                datos = {"error": f"Fudo respondió {e.code}"}
+            if not probar:
+                supa(clave, f"inventario_lineas?inventario_id=eq.{inv['id']}&item=eq.{l['item']}",
+                     data=datos, method="PATCH", prefer="return=minimal")
+        if not probar:
+            supa(clave, f"inventarios?id=eq.{inv['id']}", method="PATCH", prefer="return=minimal",
+                 data={"estado": "aplicado", "aplicado": ahora()} if not errores else
+                      {"error": f"{errores} línea(s) no se pudieron cargar; se reintenta en la próxima corrida"})
+        print(f"Inventario {inv['id']}: aplicado ({errores} errores)")
+
+
 def main():
     key, secret = os.environ.get("FUDO_API_KEY"), os.environ.get("FUDO_API_SECRET")
     clave = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
@@ -286,6 +355,12 @@ def main():
             marcar({"estado": "error", "detalle": hechos,
                     "error": f"Fudo respondió {e.code}. Ajustes hechos antes del error: {len(hechos)} de {len(movs)}"})
             print(f"#{mid}: error {e.code}")
+
+    # ---- 3. Inventarios ----
+    try:
+        inventarios(clave, token, items, probar)
+    except urllib.error.HTTPError as e:
+        print(f"Inventarios: no disponible ({e.code}); ¿falta correr la migración 2026-12-22-inventario.sql?")
     return 0
 
 
