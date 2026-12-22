@@ -17,6 +17,7 @@ Variables de entorno (secretos del repositorio): FUDO_API_KEY, FUDO_API_SECRET, 
 PROBAR=1 muestra cuántos movimientos haría, sin cambiar Fudo ni Supabase.
 El repositorio y los registros de Actions son públicos: el script no imprime cantidades, stock ni montos.
 """
+from collections import defaultdict
 import json
 import os
 import sys
@@ -98,9 +99,38 @@ def fijar_stock_producto(token, prod_id, nuevo):
               data={"data": {"type": "Product", "id": str(prod_id), "attributes": {"stock": round(nuevo, 4)}}})
 
 
-def inventarios(clave, token, items, probar):
-    """Inventario: al enviarlo se toma el stock de Fudo de cada línea; con el visto bueno del administrador
-    se ajusta Fudo en la diferencia contado − stock al enviar (así no se pierde lo vendido entre medio)."""
+def catalogo_respaldo(clave, token):
+    """Si Fudo rechaza el endpoint con recetas: datos vivos de v1alpha1 + recetas de la última sincronización."""
+    def rel(x, k):
+        d = ((x.get("relationships") or {}).get(k) or {}).get("data")
+        return int(d["id"]) if d else None
+    guardadas = {r["clave"]: r.get("receta") or [] for r in supa(clave, "stock_items?select=clave,receta")}
+    merma = {}
+    for rec in guardadas.values():
+        for r in rec:
+            c, n = float(r.get("cantidad") or 0), float(r.get("neto") or 0)
+            if c > 0 and n > 0 and n < c:
+                merma[int(r["id"])] = (1 - n / c) * 100
+    lineas = lambda clave_, k: [{k: int(r["id"]), "amount": float(r.get("neto") if r.get("neto") is not None else r.get("cantidad") or 0)}
+                                for r in guardadas.get(clave_) or []]
+    ings, prods = {}, {}
+    for x in fetch_all("/ingredients", token):
+        i, a = int(x["id"]), x["attributes"]
+        ings[i] = {"name": a.get("name") or "?", "cost": a.get("cost"), "stock": a.get("stock"), "minStock": a.get("minStock"),
+                   "unitId": rel(x, "unit"), "ingredientCategoryId": rel(x, "ingredientCategory"), "shrinkage": merma.get(i),
+                   "ingredientProportions": lineas(f"i{i}", "subingredientId")}
+    for x in fetch_all("/products", token):
+        i, a = int(x["id"]), x["attributes"]
+        prods[i] = {**{k: a.get(k) for k in ("name", "active", "sellAlone", "stock", "stockControl", "minStock", "enableQrMenu")},
+                    "kitchenId": rel(x, "kitchen"), "productCategoryId": rel(x, "productCategory"),
+                    "proportions": lineas(f"p{i}", "ingredientId")}
+    return ings, prods
+
+
+def inventarios(clave, token, items, probar, prods):
+    """Inventario: cada línea guarda la hora en que se contó. El stock que Fudo tenía en ese momento se reconstruye
+    como stock actual + lo vendido después − lo producido/mermado después; con el visto bueno Fudo queda con
+    contado − lo vendido después + lo producido después (no se pierde lo que pasó mientras se contaba)."""
     def leer(it):
         return stock_producto(token, it["fudo_id"]) if it["tipo"] == "producto" else stock_actual(token, it["fudo_id"])
 
@@ -113,22 +143,61 @@ def inventarios(clave, token, items, probar):
             fijar_stock(token, it["fudo_id"], nuevo)
 
     ahora = lambda: datetime.now(timezone.utc).isoformat()
-    for inv in supa(clave, "inventarios?estado=in.(enviado,aprobado)&order=id&select=id,estado,foto"):
-        lineas = supa(clave, f"inventario_lineas?inventario_id=eq.{inv['id']}&select=item,cantidad,stock_fudo,aplicado_delta")
-        sin_foto = [l for l in lineas if l["stock_fudo"] is None and l["item"] in items]
-        for l in sin_foto:
+    cuando = lambda t: datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    abiertos = supa(clave, "inventarios?estado=in.(enviado,aprobado)&order=id&select=id,estado,foto")
+    if not abiertos:
+        return
+    todas = {inv["id"]: supa(clave, f"inventario_lineas?inventario_id=eq.{inv['id']}&select=item,cantidad,contado,stock_fudo,aplicado_delta")
+             for inv in abiertos}
+    desde = min((cuando(l["contado"]) for ls in todas.values() for l in ls if l.get("contado")), default=None)
+    eventos = defaultdict(list)  # clave -> [(momento, cambio en Fudo)]
+    if desde:
+        ventas, incl = proy.bajar_ventas(token, desde)
+        for v in ventas:
+            va = v["attributes"]
+            if (va.get("saleState") or "").upper() == "CANCELED":
+                continue
+            t = cuando(va["createdAt"])
+
+            def vender(pid, q):
+                eventos[f"p{pid}"].append((t, -q))
+                for pr in (prods.get(pid) or {}).get("proportions") or []:
+                    eventos[f"i{pr['ingredientId']}"].append((t, -q * float(pr["amount"])))
+            for r in ((v.get("relationships") or {}).get("items") or {}).get("data") or []:
+                it = incl.get(("Item", r["id"]))
+                if not it or it["attributes"].get("canceled"):
+                    continue
+                q = float(it["attributes"].get("quantity") or 0)
+                vender(int(it["relationships"]["product"]["data"]["id"]), q)
+                for sid in (it["relationships"].get("subitems") or {}).get("data") or []:
+                    sub = incl.get(("Subitem", sid["id"]))
+                    sp = ((sub or {}).get("relationships", {}).get("product") or {}).get("data")
+                    if sp:
+                        vender(int(sp["id"]), q * float(sub["attributes"].get("quantity") or 1))
+        for m in supa(clave, f"movimientos_stock?estado=eq.aplicado&momento=gte.{desde.isoformat()}&select=momento,detalle"):
+            for h in m.get("detalle") if isinstance(m.get("detalle"), list) else []:
+                eventos[f"i{h['id']}"].append((cuando(m["momento"]), float(h["delta"])))
+
+    for inv in abiertos:
+        lineas = todas[inv["id"]]
+        for l in lineas:
+            it = items.get(l["item"])
+            if not it or l.get("aplicado_delta") is not None or not l.get("contado"):
+                continue
             try:
-                st = leer(items[l["item"]])
+                ahora_st = leer(it)
             except urllib.error.HTTPError as e:
                 print(f"Inventario {inv['id']}: no se pudo leer {l['item']} ({e.code})")
                 continue
-            l["stock_fudo"] = st
+            t0 = cuando(l["contado"])
+            despues = sum(d for t, d in eventos.get(l["item"], []) if t > t0)
+            l["stock_fudo"], l["_ahora"] = ahora_st - despues, ahora_st
             if not probar:
                 supa(clave, f"inventario_lineas?inventario_id=eq.{inv['id']}&item=eq.{l['item']}",
-                     data={"stock_fudo": round(st, 4)}, method="PATCH", prefer="return=minimal")
-        if sin_foto and not inv.get("foto") and not probar:
+                     data={"stock_fudo": round(l["stock_fudo"], 4)}, method="PATCH", prefer="return=minimal")
+        if not probar:
             supa(clave, f"inventarios?id=eq.{inv['id']}", data={"foto": ahora()}, method="PATCH", prefer="return=minimal")
-        print(f"Inventario {inv['id']} ({inv['estado']}): {len(lineas)} líneas, {len(sin_foto)} con stock de Fudo tomado ahora")
+        print(f"Inventario {inv['id']} ({inv['estado']}): {len(lineas)} líneas cuadradas con ventas y producción posteriores")
         if inv["estado"] != "aprobado":
             continue
         errores = 0
@@ -136,13 +205,13 @@ def inventarios(clave, token, items, probar):
             it = items.get(l["item"])
             if l.get("aplicado_delta") is not None:
                 continue
-            if not it or l["stock_fudo"] is None:
+            if not it or l.get("_ahora") is None:
                 errores += 1
                 continue
             delta = float(l["cantidad"]) - float(l["stock_fudo"])
             try:
                 if abs(delta) > 1e-9:
-                    fijar(it, leer(it) + delta)
+                    fijar(it, l.get("_ahora", leer(it)) + delta)
                 datos = {"aplicado_delta": round(delta, 4), "error": None}
             except urllib.error.HTTPError as e:
                 errores += 1
@@ -168,8 +237,12 @@ def main():
     ahora = datetime.now(timezone.utc).isoformat()
 
     # ---- 1. Catálogo ----
-    ings = como_dict(http_json(f"{LEGACY}/ingredients", token=token))
-    prods = como_dict(http_json(f"{LEGACY}/products", token=token))
+    try:
+        ings = como_dict(http_json(f"{LEGACY}/ingredients", token=token))
+        prods = como_dict(http_json(f"{LEGACY}/products", token=token))
+    except urllib.error.HTTPError as e:
+        print(f"Recetas de Fudo no disponibles ({e.code}): se usan las últimas guardadas")
+        ings, prods = catalogo_respaldo(clave, token)
     cat_ing = {int(c["id"]): c["attributes"]["name"] for c in fetch_all("/ingredient-categories", token)}
     cats_p = fetch_all("/product-categories", token)
     cat_prod = {int(c["id"]): c["attributes"]["name"] for c in cats_p}
@@ -358,7 +431,7 @@ def main():
 
     # ---- 3. Inventarios ----
     try:
-        inventarios(clave, token, items, probar)
+        inventarios(clave, token, items, probar, prods)
     except urllib.error.HTTPError as e:
         print(f"Inventarios: no disponible ({e.code}); ¿falta correr la migración 2026-12-22-inventario.sql?")
     return 0
