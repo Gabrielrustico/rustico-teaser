@@ -171,6 +171,8 @@ details summary{cursor:pointer}
 .sugs button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:10px 12px;cursor:pointer}
 .sugs button:hover,.sugs button:focus{background:rgba(255,255,255,.06)}
 .field{position:relative}
+.inv-hoja{display:none}
+@media print{.inv-hoja{display:block}.inv-hoja table{width:100%;border-collapse:collapse;font-size:11px}.inv-hoja td,.inv-hoja th{border:1px solid #999;padding:4px 6px;text-align:left}.inv-hoja h3{margin:14px 0 4px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -277,7 +279,7 @@ const vacDe = id => S.vac.filter(v => v.trabajador_id === id);
 const MISE_ACTIVA = false;
 // Asistencia (marcar entrada/salida) en pausa por ahora: cambiar a true para mostrarla.
 const ASISTENCIA_ACTIVA = false;
-const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:compras","Compras"]];
+const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:inventario","Inventario"],["c:compras","Compras"]];
 const MENU_TRAB = [["Mi día", ASISTENCIA_ACTIVA ? [["marcar","Marcar asistencia"]] : []], ["Cocina y barra", MENU_COCINA],
   ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
 const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:catalogo","Recetas de producción"], ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
@@ -750,7 +752,7 @@ VISTAS.cocina = async () => {
   if (S.tab !== "cocina") return;
   if ((C.sub === "resumen" || C.sub === "recetas" || C.sub === "catalogo") && !S.admin) C.sub = "disponible";
   v.innerHTML = `<div id="c-vista"></div>`;
-  ({ resumen: cocinaResumen, catalogo: cocinaCatalogo, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
+  ({ resumen: cocinaResumen, catalogo: cocinaCatalogo, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, inventario: cocinaInventario, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
 };
 
 async function cocinaForm(tipo){
@@ -1026,6 +1028,104 @@ function difsDe(insumos){
 
 // Solo administrador: alertas de tandas distintas a la receta, rendimiento real y cambios de receta con aprobación.
 // Todas las preparaciones que se pueden registrar en Producción (insumos de Fudo con receta) y las que podrían faltar.
+// Inventario completo de cocina o de barra: el equipo cuenta todo; el administrador revisa las diferencias
+// con Fudo y da el visto bueno; la acción ajusta Fudo (contado − stock de Fudo al enviar).
+async function cocinaInventario(){
+  const cv = $("c-vista");
+  const sel = selectorArea(cocinaInventario);
+  const area = C.area;
+  let inv, lineas = [], historial = [];
+  try {
+    const invs = await q(sb.from("inventarios").select("*").eq("area", area).order("id", { ascending: false }).limit(10));
+    inv = invs.find(i => ["borrador", "enviado", "aprobado"].includes(i.estado)) || null;
+    historial = invs.filter(i => i !== inv);
+    if (inv) lineas = await q(sb.from("inventario_lineas").select("*").eq("inventario_id", inv.id).limit(2000));
+  } catch (err) {
+    cv.innerHTML = `${sel}<div class="box">El inventario aún no está activado (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-22-inventario.sql en Supabase.</div>`; return;
+  }
+  if (C.sub !== "inventario" || !$("c-vista") || C.area !== area) return;
+  const porLinea = Object.fromEntries(lineas.map(l => [l.item, l]));
+  const items = C.items.filter(it => (it.tipo === "insumo" || it.stock != null) && enArea(it))
+    .sort((a, b) => (a.categoria || "zz").localeCompare(b.categoria || "zz", "es") || a.nombre.localeCompare(b.nombre, "es"));
+  const grupos = {}; items.forEach(it => (grupos[it.tipo === "producto" ? "Botellas y latas (producto)" : (it.categoria || "Sin categoría")] ||= []).push(it));
+  const nombreArea = area === "barra" ? "barra" : "cocina";
+  const num2 = v => v == null ? "" : String(Math.round(Number(v) * 1000) / 1000).replace(".", ",");
+  const quien = l => trabPor(l.contado_por)?.nombre || "Administración";
+  const ESTADO_INV = { borrador: ["Contando", "warn"], enviado: ["Esperando tu visto bueno", "warn"], aprobado: ["Aprobado · cargando en Fudo", "warn"], aplicado: ["Cargado en Fudo", ""], anulado: ["Anulado", "off"] };
+  const hist = historial.length ? `<div class="box"><h2>Inventarios anteriores de ${nombreArea}</h2>${historial.map(i => { const [e, c] = ESTADO_INV[i.estado] || [i.estado, ""];
+    return `<div class="row"><span>${dia(i.creado)} ${hora(i.creado)}${i.aplicado ? ` · cargado ${dia(i.aplicado)}` : ""}</span><span class="pill ${c}">${e}</span></div>`; }).join("")}</div>` : "";
+
+  if (!inv) {
+    cv.innerHTML = `${sel}<div class="stack"><div class="box"><h2>Inventario de ${nombreArea}</h2>
+      <p class="small muted">Se cuenta todo lo de ${nombreArea} (${items.length} insumos y productos). Lo ideal es contar con el local cerrado. Nada cambia en Fudo hasta que el administrador revise y dé el visto bueno.</p>
+      <div class="actions"><button class="btn btn-gold" id="inv-nuevo">Empezar inventario de ${nombreArea}</button></div></div>${hist}</div>`;
+    $("inv-nuevo").onclick = async () => {
+      try { await q(sb.from("inventarios").insert({ area })); toast("Inventario abierto"); cocinaInventario(); }
+      catch (err) { toast("No se pudo abrir: " + err.message); } };
+    return;
+  }
+  const [est, cls] = ESTADO_INV[inv.estado] || [inv.estado, ""];
+  const contados = items.filter(it => porLinea[it.clave]).length;
+  const editable = inv.estado === "borrador" || (inv.estado === "enviado" && S.admin);
+  const f = sinTildes(C.filtroInv || "");
+  const hoja = `<div class="inv-hoja paper"><h2>Inventario de ${nombreArea} · ${dia(inv.creado)}</h2><p>Contado por: ____________________</p>
+    ${Object.entries(grupos).map(([g, its]) => `<h3>${esc(g)}</h3><table><thead><tr><th>Insumo</th><th style="width:70px">Unidad</th><th style="width:120px">Cantidad</th></tr></thead><tbody>
+      ${its.map(it => `<tr><td>${esc(it.nombre)}</td><td>${esc(it.unidad)}</td><td>${porLinea[it.clave] ? num2(porLinea[it.clave].cantidad) : ""}</td></tr>`).join("")}</tbody></table>`).join("")}</div>`;
+
+  // Revisión del administrador: contado vs stock de Fudo (el de la acción al enviar; si aún no lo toma, el último conocido).
+  let revision = "";
+  if (S.admin && inv.estado !== "borrador") {
+    const filas = items.filter(it => porLinea[it.clave]).map(it => { const l = porLinea[it.clave];
+      const fudo = l.stock_fudo != null ? Number(l.stock_fudo) : it.stock != null ? Number(it.stock) : null;
+      return { it, l, fudo, dif: fudo == null ? null : Number(l.cantidad) - fudo, aprox: l.stock_fudo == null }; })
+      .sort((a, b) => Math.abs(b.dif || 0) - Math.abs(a.dif || 0));
+    const faltan = items.filter(it => !porLinea[it.clave]);
+    revision = `<div class="box"><h2>Revisión: contado vs Fudo</h2>
+      <p class="small muted">${inv.foto ? `Stock de Fudo tomado el ${dia(inv.foto)} a las ${hora(inv.foto)}.` : "La sincronización aún no toma el stock de Fudo de este inventario: se muestra el último conocido (aprox.)."} Al dar el visto bueno, Fudo queda con lo contado (ajusta la diferencia sobre su stock actual, así no se pierde lo vendido entre medio). Lo que no se contó no se toca.</p>
+      <div class="tablewrap"><table><thead><tr><th>Insumo</th><th class="num">Fudo</th><th class="num">Contado</th><th class="num">Diferencia</th></tr></thead><tbody>
+      ${filas.map(x => `<tr><td>${esc(x.it.nombre)}<br><span class="meta">${esc(quien(x.l))}</span></td><td class="num">${x.fudo == null ? "—" : fmtCant(x.fudo, x.it.unidad)}${x.aprox ? " <span class='meta'>aprox.</span>" : ""}</td>
+        <td class="num">${fmtCant(Number(x.l.cantidad), x.it.unidad)}${x.l.error ? `<br><span class="pill bad">${esc(x.l.error)}: ajústalo a mano en Fudo</span>` : x.l.aplicado_delta != null ? `<br><span class="meta">en Fudo ✓</span>` : ""}</td><td class="num">${x.dif == null ? "—" : `<span class="pill ${Math.abs(x.dif) > 1e-6 ? "warn" : ""}">${x.dif > 0 ? "+" : ""}${fmtCant(Math.round(x.dif * 1000) / 1000, x.it.unidad)}</span>`}</td></tr>`).join("")}
+      </tbody></table></div>
+      ${faltan.length ? `<p class="small muted" style="margin-top:8px">Sin contar (${faltan.length}): ${faltan.slice(0, 40).map(it => esc(it.nombre)).join(", ")}${faltan.length > 40 ? "…" : ""}</p>` : ""}
+      ${inv.estado === "enviado" ? `<div class="actions" style="gap:8px;flex-wrap:wrap"><button class="btn btn-gold" id="inv-vb">Dar visto bueno y cargar a Fudo</button><button class="btn" id="inv-dev">Devolver al equipo</button><button class="linkbtn" id="inv-anular">Anular inventario</button></div>` : ""}
+      ${inv.error ? `<p class="small" style="color:var(--bad,#e66)">${esc(inv.error)}</p>` : ""}</div>`;
+  }
+  const lista = Object.entries(grupos).map(([g, its]) => { const vis = its.filter(it => !f || sinTildes(it.nombre).includes(f)); if (!vis.length) return "";
+    return `<details ${f ? "open" : ""} style="margin:6px 0"><summary><b>${esc(g)}</b> <span class="meta">${its.filter(it => porLinea[it.clave]).length} de ${its.length}</span></summary>
+      ${vis.map(it => { const l = porLinea[it.clave];
+        return `<div class="row"><span><span class="name">${esc(it.nombre)}</span>${l ? `<br><span class="meta">${esc(quien(l))} · ${hora(l.contado)}</span>` : ""}</span>
+          <span style="white-space:nowrap">${editable ? `<input data-inv="${it.clave}" inputmode="decimal" style="width:90px" value="${l ? num2(l.cantidad) : ""}" placeholder="—">` : `<b>${l ? num2(l.cantidad) : "—"}</b>`} ${esc(it.unidad)}</span></div>`; }).join("")}</details>`; }).join("");
+  cv.innerHTML = `${sel}<div class="stack">
+    <div class="box"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Inventario de ${nombreArea}</h2><span class="pill ${cls}">${est}</span></div>
+      <p class="small muted">Abierto el ${dia(inv.creado)} a las ${hora(inv.creado)} · <b>${contados} de ${items.length}</b> contados. ${editable ? "Anota lo que hay de cada cosa en su unidad (kg, L o unid; 1.250 g = 1,25 kg). Se guarda solo al salir de cada casilla. Lo que no haya, anótalo como 0." : inv.estado === "enviado" ? "Enviado: esperando el visto bueno del administrador." : ""}</p>
+      <div class="field"><input id="inv-filtro" placeholder="Buscar…" value="${esc(C.filtroInv || "")}"></div>
+      ${lista}
+      <div class="actions" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" onclick="window.print()">Imprimir hoja</button>
+        ${inv.estado === "borrador" ? `<button type="button" class="btn btn-gold" id="inv-enviar">Terminé: enviar a revisión</button>` : ""}</div>
+      <div class="status" id="inv-status"></div></div>
+    ${revision}${hist}</div>${hoja}`;
+  const fi = $("inv-filtro");
+  fi.oninput = () => { C.filtroInv = fi.value; const pos = fi.selectionStart; cocinaInventario().then(() => { const n = $("inv-filtro"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }); };
+  cv.querySelectorAll("[data-inv]").forEach(inp => inp.onchange = async () => {
+    const k = inp.dataset.inv, it = C.items.find(i => i.clave === k), txt = inp.value.trim();
+    try {
+      if (txt === "") { await q(sb.from("inventario_lineas").delete().eq("inventario_id", inv.id).eq("item", k)); delete porLinea[k]; return; }
+      const v = parseFloat(txt.replace(",", "."));
+      if (!(v >= 0)) { inp.style.borderColor = "#e66"; return toast("Cantidad inválida: " + txt); }
+      if (enGramos(v, it.unidad) && !confirm(`${it.nombre}: ${fmtCant(v, it.unidad)}. ¿Seguro? Si lo pesaste en gramos, escríbelo en kg (1.250 g = 1,25 kg).`)) { inp.focus(); return; }
+      await q(sb.from("inventario_lineas").upsert({ inventario_id: inv.id, item: k, cantidad: v, contado_por: S.yo?.id || null }));
+      porLinea[k] = { cantidad: v, contado: new Date().toISOString(), contado_por: S.yo?.id }; inp.style.borderColor = "#6c6"; inp.value = num2(v);
+    } catch (err) { inp.style.borderColor = "#e66"; toast("No se guardó " + (it?.nombre || k) + ": " + err.message); }
+  });
+  const cambiar = async (datos, msg) => { try { await q(sb.from("inventarios").update(datos).eq("id", inv.id)); toast(msg); cocinaInventario(); } catch (err) { toast("No se pudo: " + err.message); } };
+  if ($("inv-enviar")) $("inv-enviar").onclick = () => { const n = items.length - Object.keys(porLinea).length;
+    if (n && !confirm(`Faltan ${n} por contar. Lo que no se cuente no cambia en Fudo. ¿Enviar igual?`)) return;
+    cambiar({ estado: "enviado", enviado: new Date().toISOString() }, "Enviado al administrador"); };
+  if ($("inv-vb")) $("inv-vb").onclick = () => { if (confirm("¿Dar visto bueno? Fudo quedará con las cantidades contadas en la próxima sincronización.")) cambiar({ estado: "aprobado", aprobado: new Date().toISOString(), aprobado_por: null }, "Aprobado: se carga en Fudo en la próxima sincronización"); };
+  if ($("inv-dev")) $("inv-dev").onclick = () => cambiar({ estado: "borrador" }, "Devuelto al equipo");
+  if ($("inv-anular")) $("inv-anular").onclick = () => { if (confirm("¿Anular este inventario? No se cargará nada en Fudo.")) cambiar({ estado: "anulado" }, "Inventario anulado"); };
+}
+
 function cocinaCatalogo(){
   const cv = $("c-vista");
   const sel = selectorArea(cocinaCatalogo);
