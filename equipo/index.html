@@ -1029,7 +1029,7 @@ function difsDe(insumos){
 // Solo administrador: alertas de tandas distintas a la receta, rendimiento real y cambios de receta con aprobación.
 // Todas las preparaciones que se pueden registrar en Producción (insumos de Fudo con receta) y las que podrían faltar.
 // Inventario completo de cocina o de barra: el equipo cuenta todo; el administrador revisa las diferencias
-// con Fudo y da el visto bueno; la acción ajusta Fudo (contado − stock de Fudo al enviar).
+// con Fudo y da el visto bueno; la acción ajusta Fudo según la hora de cada conteo y lo vendido/producido después.
 async function cocinaInventario(){
   const cv = $("c-vista");
   const sel = selectorArea(cocinaInventario);
@@ -1081,9 +1081,9 @@ async function cocinaInventario(){
       .sort((a, b) => Math.abs(b.dif || 0) - Math.abs(a.dif || 0));
     const faltan = items.filter(it => !porLinea[it.clave]);
     revision = `<div class="box"><h2>Revisión: contado vs Fudo</h2>
-      <p class="small muted">${inv.foto ? `Stock de Fudo tomado el ${dia(inv.foto)} a las ${hora(inv.foto)}.` : "La sincronización aún no toma el stock de Fudo de este inventario: se muestra el último conocido (aprox.)."} Al dar el visto bueno, Fudo queda con lo contado (ajusta la diferencia sobre su stock actual, así no se pierde lo vendido entre medio). Lo que no se contó no se toca.</p>
+      <p class="small muted">Cada cosa queda con la hora en que se contó. "Fudo" es lo que Fudo tenía a esa hora: su stock actual más lo vendido después y menos lo producido después${inv.foto ? ` (calculado el ${dia(inv.foto)} a las ${hora(inv.foto)})` : "; mientras la sincronización no lo calcula se muestra el último conocido (aprox.)"}. Al dar el visto bueno, Fudo queda con lo contado, descontando lo que se vendió y sumando lo que se produjo después de cada conteo. Lo que no se contó no se toca.</p>
       <div class="tablewrap"><table><thead><tr><th>Insumo</th><th class="num">Fudo</th><th class="num">Contado</th><th class="num">Diferencia</th></tr></thead><tbody>
-      ${filas.map(x => `<tr><td>${esc(x.it.nombre)}<br><span class="meta">${esc(quien(x.l))}</span></td><td class="num">${x.fudo == null ? "—" : fmtCant(x.fudo, x.it.unidad)}${x.aprox ? " <span class='meta'>aprox.</span>" : ""}</td>
+      ${filas.map(x => `<tr><td>${esc(x.it.nombre)}<br><span class="meta">${esc(quien(x.l))} · ${hora(x.l.contado)}</span></td><td class="num">${x.fudo == null ? "—" : fmtCant(x.fudo, x.it.unidad)}${x.aprox ? " <span class='meta'>aprox.</span>" : ""}</td>
         <td class="num">${fmtCant(Number(x.l.cantidad), x.it.unidad)}${x.l.error ? `<br><span class="pill bad">${esc(x.l.error)}: ajústalo a mano en Fudo</span>` : x.l.aplicado_delta != null ? `<br><span class="meta">en Fudo ✓</span>` : ""}</td><td class="num">${x.dif == null ? "—" : `<span class="pill ${Math.abs(x.dif) > 1e-6 ? "warn" : ""}">${x.dif > 0 ? "+" : ""}${fmtCant(Math.round(x.dif * 1000) / 1000, x.it.unidad)}</span>`}</td></tr>`).join("")}
       </tbody></table></div>
       ${faltan.length ? `<p class="small muted" style="margin-top:8px">Sin contar (${faltan.length}): ${faltan.slice(0, 40).map(it => esc(it.nombre)).join(", ")}${faltan.length > 40 ? "…" : ""}</p>` : ""}
