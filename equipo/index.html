@@ -1034,12 +1034,13 @@ async function cocinaInventario(){
   const cv = $("c-vista");
   const sel = selectorArea(cocinaInventario);
   const area = C.area;
-  let inv, lineas = [], historial = [];
+  let inv, lineas = [], historial = [], extras = [];
   try {
     const invs = await q(sb.from("inventarios").select("*").eq("area", area).order("id", { ascending: false }).limit(10));
     inv = invs.find(i => ["borrador", "enviado", "aprobado"].includes(i.estado)) || null;
     historial = invs.filter(i => i !== inv);
     if (inv) lineas = await q(sb.from("inventario_lineas").select("*").eq("inventario_id", inv.id).limit(2000));
+    if (inv) try { extras = await q(sb.from("inventario_extras").select("*").eq("inventario_id", inv.id).order("id")); } catch (_) { extras = null; }
   } catch (err) {
     cv.innerHTML = `${sel}<div class="box">El inventario aún no está activado (${esc(err.message)}). Hay que correr supabase/migraciones/2026-12-22-inventario.sql en Supabase.</div>`; return;
   }
@@ -1047,7 +1048,12 @@ async function cocinaInventario(){
   const porLinea = Object.fromEntries(lineas.map(l => [l.item, l]));
   const items = C.items.filter(it => (it.tipo === "insumo" || it.stock != null) && enArea(it))
     .sort((a, b) => (a.categoria || "zz").localeCompare(b.categoria || "zz", "es") || a.nombre.localeCompare(b.nombre, "es"));
+  const deOtra = C.items.filter(it => porLinea[it.clave] && !items.includes(it));
   const grupos = {}; items.forEach(it => (grupos[it.tipo === "producto" ? "Botellas y latas (producto)" : (it.categoria || "Sin categoría")] ||= []).push(it));
+  if (deOtra.length) { grupos["Agregados de otra área"] = deOtra; items.push(...deOtra); }
+  // Para "Agregar algo que no está en la lista": todo lo de Fudo con stock que no está en esta hoja.
+  const otros = C.items.filter(it => (it.tipo === "insumo" || it.stock != null) && !items.includes(it))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   const nombreArea = area === "barra" ? "barra" : "cocina";
   const num2 = v => v == null ? "" : String(Math.round(Number(v) * 1000) / 1000).replace(".", ",");
   const quien = l => trabPor(l.contado_por)?.nombre || "Administración";
@@ -1070,7 +1076,9 @@ async function cocinaInventario(){
   const f = sinTildes(C.filtroInv || "");
   const hoja = `<div class="inv-hoja paper"><h2>Inventario de ${nombreArea} · ${dia(inv.creado)}</h2><p>Contado por: ____________________</p>
     ${Object.entries(grupos).map(([g, its]) => `<h3>${esc(g)}</h3><table><thead><tr><th>Insumo</th><th style="width:70px">Unidad</th><th style="width:120px">Cantidad</th></tr></thead><tbody>
-      ${its.map(it => `<tr><td>${esc(it.nombre)}</td><td>${esc(it.unidad)}</td><td>${porLinea[it.clave] ? num2(porLinea[it.clave].cantidad) : ""}</td></tr>`).join("")}</tbody></table>`).join("")}</div>`;
+      ${its.map(it => `<tr><td>${esc(it.nombre)}</td><td>${esc(it.unidad)}</td><td>${porLinea[it.clave] ? num2(porLinea[it.clave].cantidad) : ""}</td></tr>`).join("")}</tbody></table>`).join("")}
+    <h3>Otros (no están en la lista)</h3><table><thead><tr><th>Nombre</th><th style="width:70px">Unidad</th><th style="width:120px">Cantidad</th></tr></thead><tbody>
+      ${[1, 2, 3, 4, 5, 6].map(() => `<tr><td>&nbsp;</td><td></td><td></td></tr>`).join("")}</tbody></table></div>`;
 
   // Revisión del administrador: contado vs stock de Fudo (el de la acción al enviar; si aún no lo toma, el último conocido).
   let revision = "";
@@ -1086,6 +1094,7 @@ async function cocinaInventario(){
       ${filas.map(x => `<tr><td>${esc(x.it.nombre)}<br><span class="meta">${esc(quien(x.l))} · ${hora(x.l.contado)}</span></td><td class="num">${x.fudo == null ? "—" : fmtCant(x.fudo, x.it.unidad)}${x.aprox ? " <span class='meta'>aprox.</span>" : ""}</td>
         <td class="num">${fmtCant(Number(x.l.cantidad), x.it.unidad)}${x.l.error ? `<br><span class="pill bad">${esc(x.l.error)}: ajústalo a mano en Fudo</span>` : x.l.aplicado_delta != null ? `<br><span class="meta">en Fudo ✓</span>` : ""}</td><td class="num">${x.dif == null ? "—" : `<span class="pill ${Math.abs(x.dif) > 1e-6 ? "warn" : ""}">${x.dif > 0 ? "+" : ""}${fmtCant(Math.round(x.dif * 1000) / 1000, x.it.unidad)}</span>`}</td></tr>`).join("")}
       </tbody></table></div>
+      ${extras && extras.length ? `<p class="small" style="margin-top:8px"><b>No están en Fudo (${extras.length}):</b> ${extras.map(e => `${esc(e.nombre)} ${num2(e.cantidad)} ${esc(e.unidad)}`).join(", ")}. No se cargan solos: si corresponde, créalos en Fudo (o pídemelo) y en el próximo inventario aparecen en la lista.</p>` : ""}
       ${faltan.length ? `<p class="small muted" style="margin-top:8px">Sin contar (${faltan.length}): ${faltan.slice(0, 40).map(it => esc(it.nombre)).join(", ")}${faltan.length > 40 ? "…" : ""}</p>` : ""}
       ${inv.estado === "enviado" ? `<div class="actions" style="gap:8px;flex-wrap:wrap"><button class="btn btn-gold" id="inv-vb">Dar visto bueno y cargar a Fudo</button><button class="btn" id="inv-dev">Devolver al equipo</button><button class="linkbtn" id="inv-anular">Anular inventario</button></div>` : ""}
       ${inv.error ? `<p class="small" style="color:var(--bad,#e66)">${esc(inv.error)}</p>` : ""}</div>`;
@@ -1100,6 +1109,19 @@ async function cocinaInventario(){
       <p class="small muted">Abierto el ${dia(inv.creado)} a las ${hora(inv.creado)} · <b>${contados} de ${items.length}</b> contados. ${editable ? "Anota lo que hay de cada cosa en su unidad (kg, L o unid; 1.250 g = 1,25 kg). Se guarda solo al salir de cada casilla. Lo que no haya, anótalo como 0." : inv.estado === "enviado" ? "Enviado: esperando el visto bueno del administrador." : ""}</p>
       <div class="field"><input id="inv-filtro" placeholder="Buscar…" value="${esc(C.filtroInv || "")}"></div>
       ${lista}
+      ${extras && extras.length ? `<details open style="margin:6px 0"><summary><b>No están en Fudo</b> <span class="meta">${extras.length}</span></summary>
+        ${extras.map(e => `<div class="row"><span><span class="name">${esc(e.nombre)}</span><br><span class="meta">${esc(quien(e))} · ${hora(e.contado)}${e.nota ? " · " + esc(e.nota) : ""}</span></span>
+          <span style="white-space:nowrap"><b>${num2(e.cantidad)}</b> ${esc(e.unidad)}${editable ? ` <button class="linkbtn" data-extra-borrar="${e.id}">Quitar</button>` : ""}</span></div>`).join("")}</details>` : ""}
+      ${editable ? `<details style="margin:10px 0" ${C.invAgregarAbierto ? "open" : ""} id="inv-agregar-box"><summary><b>+ Agregar algo que no está en la lista</b></summary>
+        <p class="small muted">Si existe en Fudo (por ejemplo algo de ${area === "barra" ? "cocina" : "barra"} guardado aquí), búscalo y elígelo: se ajusta en Fudo como el resto. Si no existe en Fudo, escribe el nombre y elige la unidad: queda anotado para que el administrador decida si lo crea.</p>
+        <div class="field"><input id="inv-ag-nombre" list="inv-ag-lista" placeholder="Nombre (busca o escribe)" autocomplete="off"></div>
+        <datalist id="inv-ag-lista">${otros.map(it => `<option value="${esc(it.nombre)}">`).join("")}</datalist>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="inv-ag-cant" inputmode="decimal" placeholder="Cantidad" style="width:110px">
+          <select id="inv-ag-unidad"><option value="kg">kg</option><option value="L">L</option><option value="unid">unid</option></select>
+          <input id="inv-ag-nota" placeholder="Nota (opcional)" style="flex:1;min-width:140px">
+          <button type="button" class="btn btn-gold" id="inv-ag-btn">Agregar</button></div>
+        <div class="small muted" id="inv-ag-info"></div></details>` : ""}
       <div class="actions" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" onclick="window.print()">Imprimir hoja</button>
         ${inv.estado === "borrador" ? `<button type="button" class="btn btn-gold" id="inv-enviar">Terminé: enviar a revisión</button>` : ""}</div>
       <div class="status" id="inv-status"></div></div>
@@ -1117,6 +1139,30 @@ async function cocinaInventario(){
       porLinea[k] = { cantidad: v, contado: new Date().toISOString(), contado_por: S.yo?.id }; inp.style.borderColor = "#6c6"; inp.value = num2(v);
     } catch (err) { inp.style.borderColor = "#e66"; toast("No se guardó " + (it?.nombre || k) + ": " + err.message); }
   });
+  const agNombre = $("inv-ag-nombre");
+  if (agNombre) {
+    const box = $("inv-agregar-box"); box.ontoggle = () => { C.invAgregarAbierto = box.open; };
+    const elegido = () => { const t = sinTildes(agNombre.value.trim()); return otros.find(it => sinTildes(it.nombre) === t) || items.find(it => sinTildes(it.nombre) === t); };
+    agNombre.oninput = () => { const it = elegido(); const u = $("inv-ag-unidad");
+      if (it) { u.value = it.unidad === "kg" || it.unidad === "L" ? it.unidad : "unid"; u.disabled = true;
+        $("inv-ag-info").textContent = items.includes(it) ? "Ya está en la lista: anótalo ahí." : `Está en Fudo (${it.categoria || it.tipo}). Se agrega a esta hoja.`; }
+      else { u.disabled = false; $("inv-ag-info").textContent = agNombre.value.trim() ? "No está en Fudo: quedará anotado como nuevo." : ""; } };
+    $("inv-ag-btn").onclick = async () => {
+      const nombre = agNombre.value.trim(), it = elegido(), txt = $("inv-ag-cant").value.trim(), unidad = it ? it.unidad : $("inv-ag-unidad").value;
+      const v = parseFloat(txt.replace(",", "."));
+      if (!nombre) return toast("Escribe el nombre");
+      if (!(v >= 0)) return toast("Anota la cantidad");
+      if (it && items.includes(it)) return toast("Ya está en la lista: anótalo ahí");
+      if (enGramos(v, unidad) && !confirm(`${nombre}: ${fmtCant(v, unidad)}. ¿Seguro? Si lo pesaste en gramos, escríbelo en kg (1.250 g = 1,25 kg).`)) return;
+      try {
+        if (it) await q(sb.from("inventario_lineas").upsert({ inventario_id: inv.id, item: it.clave, cantidad: v, contado_por: S.yo?.id || null }));
+        else if (extras == null) return toast("Falta activar esta opción: hay que correr 2026-12-22-inventario-extras.sql");
+        else await q(sb.from("inventario_extras").insert({ inventario_id: inv.id, nombre, unidad, cantidad: v, nota: $("inv-ag-nota").value.trim() || null }));
+        toast(it ? "Agregado a la hoja" : "Anotado como nuevo"); C.invAgregarAbierto = true; cocinaInventario();
+      } catch (err) { toast("No se pudo agregar: " + err.message); } };
+  }
+  cv.querySelectorAll("[data-extra-borrar]").forEach(b => b.onclick = async () => {
+    try { await q(sb.from("inventario_extras").delete().eq("id", b.dataset.extraBorrar)); cocinaInventario(); } catch (err) { toast("No se pudo quitar: " + err.message); } });
   const cambiar = async (datos, msg) => { try { await q(sb.from("inventarios").update(datos).eq("id", inv.id)); toast(msg); cocinaInventario(); } catch (err) { toast("No se pudo: " + err.message); } };
   if ($("inv-enviar")) $("inv-enviar").onclick = () => { const n = items.length - Object.keys(porLinea).length;
     if (n && !confirm(`Faltan ${n} por contar. Lo que no se cuente no cambia en Fudo. ¿Enviar igual?`)) return;
