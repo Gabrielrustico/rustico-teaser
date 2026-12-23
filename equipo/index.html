@@ -182,6 +182,7 @@ details summary{cursor:pointer}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="rrhh.js"></script>
 <script src="indicadores.js?v=2026-11-19"></script>
+<script src="contratos.js?v=2026-12-21"></script>
 <script>
 /* ===== Ajustes ===== */
 // Datos del proyecto Supabase (Project Settings → API). La clave "anon" es pública por diseño:
@@ -250,7 +251,9 @@ async function iniciar(){
     }
     S.tab = S.admin ? "equipo" : ASISTENCIA_ACTIVA ? "marcar" : "cocina";
     if (!S.admin && !ASISTENCIA_ACTIVA) C.sub = "produccion";
-    await cargar(); pintar();
+    await cargar();
+    if (!S.admin && CONTRATOS.pendientes().length) S.tab = "miscontratos";
+    pintar();
   } catch (err) { app.innerHTML = `${head(salirBtn())}<div class="box">No pudimos cargar tus datos: ${esc(err.message)}</div>`; bindSalir(); }
 }
 const salirBtn = () => `<button class="linkbtn" id="salir">Salir</button>`;
@@ -266,6 +269,7 @@ async function cargar(){
     q(sb.from("liquidaciones").select("*").order("mes", { ascending: false })),
     q(sb.from("documentos").select("*").order("subido", { ascending: false })),
     q(sb.from("marcas").select("*").gte("momento", desde.toISOString()).order("momento", { ascending: false }).limit(2000)),
+    CONTRATOS.cargarLista(),
   ]);
   Object.assign(S, { trab, vac, liq, docs, marcas });
   if (S.yo) S.yo = trab.find(t => t.id === S.yo.id) || S.yo;
@@ -281,9 +285,9 @@ const MISE_ACTIVA = false;
 const ASISTENCIA_ACTIVA = false;
 const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:inventario","Inventario"],["c:compras","Compras"]];
 const MENU_TRAB = [["Mi día", ASISTENCIA_ACTIVA ? [["marcar","Marcar asistencia"]] : []], ["Cocina y barra", MENU_COCINA],
-  ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
+  ["Mis papeles", [["miscontratos","Contratos"],["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
 const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:catalogo","Recetas de producción"], ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
-  ["Equipo", [["equipo","Trabajadores"], ...(ASISTENCIA_ACTIVA ? [["asistencia","Asistencia"]] : []),["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
+  ["Equipo", [["equipo","Trabajadores"], ["contratos","Contratos"], ...(ASISTENCIA_ACTIVA ? [["asistencia","Asistencia"]] : []),["liquidaciones","Liquidaciones"],["vacaciones","Vacaciones"],["documentos","Documentos"],["parametros","Parámetros"]]]];
 function pintar(){
   const menu = (S.admin ? MENU_ADMIN : MENU_TRAB).filter(([, it]) => it.length);
   app.className = "app";
@@ -294,10 +298,11 @@ function pintar(){
     <div class="shell">
       <div><button class="menubtn" id="menubtn" aria-expanded="false">${esc(titulo)} <span>Menú ▾</span></button>
       <nav class="side" id="side">${menu.map(([g, it]) => `<h4>${g}</h4>${it.map(([k, n]) => `<button data-tab="${k}" ${k === actual ? 'aria-current="page"' : ""}>${n}</button>`).join("")}`).join("")}</nav></div>
-      <section><h1 class="sectitle">${esc(titulo)}</h1><div id="vista"></div></section>
+      <section>${!S.admin && S.tab !== "miscontratos" && CONTRATOS.pendientes().length ? `<div class="box" style="border-color:var(--gold);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>Tienes un contrato por firmar.</span><button class="btn btn-gold btn-sm" data-tab="miscontratos" id="avisoContrato">Leer y firmar</button></div>` : ""}<h1 class="sectitle">${esc(titulo)}</h1><div id="vista"></div></section>
     </div>`;
   bindSalir();
   $("menubtn").onclick = () => { const o = $("side").classList.toggle("open"); $("menubtn").setAttribute("aria-expanded", o); };
+  if ($("avisoContrato")) $("avisoContrato").onclick = () => { S.tab = "miscontratos"; pintar(); };
   $("side").onclick = e => { const k = e.target.dataset.tab; if (!k) return;
     if (k.startsWith("c:")) { S.tab = "cocina"; C.sub = k.slice(2); } else S.tab = k; pintar(); window.scrollTo(0, 0); };
   VISTAS[S.tab]();
@@ -391,6 +396,8 @@ VISTAS.misvac = () => {
   };
 };
 
+VISTAS.miscontratos = () => CONTRATOS.vistaTrabajador();
+VISTAS.contratos = () => CONTRATOS.vistaAdmin();
 VISTAS.misdocs = () => { $("vista").innerHTML = `<div class="box">${listaDocs(S.docs, false)}</div>`; bindDocs(); };
 
 VISTAS.misdatos = () => {
