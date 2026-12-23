@@ -22,6 +22,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -185,7 +186,7 @@ def inventarios(clave, token, items, probar, prods):
                     sp = ((sub or {}).get("relationships", {}).get("product") or {}).get("data")
                     if sp:
                         vender(int(sp["id"]), q * float(sub["attributes"].get("quantity") or 1))
-        for m in supa(clave, f"movimientos_stock?estado=eq.aplicado&momento=gte.{desde.isoformat()}&select=momento,detalle"):
+        for m in supa(clave, f"movimientos_stock?estado=eq.aplicado&momento=gte.{urllib.parse.quote(desde.isoformat())}&select=momento,detalle"):
             for h in m.get("detalle") if isinstance(m.get("detalle"), list) else []:
                 eventos[f"i{h['id']}"].append((cuando(m["momento"]), float(h["delta"])))
 
@@ -444,7 +445,7 @@ def main():
     try:
         inventarios(clave, token, items, probar, prods)
     except urllib.error.HTTPError as e:
-        print(f"Inventarios: no disponible ({e.code}); ¿falta correr la migración 2026-12-22-inventario.sql?")
+        print(f"Inventarios: Fudo o Supabase respondió {e.code}: {e.read().decode(errors='replace')[:300]}")
     return 0
 
 
