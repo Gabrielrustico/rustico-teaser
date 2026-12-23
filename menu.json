@@ -4868,7 +4868,7 @@
    "qr": false
   },
   "vegetarianaindividual": {
-   "active": true,
+   "active": false,
    "catPos": 100000,
    "category": "Promoción",
    "name": "Pizza vegetariana individual",
@@ -4999,5 +4999,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-23T06:12:44+00:00"
+ "updated": "2026-12-23T23:11:26+00:00"
 }
