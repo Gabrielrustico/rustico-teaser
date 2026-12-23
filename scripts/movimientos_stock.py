@@ -111,8 +111,19 @@ def catalogo_respaldo(clave, token):
             c, n = float(r.get("cantidad") or 0), float(r.get("neto") or 0)
             if c > 0 and n > 0 and n < c:
                 merma[int(r["id"])] = (1 - n / c) * 100
-    lineas = lambda clave_, k: [{k: int(r["id"]), "amount": float(r.get("neto") if r.get("neto") is not None else r.get("cantidad") or 0)}
-                                for r in guardadas.get(clave_) or []]
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "recetas_respaldo.json")) as f:
+            extra = json.load(f)
+    except (OSError, ValueError):
+        extra = {}
+    merma.update({int(k): float(v) for k, v in (extra.get("s") or {}).items()})
+
+    def lineas(clave_, k):
+        tipo, fid = clave_[0], clave_[1:]
+        if fid in (extra.get(tipo) or {}):
+            return [{k: int(a), "amount": float(b)} for a, b in extra[tipo][fid]]
+        return [{k: int(r["id"]), "amount": float(r.get("neto") if r.get("neto") is not None else r.get("cantidad") or 0)}
+                for r in guardadas.get(clave_) or []]
     ings, prods = {}, {}
     for x in fetch_all("/ingredients", token):
         i, a = int(x["id"]), x["attributes"]

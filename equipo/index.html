@@ -724,7 +724,9 @@ const diasHasta = v => Math.round((new Date(v + "T00:00:00") - new Date(hoyISO()
 const fechaCorta = v => new Date(v + "T12:00:00").toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" });
 // Más de 50 kg o L en un registro casi siempre es un peso anotado en gramos.
 const enGramos = (n, u) => (u === "kg" || u === "L") && Number(n) >= 50;
-const leerNum = id => parseFloat(($(id)?.value || "").replace(",", "."));
+// Acepta varios pesos sumados ("0,85 + 1,02"), por ejemplo una producción sellada en varias bolsas.
+const leerNum = id => { const partes = ($(id)?.value || "").split("+").map(t => t.trim()).filter(Boolean);
+  if (!partes.length) return NaN; const vs = partes.map(t => parseFloat(t.replace(",", "."))); return vs.every(isFinite) ? vs.reduce((a, b) => a + b, 0) : NaN; };
 // Buscador con sugerencias propias (el <datalist> del navegador falla en algunos teléfonos).
 const sinTildes = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function buscador(id, lista, alElegir){
@@ -797,7 +799,7 @@ async function cocinaForm(tipo){
           <div id="mv-ings"></div>
           <div style="margin-top:8px"><input id="mv-extra" autocomplete="off" placeholder="+ Agregar ingrediente extra…"></div>
           <button type="button" class="linkbtn" id="mv-receta" style="margin-top:8px">Completar los vacíos con la receta</button></div>` : ""}
-        <div class="field"><label for="mv-cant">${tipo === "produccion" ? "¿Cuánto salió? (rendimiento final)" : TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="En kg, L o unid. Ej: 2,5"></div>
+        <div class="field"><label for="mv-cant">${tipo === "produccion" ? "¿Cuánto salió? (rendimiento final)" : TXT[3]} <span id="mv-uni"></span></label><input id="mv-cant" type="text" inputmode="decimal" required placeholder="En kg, L o unid. Ej: 2,5">${tipo === "produccion" ? `<button type="button" class="linkbtn small" id="mv-mas">+ Sumar otro peso (otra bolsa)</button> <span class="small muted" id="mv-suma"></span>` : ""}</div>
         ${tipo === "produccion" ? `<div class="field"><label for="mv-vence">Vence</label><input id="mv-vence" type="date" required min="${hoyISO()}"></div>` : ""}
         ${tipo === "merma" ? `<div class="field"><label for="mv-motivo">Motivo</label><select id="mv-motivo" required><option value="">Elige…</option>${MOTIVOS.map(m => `<option>${m}</option>`).join("")}</select></div>` : ""}
         <div class="field full"><label for="mv-nota">Nota (opcional)</label><input id="mv-nota" placeholder="${tipo === "produccion" ? "Ej: rindió menos, faltó crema…" : tipo === "merma" ? "Ej: mesa 7, se quemó en el horno" : "Ej: botella abierta a la mitad"}"></div>
@@ -820,7 +822,10 @@ async function cocinaForm(tipo){
     const pre = tipo === "produccion" ? "Se descontará: " : "Se descontarán sus ingredientes: ";
     $("mv-info").innerHTML = pre + it.receta.map(r => esc(r.nombre) + " " + fmtCant(k * r.cantidad, r.unidad)).join(" · ") + (k === c ? "" : " (por 1 " + it.unidad + ")");
   };
-  buscador("mv-item", lista, info); $("mv-item").addEventListener("input", info); $("mv-cant").oninput = info;
+  const suma = () => { const el = $("mv-suma"); if (!el) return; const t = $("mv-cant").value, c = leerNum("mv-cant");
+    el.textContent = t.includes("+") ? (isFinite(c) ? "Total: " + String(Math.round(c * 1000) / 1000).replace(".", ",") : "Revisa los pesos") : ""; };
+  buscador("mv-item", lista, info); $("mv-item").addEventListener("input", info); $("mv-cant").oninput = () => { info(); suma(); };
+  if ($("mv-mas")) $("mv-mas").onclick = () => { const i = $("mv-cant"); if (i.value.trim() && !/\+\s*$/.test(i.value)) i.value = i.value.trim() + " + "; i.focus(); suma(); };
   if (tipo === "produccion") {
     C.ings = []; C.ingsDe = null;
     const insumos = C.items.filter(i => i.tipo === "insumo");
@@ -856,7 +861,7 @@ async function cocinaForm(tipo){
     $("mv-btn").disabled = true;
     try {
       await q(sb.from("movimientos_stock").insert({ tipo, item: it.clave, cantidad: c, motivo: tipo === "merma" ? $("mv-motivo").value : null,
-        nota: $("mv-nota").value.trim() || null, trabajador_id: S.yo?.id || null, vence: tipo === "produccion" ? $("mv-vence").value : null,
+        nota: [$("mv-cant").value.includes("+") ? "Pesos: " + $("mv-cant").value.trim() : "", $("mv-nota").value.trim()].filter(Boolean).join(" · ") || null, trabajador_id: S.yo?.id || null, vence: tipo === "produccion" ? $("mv-vence").value : null,
         ...(insumos ? { insumos } : {}) }));
       toast("Registrado. Se carga en Fudo en unos minutos."); cocinaForm(tipo);
     } catch (err) { say("mv-status", "No se pudo registrar: " + err.message, true); $("mv-btn").disabled = false; }
