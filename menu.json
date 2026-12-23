@@ -436,6 +436,15 @@
    "price": 0,
    "qr": true
   },
+  "arandanolimonada": {
+   "active": true,
+   "catPos": 4000000,
+   "category": "Pulpa sabores",
+   "name": "Arándano (limonada)",
+   "pos": 53300000,
+   "price": 0,
+   "qr": true
+  },
   "arroz": {
    "active": true,
    "catPos": 4400000,
@@ -1331,7 +1340,7 @@
    "qr": false
   },
   "colademono2dotrago": {
-   "active": true,
+   "active": false,
    "category": "Opciones 2do trago",
    "name": "Cola de mono (2do trago)",
    "pos": 46200000,
@@ -1339,7 +1348,7 @@
    "qr": false
   },
   "colademonosolodiciembre": {
-   "active": true,
+   "active": false,
    "catPos": 800000,
    "category": "Cócteles de verano",
    "desc": "El clásico navideño: leche, café, pisco, vainilla y especias",
@@ -1908,6 +1917,15 @@
    "price": 0,
    "qr": true
   },
+  "frambuesalimonada": {
+   "active": true,
+   "catPos": 4000000,
+   "category": "Pulpa sabores",
+   "name": "Frambuesa (limonada)",
+   "pos": 53400000,
+   "price": 0,
+   "qr": true
+  },
   "frozensourcatedralsabores": {
    "active": false,
    "catPos": 1000000,
@@ -1942,6 +1960,15 @@
    "category": "Pulpa sabores",
    "name": "Frutilla (jugo)",
    "pos": 9100000,
+   "price": 0,
+   "qr": true
+  },
+  "frutillalimonada": {
+   "active": true,
+   "catPos": 4000000,
+   "category": "Pulpa sabores",
+   "name": "Frutilla (limonada)",
+   "pos": 53500000,
    "price": 0,
    "qr": true
   },
@@ -2570,14 +2597,14 @@
    "qr": false
   },
   "limonadasabores": {
-   "active": false,
+   "active": true,
    "catPos": 2700000,
    "category": "Jugo",
    "desc": "Limón, goma, sabor pulpa a elección: arandano, frambuesa, frutilla, mango y maracuyá",
    "image": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/320830/common/products/179?updatedAt=1796951937",
    "name": "Limonada sabores",
    "pos": 10700000,
-   "price": 5500,
+   "price": 6000,
    "qr": false
   },
   "limpiapiso": {
@@ -2670,6 +2697,15 @@
    "price": 0,
    "qr": true
   },
+  "mangolimonada": {
+   "active": true,
+   "catPos": 4000000,
+   "category": "Pulpa sabores",
+   "name": "Mango (limonada)",
+   "pos": 53600000,
+   "price": 0,
+   "qr": true
+  },
   "manhattan": {
    "active": true,
    "catPos": 1200000,
@@ -2723,6 +2759,15 @@
    "category": "Pulpa sabores",
    "name": "Maracuyá (jugo)",
    "pos": 9400000,
+   "price": 0,
+   "qr": true
+  },
+  "maracuyalimonada": {
+   "active": true,
+   "catPos": 4000000,
+   "category": "Pulpa sabores",
+   "name": "Maracuyá (limonada)",
+   "pos": 53700000,
    "price": 0,
    "qr": true
   },
@@ -4954,5 +4999,5 @@
    "qr": false
   }
  },
- "updated": "2026-12-22T02:43:30+00:00"
+ "updated": "2026-12-23T06:12:44+00:00"
 }
