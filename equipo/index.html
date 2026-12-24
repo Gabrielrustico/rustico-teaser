@@ -990,17 +990,33 @@ async function cocinaVencimientos(){
   if (C.sub !== "vencimientos" || !$("c-vista")) return;
   const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
   const grupos = [["Vencidos: botar o revisar", l => diasHasta(l.vence) < 0, "bad"], ["Vencen hoy o mañana: usar primero", l => diasHasta(l.vence) <= 1, "warn"], ["Vigentes", () => true, ""]];
+  // Cuánto va quedando de cada tanda según el stock de Fudo: lo más antiguo se usa primero, así que el stock
+  // que queda se asigna a las tandas que vencen más tarde. Es una estimación: no cierra tandas solo.
+  const queda = {}, sinCuadre = {};
+  const porItem = {}; lotes.forEach(l => (porItem[l.item] ||= []).push(l));
+  Object.entries(porItem).forEach(([k, ls]) => { const it = porClave[k]; if (!it || it.stock == null) return;
+    let resto = Math.max(0, Number(it.stock));
+    const total = ls.reduce((a, l) => a + Number(l.cantidad), 0);
+    if (resto > total * 1.05) sinCuadre[k] = true;   // Fudo dice que hay más de lo producido: stock por cuadrar
+    [...ls].sort((a, b) => String(b.vence).localeCompare(String(a.vence)) || b.id - a.id).forEach(l => {
+      const q = Math.min(Number(l.cantidad), resto); queda[l.id] = q; resto -= q; }); });
+  const actualizado = C.items.reduce((m, it) => it.actualizado > m ? it.actualizado : m, "");
   const usados = new Set();
   const cuando = d => d < 0 ? `venció hace ${-d} día${d === -1 ? "" : "s"}` : d === 0 ? "vence hoy" : d === 1 ? "vence mañana" : `vence en ${d} días`;
   const fila = (l, cls) => { const it = porClave[l.item] || {}; const d = diasHasta(l.vence);
-    return `<div class="row" id="lote-${l.id}"><span><span class="name">${esc(it.nombre || l.item)}</span> · ${fmtCant(Number(l.cantidad), it.unidad || "")}
+    const qd = queda[l.id], u = it.unidad || "";
+    const txtQueda = qd == null ? fmtCant(Number(l.cantidad), u)
+      : sinCuadre[l.item] ? `${fmtCant(Number(l.cantidad), u)} <span class="meta">(Fudo tiene ${fmtCant(Number(it.stock), u)}: stock por cuadrar en el inventario)</span>`
+      : qd <= 1e-6 ? `<span class="pill bad">según Fudo ya se usó</span> <span class="meta">de ${fmtCant(Number(l.cantidad), u)}</span>`
+      : `queda aprox. <b>${fmtCant(Math.round(qd * 1000) / 1000, u)}</b> <span class="meta">de ${fmtCant(Number(l.cantidad), u)}</span>`;
+    return `<div class="row" id="lote-${l.id}"><span><span class="name">${esc(it.nombre || l.item)}</span> · ${txtQueda}
       <br><span class="meta">Producido ${dia(l.momento)}${S.admin && trabPor(l.trabajador_id) ? " por " + esc(trabPor(l.trabajador_id).nombre) : ""} · vence ${fechaCorta(l.vence)}</span></span>
       <span style="text-align:right"><span class="pill ${cls}">${cuando(d)}</span><br>
         <button class="linkbtn" data-term="${l.id}">Se terminó</button> · <button class="linkbtn" data-botar="${l.id}">Botar</button></span></div>`; };
   const html = grupos.map(([t, f, cls]) => { const ls = lotes.filter(l => !usados.has(l.id) && f(l)); ls.forEach(l => usados.add(l.id));
     return ls.length ? `<div class="box"><h2>${t}</h2>${ls.map(l => fila(l, cls)).join("")}</div>` : ""; }).join("");
   cv.innerHTML = `<div class="stack">
-    <p class="small muted">Todas las tandas producidas que aún quedan, de la que vence primero a la última. Cuando una tanda se acabe, toca "Se terminó". Si hay que botarla, toca "Botar": queda registrada como merma.</p>
+    <p class="small muted">Todas las tandas producidas que aún quedan, de la que vence primero a la última. Cuando una tanda se acabe, toca "Se terminó". Si hay que botarla, toca "Botar": queda registrada como merma.${actualizado ? ` Lo que queda se calcula con el stock de Fudo (actualizado el ${dia(actualizado)} a las ${hora(actualizado)}), asumiendo que se usa primero la tanda más antigua; es aproximado, revísalo antes de cerrar una tanda.` : ""}</p>
     ${html || `<div class="box"><div class="empty">No hay tandas vigentes registradas.</div></div>`}
   </div>`;
   const cerrar = async (id, como) => { await q(sb.rpc("cerrar_lote", { lote: Number(id), como })); };
