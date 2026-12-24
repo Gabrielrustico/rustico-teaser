@@ -279,7 +279,7 @@ const vacDe = id => S.vac.filter(v => v.trabajador_id === id);
 const MISE_ACTIVA = false;
 // Asistencia (marcar entrada/salida) en pausa por ahora: cambiar a true para mostrarla.
 const ASISTENCIA_ACTIVA = false;
-const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:inventario","Inventario"],["c:compras","Compras"]];
+const MENU_COCINA = [["c:disponible","Disponible hoy"], ...(MISE_ACTIVA ? [["c:mise","Mise en place"]] : []),["c:produccion","Producción"],["c:vencimientos","Vencimientos"],["c:merma","Merma"],["c:conteo","Conteo"],["c:inventario","Inventario"],["c:historial","Historial por día"],["c:compras","Compras"]];
 const MENU_TRAB = [["Mi día", ASISTENCIA_ACTIVA ? [["marcar","Marcar asistencia"]] : []], ["Cocina y barra", MENU_COCINA],
   ["Mis papeles", [["misliq","Liquidaciones"],["misvac","Vacaciones"],["misdocs","Documentos"],["misdatos","Mis datos"]]]];
 const MENU_ADMIN = [["Gestión", [["indicadores","Indicadores"]]], ["Cocina y barra", [...MENU_COCINA, ["c:catalogo","Recetas de producción"], ["c:recetas","Recetas y rendimiento"], ["c:resumen","Resumen del mes"]]],
@@ -754,7 +754,7 @@ VISTAS.cocina = async () => {
   if (S.tab !== "cocina") return;
   if ((C.sub === "resumen" || C.sub === "recetas" || C.sub === "catalogo") && !S.admin) C.sub = "disponible";
   v.innerHTML = `<div id="c-vista"></div>`;
-  ({ resumen: cocinaResumen, catalogo: cocinaCatalogo, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, inventario: cocinaInventario, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
+  ({ resumen: cocinaResumen, catalogo: cocinaCatalogo, recetas: cocinaRecetas, vencimientos: cocinaVencimientos, inventario: cocinaInventario, historial: cocinaHistorial, disponible: cocinaDisponible, mise: cocinaMise, compras: cocinaCompras }[C.sub] || cocinaForm)(C.sub);
 };
 
 async function cocinaForm(tipo){
@@ -980,6 +980,53 @@ function resumenProduccion(regs){
     if (!confirm("¿Anular este registro? No se cargará en Fudo.")) return;
     try { await q(sb.from("movimientos_stock").update({ estado: "anulado" }).eq("id", b.dataset.anular)); toast("Registro anulado"); cocinaForm("produccion"); }
     catch (err) { toast("No se pudo anular: " + err.message); } });
+}
+
+// Historial por día: producción, merma o conteos agrupados por jornada (de 5:00 a 5:00), con cada registro.
+async function cocinaHistorial(){
+  const cv = $("c-vista");
+  const sel = selectorArea(cocinaHistorial);
+  const tipo = C.histTipo || "produccion", dias = C.histDias || 7;
+  const desde = new Date(jor(-(dias - 1)).setHours(5, 0, 0, 0)).toISOString();
+  let regs;
+  try { regs = await q(sb.from("movimientos_stock").select("*").eq("tipo", tipo).gte("momento", desde).order("momento", { ascending: false }).limit(5000)); }
+  catch (err) { cv.innerHTML = `${sel}<div class="box">No pudimos cargar: ${esc(err.message)}</div>`; return; }
+  if (C.sub !== "historial" || !$("c-vista")) return;
+  const porClave = Object.fromEntries(C.items.map(it => [it.clave, it]));
+  const rs = regs.filter(r => r.estado !== "anulado" && (!porClave[r.item] || enArea(porClave[r.item])));
+  const jornadaDe = iso => { const d = new Date(new Date(iso).getTime() - 5 * 3600e3); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const porDia = {}; rs.forEach(r => (porDia[jornadaDe(r.momento)] ||= []).push(r));
+  const listaDias = []; for (let i = 0; i < dias; i++) { const d = jor(-i); listaDias.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")); }
+  const quien = r => r.trabajador_id === S.yo?.id ? "Tú" : (trabPor(r.trabajador_id)?.nombre || (S.admin ? "Administración" : "Equipo"));
+  const valorDe = ls => ls.reduce((a, r) => a + (Number(r.valor) || 0), 0);
+  const maxN = Math.max(1, ...listaDias.map(d => (porDia[d] || []).length));
+  const NOMBRE = { produccion: "producción", merma: "merma", conteo: "conteos" };
+  const resumenDia = ls => { const ag = {}; ls.forEach(r => { const a = ag[r.item] ||= { cant: 0, n: 0 }; a.cant += Number(r.cantidad); a.n++; });
+    return Object.entries(ag).sort((a, b) => (porClave[a[0]]?.nombre || a[0]).localeCompare(porClave[b[0]]?.nombre || b[0], "es"))
+      .map(([k, a]) => `<tr><td>${esc(porClave[k]?.nombre || k)}</td><td class="num">${fmtCant(a.cant, porClave[k]?.unidad || "")}</td><td class="num">${a.n}</td></tr>`).join(""); };
+  const filaReg = r => { const it = porClave[r.item] || {}; const [est, cls] = ESTADO_MOV[r.estado] || [r.estado, ""];
+    return `<div class="row"><span><span class="name">${esc(it.nombre || r.item)}</span> · ${fmtCant(Number(r.cantidad), it.unidad || "")}
+      <br><span class="meta">${hora(r.momento)} · ${esc(quien(r))}${r.motivo ? " · " + esc(r.motivo) : ""}${tipo === "produccion" ? rendimiento(r, it) : ""}${r.nota ? " · " + esc(r.nota) : ""}${S.admin && r.valor ? " · " + clp(Math.abs(Number(r.valor))) : ""}</span></span>
+      <span class="pill ${cls}">${est}</span></div>`; };
+  cv.innerHTML = `${sel}<div class="stack"><div class="box">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Historial por día</h2>
+      <nav class="tabs" id="hist-tipo" style="margin:0;border:0">${[["produccion","Producción"],["merma","Merma"],["conteo","Conteos"]].map(([k, n]) => `<button type="button" data-t="${k}" ${k === tipo ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><span class="small muted">Últimos</span>
+      <nav class="tabs" id="hist-dias" style="margin:0;border:0">${[7, 14, 30, 60].map(n => `<button type="button" data-d="${n}" ${n === dias ? 'aria-current="page"' : ""}>${n} días</button>`).join("")}</nav></div>
+    <p class="small muted">Cada día va de las 5:00 a las 5:00 del día siguiente. Toca un día para ver qué se registró, a qué hora y quién.</p>
+    <div class="kpis" style="margin:10px 0"><div><b>${rs.length}</b><span>Registros</span></div><div><b>${(rs.length / dias).toFixed(1).replace(".", ",")}</b><span>Promedio por día</span></div>
+      <div><b>${listaDias.filter(d => porDia[d]).length} / ${dias}</b><span>Días con registros</span></div>${S.admin ? `<div><b>${clp(Math.abs(valorDe(rs)))}</b><span>Valor al costo</span></div>` : ""}</div>
+    ${listaDias.map(d => { const ls = porDia[d] || []; const f = new Date(d + "T12:00:00");
+      const t0 = f.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }); const titulo = t0[0].toUpperCase() + t0.slice(1);
+      return `<details style="margin:4px 0" ${d === listaDias[0] && ls.length ? "open" : ""}><summary style="display:flex;gap:10px;align-items:center;cursor:pointer">
+        <b style="width:230px;flex:none">${titulo}</b>
+        <span style="flex:1;max-width:260px;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden"><span style="display:block;height:100%;width:${ls.length / maxN * 100}%;background:var(--gold,#e8b923)"></span></span>
+        <span class="meta">${ls.length ? `${ls.length} registro${ls.length > 1 ? "s" : ""}${S.admin && valorDe(ls) ? " · " + clp(Math.abs(valorDe(ls))) : ""}` : `sin ${NOMBRE[tipo]}`}</span></summary>
+        ${ls.length ? `<div class="tablewrap" style="margin:6px 0"><table><thead><tr><th>${tipo === "produccion" ? "Preparación" : "Insumo"}</th><th class="num">Total</th><th class="num">Registros</th></tr></thead><tbody>${resumenDia(ls)}</tbody></table></div>
+          ${ls.map(filaReg).join("")}` : ""}</details>`; }).join("")}
+  </div></div>`;
+  $("hist-tipo").onclick = e => { const k = e.target.dataset.t; if (k) { C.histTipo = k; cocinaHistorial(); } };
+  $("hist-dias").onclick = e => { const n = Number(e.target.dataset.d); if (n) { C.histDias = n; cocinaHistorial(); } };
 }
 
 async function cocinaVencimientos(){
