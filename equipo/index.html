@@ -1064,7 +1064,22 @@ async function cocinaInventario(){
   const quien = l => trabPor(l.contado_por)?.nombre || "Administración";
   const ESTADO_INV = { borrador: ["Contando", "warn"], enviado: ["Esperando tu visto bueno", "warn"], aprobado: ["Aprobado · cargando en Fudo", "warn"], aplicado: ["Cargado en Fudo", ""], anulado: ["Anulado", "off"] };
   const hist = historial.length ? `<div class="box"><h2>Inventarios anteriores de ${nombreArea}</h2>${historial.map(i => { const [e, c] = ESTADO_INV[i.estado] || [i.estado, ""];
-    return `<div class="row"><span>${dia(i.creado)} ${hora(i.creado)}${i.aplicado ? ` · cargado ${dia(i.aplicado)}` : ""}</span><span class="pill ${c}">${e}</span></div>`; }).join("")}</div>` : "";
+    return `<div class="row"><span>${dia(i.creado)} ${hora(i.creado)}${i.aplicado ? ` · cargado ${dia(i.aplicado)} ${hora(i.aplicado)}` : ""}</span><span><span class="pill ${c}">${e}</span>${S.admin ? ` <button class="linkbtn" data-inv-ver="${i.id}">Ver detalle</button>` : ""}</span></div><div id="inv-det-${i.id}"></div>`; }).join("")}</div>` : "";
+  // Detalle de un inventario anterior (solo administrador): qué se contó, a qué hora, qué tenía Fudo a esa hora y el ajuste hecho.
+  const conectarHist = () => cv.querySelectorAll("[data-inv-ver]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.invVer, box = $("inv-det-" + id);
+    if (box.innerHTML) { box.innerHTML = ""; return; }
+    try {
+      const ls = await q(sb.from("inventario_lineas").select("*").eq("inventario_id", id).limit(2000));
+      const porC = Object.fromEntries(C.items.map(it => [it.clave, it]));
+      const filas = ls.map(l => ({ l, it: porC[l.item] || { nombre: l.item, unidad: "" } })).sort((a, b) => a.it.nombre.localeCompare(b.it.nombre, "es"));
+      box.innerHTML = `<div class="tablewrap" style="margin:6px 0 14px"><table><thead><tr><th>Insumo</th><th class="num">Contado</th><th class="num">Fudo a esa hora</th><th class="num">Ajuste en Fudo</th><th class="num">Fudo hoy</th></tr></thead><tbody>
+        ${filas.map(({ l, it }) => `<tr><td>${esc(it.nombre)}<br><span class="meta">${esc(trabPor(l.contado_por)?.nombre || "Administración")} · ${dia(l.contado)} ${hora(l.contado)}</span></td>
+          <td class="num">${fmtCant(Number(l.cantidad), it.unidad)}</td><td class="num">${l.stock_fudo == null ? "—" : fmtCant(Number(l.stock_fudo), it.unidad)}</td>
+          <td class="num">${l.error ? `<span class="pill bad">${esc(l.error)}</span>` : l.aplicado_delta == null ? "—" : (l.aplicado_delta > 0 ? "+" : "") + fmtCant(Number(l.aplicado_delta), it.unidad)}</td>
+          <td class="num">${it.stock == null ? "—" : fmtCant(Number(it.stock), it.unidad)}</td></tr>`).join("")}</tbody></table></div>
+        <p class="small muted">${ls.length} cosas contadas. "Ajuste en Fudo" = contado − lo que Fudo tenía a la hora del conteo; así Fudo quedó en lo contado menos lo vendido después. Lo que no aparece aquí no se contó y no se tocó.</p>`;
+    } catch (err) { toast("No se pudo cargar: " + err.message); } });
 
   if (!inv) {
     cv.innerHTML = `${sel}<div class="stack"><div class="box"><h2>Inventario de ${nombreArea}</h2>
@@ -1073,6 +1088,7 @@ async function cocinaInventario(){
     $("inv-nuevo").onclick = async () => {
       try { await q(sb.from("inventarios").insert({ area })); toast("Inventario abierto"); cocinaInventario(); }
       catch (err) { toast("No se pudo abrir: " + err.message); } };
+    conectarHist();
     return;
   }
   const [est, cls] = ESTADO_INV[inv.estado] || [inv.estado, ""];
@@ -1168,6 +1184,7 @@ async function cocinaInventario(){
   }
   cv.querySelectorAll("[data-extra-borrar]").forEach(b => b.onclick = async () => {
     try { await q(sb.from("inventario_extras").delete().eq("id", b.dataset.extraBorrar)); cocinaInventario(); } catch (err) { toast("No se pudo quitar: " + err.message); } });
+  conectarHist();
   const cambiar = async (datos, msg) => { try { await q(sb.from("inventarios").update(datos).eq("id", inv.id)); toast(msg); cocinaInventario(); } catch (err) { toast("No se pudo: " + err.message); } };
   if ($("inv-enviar")) $("inv-enviar").onclick = () => { const n = items.length - Object.keys(porLinea).length;
     if (n && !confirm(`Faltan ${n} por contar. Lo que no se cuente no cambia en Fudo. ¿Enviar igual?`)) return;
